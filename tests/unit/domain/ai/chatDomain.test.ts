@@ -25,6 +25,18 @@ describe('chatGuardrail', () => {
     expect(isMedicalAdviceQuestion('Is it safe for my child to play outdoors?')).toBe(false);
     expect(isMedicalAdviceQuestion('How do I clean my DIY box fan filter?')).toBe(false);
     expect(isMedicalAdviceQuestion('What is the best time to ventilate?')).toBe(false);
+    expect(isMedicalAdviceQuestion('How do I secure the window against dust?')).toBe(false);
+    expect(isMedicalAdviceQuestion('Can I use a pillow to block the door draft?')).toBe(false);
+    expect(isMedicalAdviceQuestion('How to clean up a water spill near the purifier?')).toBe(false);
+  });
+
+  it('prioritizes mask guidance when query contains both mask and outdoor keywords', () => {
+    const answer = generateDeterministicChatAnswer(
+      'Which mask should I wear when going outdoor?',
+      'Severe',
+    );
+    expect(answer).toContain('N95, FFP2');
+    expect(answer).not.toContain('outdoor physical exertion for children');
   });
 
   it('generates grounded deterministic answers across all supported query categories and AQI tiers', () => {

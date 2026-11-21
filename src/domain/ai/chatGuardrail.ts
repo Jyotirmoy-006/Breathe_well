@@ -38,20 +38,19 @@ export const MEDICAL_REFUSAL_TEXT =
   'If you or a family member are experiencing acute breathing difficulty, wheezing, or chest pain, ' +
   'please consult a qualified healthcare professional or visit an emergency medical facility immediately.';
 
+/** Precompiled word-boundary regular expression for deterministic medical refusal. */
+const MEDICAL_REGEX = new RegExp(`\\b(?:${MEDICAL_KEYWORDS.join('|')})\\b`, 'i');
+
 /**
  * Checks whether an incoming question attempts to solicit medical advice or prescriptions.
+ * Uses strict word boundary matching so benign words (e.g. secure, pillow, spill) are allowed.
  *
  * @param question - The user query string.
  * @returns True if question requests clinical/medical diagnosis or prescription advice.
  */
 export function isMedicalAdviceQuestion(question: string): boolean {
-  const normalized = stripNonPrintable(question).toLowerCase();
-  for (const term of MEDICAL_KEYWORDS) {
-    if (normalized.includes(term)) {
-      return true;
-    }
-  }
-  return false;
+  const normalized = stripNonPrintable(question);
+  return MEDICAL_REGEX.test(normalized);
 }
 
 function answerChildOutdoorQuestion(aqiCategory: string): string {
@@ -105,14 +104,14 @@ const MASK_REGEX = /mask|n95|respirator/i;
  * @returns Factual grounded guidance string.
  */
 export function generateDeterministicChatAnswer(question: string, aqiCategory = 'Severe'): string {
-  if (CHILD_OUTDOOR_REGEX.test(question)) {
-    return answerChildOutdoorQuestion(aqiCategory);
+  if (MASK_REGEX.test(question)) {
+    return answerMaskQuestion();
   }
   if (FILTER_REGEX.test(question)) {
     return answerFilterMaintenanceQuestion();
   }
-  if (MASK_REGEX.test(question)) {
-    return answerMaskQuestion();
+  if (CHILD_OUTDOOR_REGEX.test(question)) {
+    return answerChildOutdoorQuestion(aqiCategory);
   }
   return answerDefaultGroundedQuestion(aqiCategory);
 }
