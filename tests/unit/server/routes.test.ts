@@ -76,6 +76,9 @@ describe('API Route: /api/geocode', () => {
     const request = new NextRequest('http://localhost:3000/api/geocode?q=Delhi');
     const response = await geocodeGet(request);
     expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe(
+      'public, s-maxage=600, stale-while-revalidate=300',
+    );
 
     const data = (await response.json()) as { locations: readonly unknown[] };
     expect(data.locations).toHaveLength(1);
@@ -158,7 +161,7 @@ describe('API Route: /api/air-quality', () => {
     expect(response.status).toBe(200);
 
     const cacheHeader = response.headers.get('Cache-Control');
-    expect(cacheHeader).toContain('s-maxage=600');
+    expect(cacheHeader).toBe('public, s-maxage=600, stale-while-revalidate=300');
 
     const body = (await response.json()) as {
       live: unknown;

@@ -94,5 +94,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: result.error }, { status: 502 });
   }
 
-  return NextResponse.json({ locations: result.value });
+  return NextResponse.json(
+    { locations: result.value },
+    { headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=300' } },
+  );
 }

@@ -122,6 +122,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   const weatherExplainer = weatherResult.ok ? weatherResult.value : null;
   return NextResponse.json(buildPayload(aqResult.value, weatherExplainer), {
-    headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=120' },
+    headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=300' },
   });
 }
