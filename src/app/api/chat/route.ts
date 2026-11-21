@@ -9,6 +9,7 @@ import { z } from 'zod';
 
 import { streamChatResponse } from '@/server/ai/chatStream';
 import { chatRateLimiter, getClientIp } from '@/server/security/rateLimiter';
+import { parseBoundedJsonBody } from '@/server/security/requestBody';
 import { detectPromptInjection } from '@/server/security/sanitize';
 
 export const maxDuration = 10;
@@ -41,19 +42,14 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Malformed JSON payload in request body.' }, { status: 400 });
+  const bodyResult = await parseBoundedJsonBody(request);
+  if (!bodyResult.success) {
+    return bodyResult.response;
   }
 
-  const parsed = chatRequestBodySchema.safeParse(body);
+  const parsed = chatRequestBodySchema.safeParse(bodyResult.data);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Invalid chat request schema.', details: parsed.error.issues },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Invalid chat request schema.' }, { status: 400 });
   }
 
   const { question, planContext, aqiSummary } = parsed.data;

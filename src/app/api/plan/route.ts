@@ -11,6 +11,7 @@ import { profileSchema } from '@/domain/profile/validation';
 import { createPm25UgM3 } from '@/domain/types';
 import { orchestratePlan } from '@/server/ai/generatePlan';
 import { getClientIp, planRateLimiter } from '@/server/security/rateLimiter';
+import { parseBoundedJsonBody } from '@/server/security/requestBody';
 
 export const maxDuration = 10;
 
@@ -45,19 +46,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Malformed JSON payload in request body.' }, { status: 400 });
+  const bodyResult = await parseBoundedJsonBody(request);
+  if (!bodyResult.success) {
+    return bodyResult.response;
   }
 
-  const parsed = planRequestBodySchema.safeParse(body);
+  const parsed = planRequestBodySchema.safeParse(bodyResult.data);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Invalid plan request schema.', details: parsed.error.issues },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Invalid plan request schema.' }, { status: 400 });
   }
 
   const { profile, aqiSummary } = parsed.data;

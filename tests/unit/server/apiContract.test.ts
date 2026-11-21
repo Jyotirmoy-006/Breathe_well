@@ -115,15 +115,32 @@ describe('API Contract & Input Validation Tests', () => {
       expect(body).toHaveProperty('error');
     });
 
-    it('rejects oversize bodies with 400 or schema validation failure without crashing', async () => {
-      const largeString = 'x'.repeat(150_000);
+    it('rejects oversize bodies (>16 KB) via content-length header with 413', async () => {
+      const req = new NextRequest('http://localhost:3000/api/plan', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'content-length': '16385',
+        },
+        body: JSON.stringify({ junk: 'short' }),
+      });
+      const res = await planPost(req);
+      expect(res.status).toBe(413);
+
+      const body = (await res.json()) as Record<string, unknown>;
+      expect(body).toHaveProperty('error');
+      expect(JSON.stringify(body)).not.toMatch(/stack|Trace/i);
+    });
+
+    it('rejects oversize bodies (>16 KB) via bounded stream reader with 413', async () => {
+      const largeString = 'x'.repeat(20_000);
       const req = new NextRequest('http://localhost:3000/api/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ junk: largeString }),
       });
       const res = await planPost(req);
-      expect(res.status).toBe(400);
+      expect(res.status).toBe(413);
 
       const body = (await res.json()) as Record<string, unknown>;
       expect(body).toHaveProperty('error');
@@ -167,6 +184,35 @@ describe('API Contract & Input Validation Tests', () => {
       });
       const res = await chatPost(req);
       expect(res.status).toBe(400);
+
+      const body = (await res.json()) as Record<string, unknown>;
+      expect(body).toHaveProperty('error');
+    });
+
+    it('rejects oversize bodies (>16 KB) via content-length header with 413 on chat route', async () => {
+      const req = new NextRequest('http://localhost:3000/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'content-length': '16385',
+        },
+        body: JSON.stringify({ question: 'test question' }),
+      });
+      const res = await chatPost(req);
+      expect(res.status).toBe(413);
+
+      const body = (await res.json()) as Record<string, unknown>;
+      expect(body).toHaveProperty('error');
+    });
+
+    it('rejects oversize bodies (>16 KB) via bounded stream reader with 413 on chat route', async () => {
+      const req = new NextRequest('http://localhost:3000/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'test', junk: 'x'.repeat(20_000) }),
+      });
+      const res = await chatPost(req);
+      expect(res.status).toBe(413);
 
       const body = (await res.json()) as Record<string, unknown>;
       expect(body).toHaveProperty('error');
