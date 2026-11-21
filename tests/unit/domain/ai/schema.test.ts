@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { validateAiResponse } from '@/domain/ai';
+import { getStructuredAiResponseJsonSchema, validateAiResponse } from '@/domain/ai';
 import type { StructuredAiResponse } from '@/domain/ai';
 import { isErr, isOk } from '@/domain/result';
 
@@ -65,5 +65,16 @@ describe('AI Schema Validation', () => {
     expect(isErr(validateAiResponse(null))).toBe(true);
     expect(isErr(validateAiResponse('plain text string'))).toBe(true);
     expect(isErr(validateAiResponse([]))).toBe(true);
+  });
+
+  it('generates a valid JSON schema matching expected properties', () => {
+    const jsonSchema = getStructuredAiResponseJsonSchema();
+    expect(jsonSchema.type).toBe('object');
+    expect(jsonSchema.properties).toBeDefined();
+    const props = jsonSchema.properties as Record<string, unknown>;
+    expect(props.dayNarrative).toEqual({ type: 'string' });
+    expect(props.actionRationales).toBeDefined();
+    expect(props.communityTalkingPoints).toBeDefined();
+    expect(props.aiSuggestions).toBeDefined();
   });
 });

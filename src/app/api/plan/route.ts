@@ -12,6 +12,8 @@ import { createPm25UgM3 } from '@/domain/types';
 import { orchestratePlan } from '@/server/ai/generatePlan';
 import { getClientIp, planRateLimiter } from '@/server/security/rateLimiter';
 
+export const maxDuration = 10;
+
 const planRequestBodySchema = z.object({
   profile: profileSchema,
   aqiSummary: z.object({

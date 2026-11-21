@@ -78,9 +78,8 @@ describe('geminiClient', () => {
     }
   });
 
-  it('parses valid AI JSON and strips markdown fences', async () => {
-    const rawFenced = `\`\`\`json\n${JSON.stringify(validAiPayload)}\n\`\`\``;
-    mockGenerateContent.mockResolvedValueOnce({ text: rawFenced });
+  it('parses valid structured AI JSON response', async () => {
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify(validAiPayload) });
 
     const result = await requestGeminiPersonalization('valid prompt');
     expect(result.ok).toBe(true);
@@ -90,14 +89,56 @@ describe('geminiClient', () => {
     }
   });
 
-  it('retries on 503 transient error and succeeds', async () => {
+  it('passes systemInstruction, responseJsonSchema, and abortSignal through SDK config', async () => {
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify(validAiPayload) });
+
+    await requestGeminiPersonalization('test prompt');
+    expect(mockGenerateContent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        config: expect.objectContaining({
+          systemInstruction: expect.any(String),
+          responseJsonSchema: expect.any(Object),
+          abortSignal: expect.any(AbortSignal),
+        }),
+      }),
+    );
+  });
+
+  it('retries on 503 transient status code error and succeeds', async () => {
+    const error503 = new Error('Service Unavailable');
+    (error503 as unknown as { status: number }).status = 503;
     mockGenerateContent
-      .mockRejectedValueOnce(new Error('503 Service Unavailable'))
+      .mockRejectedValueOnce(error503)
       .mockResolvedValueOnce({ text: JSON.stringify(validAiPayload) });
 
     const result = await requestGeminiPersonalization('retry prompt');
     expect(result.ok).toBe(true);
     expect(mockGenerateContent).toHaveBeenCalledTimes(2);
+  });
+
+  it('classifies 429 as transient error when retries exhaust', async () => {
+    const error429 = new Error('Too Many Requests');
+    (error429 as unknown as { status: number }).status = 429;
+    mockGenerateContent.mockRejectedValue(error429);
+
+    const result = await requestGeminiPersonalization('exhaust prompt');
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toBe('TRANSIENT_ERROR');
+    }
+  });
+
+  it('classifies 400 as non-transient API_ERROR without retrying', async () => {
+    const error400 = new Error('Bad Request');
+    (error400 as unknown as { status: number }).status = 400;
+    mockGenerateContent.mockRejectedValueOnce(error400);
+
+    const result = await requestGeminiPersonalization('bad prompt');
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toBe('API_ERROR');
+    }
+    expect(mockGenerateContent).toHaveBeenCalledTimes(1);
   });
 
   it('returns GUARDRAIL_VIOLATION when response includes medical terms', async () => {

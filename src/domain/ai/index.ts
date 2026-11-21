@@ -10,8 +10,10 @@ export {
   actionRationaleSchema,
   structuredAiResponseSchema,
   validateAiResponse,
+  deriveJsonSchema,
+  getStructuredAiResponseJsonSchema,
 } from './schema';
 
 export type { PlanAiPromptInput } from './prompt';
 
-export { buildPlanAiPrompt } from './prompt';
+export { buildPlanAiPrompt, PLAN_SYSTEM_INSTRUCTION } from './prompt';

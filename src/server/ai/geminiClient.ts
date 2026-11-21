@@ -1,48 +1,32 @@
 /**
  * @file geminiClient.ts
  * @description Server-side Gemini client using @google/genai SDK with retry and schema validation.
- * Enforces strict 15s timeout, single retry on 429/503, JSON schema parsing, and guardrail enforcement.
+ * Enforces total AI deadline <= 10s, single retry on 429/503 status, JSON schema parsing, and guardrail enforcement.
  */
 
 import { GoogleGenAI } from '@google/genai';
 
-import { validateAiResponse } from '@/domain/ai/schema';
+import { PLAN_SYSTEM_INSTRUCTION } from '@/domain/ai/prompt';
+import { getStructuredAiResponseJsonSchema, validateAiResponse } from '@/domain/ai/schema';
 import type { StructuredAiResponse } from '@/domain/ai/schema';
 import { err, ok } from '@/domain/result';
 import type { Result } from '@/domain/result';
 import { env } from '@/server/env';
 import { logger } from '@/server/logger';
 
-/** Timeout in milliseconds for Gemini API requests: 15 seconds. */
-export const GEMINI_TIMEOUT_MS = 15_000;
+import { handleGeminiError, isTransientError } from './geminiErrors';
+import type { GeminiErrorCode } from './geminiErrors';
+
+export type { GeminiErrorCode } from './geminiErrors';
+
+/** Total maximum deadline in milliseconds across all attempts including backoff: 10 seconds. */
+export const TOTAL_AI_DEADLINE_MS = 10_000;
+
+/** Timeout in milliseconds for an individual Gemini API call attempt: 4.5 seconds. */
+export const PER_ATTEMPT_TIMEOUT_MS = 4_500;
 
 /** Exponential backoff delay for transient retries: 1 second. */
 export const RETRY_DELAY_MS = 1_000;
-
-export type GeminiErrorCode =
-  | 'AI_NOT_CONFIGURED'
-  | 'GEMINI_TIMEOUT'
-  | 'SCHEMA_VALIDATION_ERROR'
-  | 'TRANSIENT_ERROR'
-  | 'GUARDRAIL_VIOLATION'
-  | 'API_ERROR';
-
-function isTransientError(error: unknown): boolean {
-  if (error instanceof Error) {
-    const msg = error.message;
-    return msg.includes('429') || msg.includes('503') || msg.includes('RESOURCE_EXHAUSTED');
-  }
-  return false;
-}
-
-function cleanResponseText(rawText: string): string {
-  return rawText
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/\s*```$/i, '')
-    .replace(/<[^>]*>/g, '')
-    .trim();
-}
 
 const MEDICAL_TERMS = ['prescribe', 'diagnose', 'diagnosis', 'dosage', 'milligram', 'antibiotic'];
 
@@ -63,51 +47,62 @@ function checkGuardrails(response: StructuredAiResponse): boolean {
   return true;
 }
 
-async function executeSdkCall(client: GoogleGenAI, prompt: string): Promise<string> {
+async function executeSdkCall(
+  client: GoogleGenAI,
+  prompt: string,
+  signal: AbortSignal,
+): Promise<string> {
   const response = await client.models.generateContent({
     model: env.GEMINI_MODEL,
     contents: prompt,
-    config: { responseMimeType: 'application/json' },
+    config: {
+      systemInstruction: PLAN_SYSTEM_INSTRUCTION,
+      responseMimeType: 'application/json',
+      responseJsonSchema: getStructuredAiResponseJsonSchema(),
+      abortSignal: signal,
+    },
   });
   return response.text ?? '';
 }
 
-async function callWithTimeout(client: GoogleGenAI, prompt: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(new Error('GEMINI_TIMEOUT'));
-    }, GEMINI_TIMEOUT_MS);
+async function callWithTimeout(
+  client: GoogleGenAI,
+  prompt: string,
+  timeoutMs: number,
+): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(new Error('GEMINI_TIMEOUT'));
+  }, timeoutMs);
 
-    executeSdkCall(client, prompt)
-      .then((text) => {
-        clearTimeout(timer);
-        resolve(text);
-      })
-      .catch((errCall: unknown) => {
-        clearTimeout(timer);
-        reject(errCall instanceof Error ? errCall : new Error(String(errCall)));
-      });
-  });
+  try {
+    return await executeSdkCall(client, prompt, controller.signal);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function executeWithRetry(client: GoogleGenAI, prompt: string): Promise<string> {
+  const deadline = Date.now() + TOTAL_AI_DEADLINE_MS;
   try {
-    return await callWithTimeout(client, prompt);
+    const remainingFirst = Math.min(PER_ATTEMPT_TIMEOUT_MS, Math.max(0, deadline - Date.now()));
+    return await callWithTimeout(client, prompt, remainingFirst);
   } catch (firstError) {
     if (isTransientError(firstError)) {
       logger.warn('Transient Gemini failure, retrying once...', { error: firstError });
+      const delayMs = Math.min(RETRY_DELAY_MS, Math.max(0, deadline - Date.now()));
       await new Promise((res) => {
-        setTimeout(res, RETRY_DELAY_MS);
+        setTimeout(res, delayMs);
       });
-      return await callWithTimeout(client, prompt);
+      const remainingSecond = Math.min(PER_ATTEMPT_TIMEOUT_MS, Math.max(0, deadline - Date.now()));
+      return await callWithTimeout(client, prompt, remainingSecond);
     }
     throw firstError;
   }
 }
 
 function parseAndValidateResponse(rawText: string): Result<StructuredAiResponse, GeminiErrorCode> {
-  const cleaned = cleanResponseText(rawText);
-  const parsedJson: unknown = JSON.parse(cleaned);
+  const parsedJson: unknown = JSON.parse(rawText.trim());
 
   const validationResult = validateAiResponse(parsedJson);
   if (!validationResult.ok) {
@@ -121,18 +116,6 @@ function parseAndValidateResponse(rawText: string): Result<StructuredAiResponse,
   }
 
   return ok(validationResult.value);
-}
-
-function handleGeminiError(error: unknown): Result<StructuredAiResponse, GeminiErrorCode> {
-  const msg = error instanceof Error ? error.message : '';
-  if (msg.includes('GEMINI_TIMEOUT')) {
-    return err('GEMINI_TIMEOUT');
-  }
-  if (isTransientError(error)) {
-    return err('TRANSIENT_ERROR');
-  }
-  logger.error('Gemini invocation error', { error });
-  return err('API_ERROR');
 }
 
 /**

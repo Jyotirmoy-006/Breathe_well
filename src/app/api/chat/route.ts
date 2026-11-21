@@ -11,6 +11,8 @@ import { streamChatResponse } from '@/server/ai/chatStream';
 import { chatRateLimiter, getClientIp } from '@/server/security/rateLimiter';
 import { detectPromptInjection } from '@/server/security/sanitize';
 
+export const maxDuration = 10;
+
 const chatRequestBodySchema = z.object({
   question: z.string().min(2).max(300),
   planContext: z.record(z.string(), z.unknown()).optional(),

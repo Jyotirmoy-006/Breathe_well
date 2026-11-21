@@ -66,3 +66,56 @@ export function validateAiResponse(raw: unknown): Result<StructuredAiResponse, s
   }
   return ok(result.data);
 }
+
+function handlePrimitive(schema: z.ZodType): Record<string, unknown> | undefined {
+  if (schema instanceof z.ZodString) return { type: 'string' };
+  if (schema instanceof z.ZodNumber) return { type: 'number' };
+  if (schema instanceof z.ZodBoolean) return { type: 'boolean' };
+  if (schema instanceof z.ZodLiteral) return { type: typeof schema.value, enum: [schema.value] };
+  return undefined;
+}
+
+function handleObjectShape(shape: Record<string, z.ZodType>): {
+  properties: Record<string, unknown>;
+  required: string[];
+} {
+  const properties: Record<string, unknown> = {};
+  const required: string[] = [];
+  for (const [key, field] of Object.entries(shape)) {
+    properties[key] = deriveJsonSchema(field);
+    if (!(field instanceof z.ZodOptional) && !(field instanceof z.ZodDefault)) {
+      required.push(key);
+    }
+  }
+  return { properties, required };
+}
+
+/**
+ * Derives a JSON schema definition directly from a Zod schema tree.
+ */
+export function deriveJsonSchema(schema: z.ZodType): Record<string, unknown> {
+  const prim = handlePrimitive(schema);
+  if (prim) return prim;
+  if (schema instanceof z.ZodOptional || schema instanceof z.ZodDefault) {
+    return deriveJsonSchema(schema.unwrap() as unknown as z.ZodType);
+  }
+  if (schema instanceof z.ZodArray) {
+    return { type: 'array', items: deriveJsonSchema(schema.element as unknown as z.ZodType) };
+  }
+  if (schema instanceof z.ZodObject) {
+    const { properties, required } = handleObjectShape(schema.shape);
+    const res: Record<string, unknown> = { type: 'object', properties };
+    if (required.length > 0) {
+      res.required = required;
+    }
+    return res;
+  }
+  return {};
+}
+
+/**
+ * Returns the derived JSON schema for structured AI responses.
+ */
+export function getStructuredAiResponseJsonSchema(): Record<string, unknown> {
+  return deriveJsonSchema(structuredAiResponseSchema);
+}
