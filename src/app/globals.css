@@ -25,7 +25,8 @@ a {
 }
 
 :root,
-[data-theme='light'] {
+[data-theme='light'],
+[data-theme='paper'] {
   --background: #f4efe6;
   --foreground: #16181d;
   --card: #faf6ee;

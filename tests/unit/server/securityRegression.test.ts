@@ -100,11 +100,18 @@ describe('Security Regression Suite', () => {
       expect(SECURITY_HEADERS_MAP['X-Content-Type-Options']).toBe('nosniff');
       expect(SECURITY_HEADERS_MAP['X-Frame-Options']).toBe('DENY');
       expect(SECURITY_HEADERS_MAP['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+      expect(SECURITY_HEADERS_MAP['Cross-Origin-Opener-Policy']).toBe('same-origin');
+      expect(SECURITY_HEADERS_MAP['Cross-Origin-Resource-Policy']).toBe('same-origin');
 
       const csp = SECURITY_HEADERS_MAP['Content-Security-Policy'];
       expect(csp).toBeTruthy();
       expect(csp).toContain("frame-ancestors 'none'");
       expect(csp).toContain("base-uri 'self'");
+      expect(csp).toContain("object-src 'none'");
+      expect(csp).toContain("img-src 'self' data:");
+      expect(csp).not.toContain("script-src 'self' 'unsafe-inline'");
+      expect(csp).toContain("'strict-dynamic'");
+      expect(csp).toContain("connect-src 'self'");
     });
   });
 });

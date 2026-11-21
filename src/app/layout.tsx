@@ -5,6 +5,7 @@
 
 import type { Metadata } from 'next';
 import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { headers } from 'next/headers';
 
 import './globals.css';
 
@@ -45,11 +46,19 @@ export const metadata: Metadata = {
 };
 
 /** Root layout component wrapping all pages. */
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const headersList = await headers();
+  const nonce = headersList.get('x-nonce') ?? undefined;
+
   return (
     <html
       lang="en"
       className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      nonce={nonce}
     >
       <body className="font-body bg-background text-foreground antialiased">
         <a

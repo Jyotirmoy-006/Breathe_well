@@ -12,7 +12,7 @@ export function FooterLinks(): React.JSX.Element {
         href="https://open-meteo.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-stone-900 dark:hover:text-stone-100"
+        className="underline hover:text-foreground"
       >
         Open-Meteo API
       </a>
@@ -20,7 +20,7 @@ export function FooterLinks(): React.JSX.Element {
         href="https://app.cpcbccr.com/AQI_India/"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-stone-900 dark:hover:text-stone-100"
+        className="underline hover:text-foreground"
       >
         CPCB India AQI
       </a>
@@ -28,7 +28,7 @@ export function FooterLinks(): React.JSX.Element {
         href="https://safar.tropmet.res.in/"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-stone-900 dark:hover:text-stone-100"
+        className="underline hover:text-foreground"
       >
         SAFAR Air Quality
       </a>
