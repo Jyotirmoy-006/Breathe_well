@@ -16,9 +16,41 @@ import type { WeatherExplainer } from '@/server/providers/openMeteoForecast';
 import { fetchWeatherExplainer } from '@/server/providers/openMeteoForecast';
 import { airQualityRateLimiter, getClientIp } from '@/server/security/rateLimiter';
 
+const latitudeSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .transform((val, ctx) => {
+    const num = Number(val);
+    if (Number.isNaN(num) || num < -90 || num > 90) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Latitude must be between -90 and 90.',
+      });
+      return z.NEVER;
+    }
+    return num;
+  });
+
+const longitudeSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .transform((val, ctx) => {
+    const num = Number(val);
+    if (Number.isNaN(num) || num < -180 || num > 180) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Longitude must be between -180 and 180.',
+      });
+      return z.NEVER;
+    }
+    return num;
+  });
+
 const coordinatesSchema = z.object({
-  lat: z.coerce.number().min(-90).max(90),
-  lon: z.coerce.number().min(-180).max(180),
+  lat: latitudeSchema,
+  lon: longitudeSchema,
 });
 
 const ATTRIBUTION_INFO = {

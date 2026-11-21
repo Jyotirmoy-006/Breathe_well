@@ -44,6 +44,20 @@ describe('API Contract & Input Validation Tests', () => {
       const body = (await res.json()) as Record<string, unknown>;
       expect(body).toHaveProperty('error');
     });
+
+    it('rejects missing lat or lon query parameters with 400 (not coercing null to 0)', async () => {
+      const missingBoth = new NextRequest('http://localhost:3000/api/air-quality');
+      const resBoth = await airQualityGet(missingBoth);
+      expect(resBoth.status).toBe(400);
+
+      const missingLon = new NextRequest('http://localhost:3000/api/air-quality?lat=28.61');
+      const resLon = await airQualityGet(missingLon);
+      expect(resLon.status).toBe(400);
+
+      const missingLat = new NextRequest('http://localhost:3000/api/air-quality?lon=77.20');
+      const resLat = await airQualityGet(missingLat);
+      expect(resLat.status).toBe(400);
+    });
   });
 
   describe('GET /api/geocode', () => {
@@ -64,6 +78,16 @@ describe('API Contract & Input Validation Tests', () => {
 
       const body = (await res.json()) as Record<string, unknown>;
       expect(body).toHaveProperty('error');
+    });
+
+    it('rejects missing or partial lat/lon coordinates with 400', async () => {
+      const partialLat = new NextRequest('http://localhost:3000/api/geocode?lat=28.61');
+      const resPartial = await geocodeGet(partialLat);
+      expect(resPartial.status).toBe(400);
+
+      const invalidCoord = new NextRequest('http://localhost:3000/api/geocode?lat=999&lon=45');
+      const resInvalid = await geocodeGet(invalidCoord);
+      expect(resInvalid.status).toBe(400);
     });
   });
 

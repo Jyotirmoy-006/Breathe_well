@@ -12,6 +12,49 @@ import { geocodeRateLimiter, getClientIp } from '@/server/security/rateLimiter';
 
 const querySchema = z.string().min(2).max(100);
 
+const coordinatesSchema = z.object({
+  lat: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((val, ctx) => {
+      const num = Number(val);
+      if (Number.isNaN(num) || num < -90 || num > 90) {
+        ctx.addIssue({ code: 'custom', message: 'Invalid latitude' });
+        return z.NEVER;
+      }
+      return num;
+    }),
+  lon: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((val, ctx) => {
+      const num = Number(val);
+      if (Number.isNaN(num) || num < -180 || num > 180) {
+        ctx.addIssue({ code: 'custom', message: 'Invalid longitude' });
+        return z.NEVER;
+      }
+      return num;
+    }),
+});
+
+function validateOptionalCoordinates(searchParams: URLSearchParams): NextResponse | null {
+  const rawLat = searchParams.get('lat');
+  const rawLon = searchParams.get('lon');
+  if (rawLat === null && rawLon === null) {
+    return null;
+  }
+  const parsed = coordinatesSchema.safeParse({ lat: rawLat, lon: rawLon });
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Invalid coordinates. Latitude [-90, 90], Longitude [-180, 180].' },
+      { status: 400 },
+    );
+  }
+  return null;
+}
+
 /**
  * GET /api/geocode?q=...
  * Searches cities and locations matching the given query string.
@@ -28,9 +71,17 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const rawQuery = request.nextUrl.searchParams.get('q') ?? '';
-  const parsed = querySchema.safeParse(rawQuery.trim());
+  const coordError = validateOptionalCoordinates(request.nextUrl.searchParams);
+  if (coordError) {
+    return coordError;
+  }
 
+  const rawQuery = request.nextUrl.searchParams.get('q');
+  if (rawQuery === null) {
+    return NextResponse.json({ error: 'Missing search query parameter q.' }, { status: 400 });
+  }
+
+  const parsed = querySchema.safeParse(rawQuery.trim());
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Search query must be between 2 and 100 characters.' },
