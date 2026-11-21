@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import type { CombinedImpact } from '../../domain/impact/types';
+import { Badge } from '@/components/ui/Badge';
+import type { CombinedImpact } from '@/domain/impact/types';
 
 export interface ProtectionReadoutProps {
   readonly impact: CombinedImpact;
@@ -22,7 +22,7 @@ export function ProtectionReadout({ impact }: ProtectionReadoutProps): React.JSX
         <span className="text-xs uppercase tracking-wider font-semibold text-stone-600 dark:text-stone-400">
           Simulated Protection
         </span>
-        <h3 className="text-2xl sm:text-3xl font-extrabold font-serif text-[#1A5341] dark:text-[#2DD4BF]">
+        <h3 className="text-2xl sm:text-3xl font-extrabold font-serif text-primary">
           {lowReduction}% - {highReduction}%
         </h3>
         <p className="text-xs text-stone-600 dark:text-stone-400">

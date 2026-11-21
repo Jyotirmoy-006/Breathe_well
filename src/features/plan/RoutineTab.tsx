@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { TimeBlockGroup } from '../../domain/planner/types';
+import type { TimeBlockGroup } from '@/domain/planner/types';
 
 import { ActionItemCard } from './ActionItemCard';
 import { PLAN_TRANSLATIONS } from './translations';
@@ -38,7 +38,7 @@ export function RoutineTab({
         return (
           <div key={block.timeBlock} className="space-y-3">
             <div className="flex items-center gap-2 border-b border-stone-200 dark:border-stone-800 pb-1.5">
-              <span className="font-mono text-xs font-bold text-[#1A5341] dark:text-[#2DD4BF] uppercase">
+              <span className="font-mono text-xs font-bold text-primary uppercase">
                 ⏱ {blockTitle}
               </span>
             </div>

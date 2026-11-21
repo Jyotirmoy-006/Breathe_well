@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import type { ActionCatalogEntry } from '../../domain/catalog/types';
+import { Badge } from '@/components/ui/Badge';
+import type { ActionCatalogEntry } from '@/domain/catalog/types';
 
 const EFFORT_LABELS: Record<number, string> = {
   1: 'Low Effort',

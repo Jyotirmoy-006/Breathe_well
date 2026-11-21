@@ -32,7 +32,7 @@ export function ImpactExposureMeter({
     <div
       role="region"
       aria-label="Simulated Personal Impact Assessment"
-      className={`rounded-2xl border border-stone-300 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 p-5 backdrop-blur-xs space-y-4 shadow-xs ${className}`}
+      className={`rounded-2xl border border-stone-300 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 p-5 space-y-4 shadow-xs ${className}`}
     >
       <ProtectionReadout impact={impact} />
       <MeterProgressBar progressRatio={progressRatio} />

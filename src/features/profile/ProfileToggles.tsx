@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { ToggleField } from '../../components/ui/ToggleField';
-import type { UserProfile } from '../../domain/profile/types';
+import { ToggleField } from '@/components/ui/ToggleField';
+import type { UserProfile } from '@/domain/profile/types';
 
 export interface ProfileTogglesProps {
   readonly profile: UserProfile;

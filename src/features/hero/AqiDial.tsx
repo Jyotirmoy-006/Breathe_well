@@ -40,7 +40,7 @@ export function AqiDial({
     <div
       role="img"
       aria-label={`Current air quality index: ${String(aqi)}, category ${category}, PM2.5 ${String(pm25)} µg/m³, which is ${String(roundedWho)} times the WHO 24-hour guideline`}
-      className={`relative flex flex-col items-center justify-center p-6 bg-white/70 dark:bg-stone-900/70 rounded-2xl border border-stone-300 dark:border-stone-800 backdrop-blur-xs shadow-sm ${className}`}
+      className={`relative flex flex-col items-center justify-center p-6 bg-white/70 dark:bg-stone-900/70 rounded-2xl border border-stone-300 dark:border-stone-800 shadow-sm ${className}`}
     >
       <AqiSvgGauge aqi={aqi} category={category} />
       <div className="mt-2 text-center">

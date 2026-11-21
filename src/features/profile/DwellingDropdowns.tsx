@@ -5,9 +5,9 @@
 
 import type React from 'react';
 
-import type { SelectOption } from '../../components/ui/SelectField';
-import { SelectField } from '../../components/ui/SelectField';
-import type { CookingFuel, HeatingMethod, HomeType, UserProfile } from '../../domain/profile/types';
+import type { SelectOption } from '@/components/ui/SelectField';
+import { SelectField } from '@/components/ui/SelectField';
+import type { CookingFuel, HeatingMethod, HomeType, UserProfile } from '@/domain/profile/types';
 
 const HOME_OPTIONS: readonly SelectOption<HomeType>[] = [
   { value: 'apartment', label: 'Apartment' },

@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { CombinedImpact } from '../../domain/impact/types';
+import type { CombinedImpact } from '@/domain/impact/types';
 
 export interface CarbonMetricsGridProps {
   readonly impact: CombinedImpact;

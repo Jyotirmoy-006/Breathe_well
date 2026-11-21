@@ -8,7 +8,7 @@
 import type React from 'react';
 import { useMemo, useState } from 'react';
 
-import { combineActionImpacts } from '../../domain/impact/model';
+import { combineActionImpacts } from '@/domain/impact/model';
 
 import { ImpactGrid } from './ImpactGrid';
 import { ImpactHeader } from './ImpactHeader';

@@ -30,9 +30,9 @@ export function TabButton<T extends string>({
       tabIndex={isSelected ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
-      className={`min-h-[44px] px-3 sm:px-4 py-2 border-b-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341] dark:focus-visible:ring-[#2DD4BF] ${
+      className={`min-h-[44px] px-3 sm:px-4 py-2 border-b-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         isSelected
-          ? 'border-[#1A5341] text-[#1A5341] dark:border-[#2DD4BF] dark:text-[#2DD4BF]'
+          ? 'border-primary text-primary'
           : 'border-transparent text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
       }`}
     >

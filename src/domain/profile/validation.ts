@@ -5,8 +5,8 @@
 
 import { z } from 'zod';
 
-import { err, ok } from '../result';
-import type { Result } from '../result';
+import { err, ok } from '@/domain/result';
+import type { Result } from '@/domain/result';
 
 import type { UserProfile } from './types';
 

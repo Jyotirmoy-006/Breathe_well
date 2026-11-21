@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import type { UserProfile } from '../../domain/profile/types';
+import { Badge } from '@/components/ui/Badge';
+import type { UserProfile } from '@/domain/profile/types';
 
 interface SummaryBadgeProps {
   readonly profile: UserProfile;

@@ -32,7 +32,7 @@ export function ToggleField(props: ToggleFieldProps): React.JSX.Element {
         onChange={(e) => {
           onToggle(e.target.checked);
         }}
-        className="h-5 w-5 rounded border-stone-300 text-[#1A5341] accent-[#1A5341] dark:accent-[#2DD4BF]"
+        className="h-5 w-5 rounded border-stone-300 text-primary accent-primary"
       />
     </label>
   );

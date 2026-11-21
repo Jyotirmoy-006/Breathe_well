@@ -3,9 +3,9 @@
  * @description Pure engine combining exposure reductions and carbon offsets without double-counting.
  */
 
-import type { ActionCatalogEntry, ActionConfidence } from '../catalog/types';
-import { createKgCo2e } from '../types';
-import type { Percentage } from '../types';
+import type { ActionCatalogEntry, ActionConfidence } from '@/domain/catalog/types';
+import { createKgCo2e } from '@/domain/types';
+import type { Percentage } from '@/domain/types';
 
 import { MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT, WEEKS_PER_YEAR } from './constants';
 import type { CombinedImpact } from './types';

@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Button } from '../../components/ui/Button';
-import type { ActionCatalogEntry } from '../../domain/catalog/types';
+import { Button } from '@/components/ui/Button';
+import type { ActionCatalogEntry } from '@/domain/catalog/types';
 
 import { ChecklistItem } from './ChecklistItem';
 

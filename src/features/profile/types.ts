@@ -3,7 +3,7 @@
  * @description Types for household demographic and dwelling profile builder.
  */
 
-import type { UserProfile } from '../../domain/profile/types';
+import type { UserProfile } from '@/domain/profile/types';
 
 export interface ProfileSectionProps {
   readonly profile: UserProfile;

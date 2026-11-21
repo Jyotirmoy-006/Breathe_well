@@ -3,9 +3,9 @@
  * @description Pure deterministic 24-hour inhaled PM2.5 exposure simulation model.
  */
 
-import type { CommuteMode } from '../profile/types';
-import { createPm25UgM3 } from '../types';
-import type { Percentage } from '../types';
+import type { CommuteMode } from '@/domain/profile/types';
+import { createPm25UgM3 } from '@/domain/types';
+import type { Percentage } from '@/domain/types';
 
 import {
   DEFAULT_COMMUTE_HOURS,

@@ -63,7 +63,7 @@ export function TimelineScrubber({
               onSelectIndex(Math.min(count - 1, selectedIndex + 1));
             }
           }}
-          className="w-full h-2.5 bg-stone-200 dark:bg-stone-700 rounded-lg appearance-none cursor-pointer accent-[#1A5341] dark:accent-[#2DD4BF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341]"
+          className="w-full h-2.5 bg-stone-200 dark:bg-stone-700 rounded-lg appearance-none cursor-pointer accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-valuetext={`${hourLabel}, PM2.5 ${String(current?.pm25 ?? 0)}`}
         />
       </div>

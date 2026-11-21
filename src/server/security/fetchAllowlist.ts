@@ -4,7 +4,7 @@
  * Prevents SSRF attacks, outbound abuse, and unbounded memory consumption.
  */
 
-import { logger } from '../logger';
+import { logger } from '@/server/logger';
 
 /** Default outbound request timeout: 8 seconds. */
 export const DEFAULT_FETCH_TIMEOUT_MS = 8_000;

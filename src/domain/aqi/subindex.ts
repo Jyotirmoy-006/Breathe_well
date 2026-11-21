@@ -3,8 +3,8 @@
  * @description Pure function computing CPCB sub-index from PM2.5 concentration.
  */
 
-import { createAqiIndex } from '../types';
-import type { AqiIndex, Pm25UgM3 } from '../types';
+import { createAqiIndex } from '@/domain/types';
+import type { AqiIndex, Pm25UgM3 } from '@/domain/types';
 
 import { CPCB_SUBINDEX_BREAKPOINTS } from './constants';
 import type { CpcbSubIndexBreakpoint } from './constants';

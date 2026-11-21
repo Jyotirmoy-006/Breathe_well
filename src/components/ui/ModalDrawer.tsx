@@ -41,9 +41,9 @@ export function ModalDrawer({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-stone-900/50 backdrop-blur-xs transition-opacity animate-in fade-in" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-stone-900/50 transition-opacity animate-in fade-in" />
         <Dialog.Content
-          className={`z-50 bg-[#FAF6EE] dark:bg-[#1A1D23] text-stone-900 dark:text-stone-100 p-6 ${contentPlacement}`}
+          className={`z-50 bg-card text-stone-900 dark:text-stone-100 p-6 ${contentPlacement}`}
         >
           <ModalDrawerHeader title={title} description={description} onClose={onClose} />
           <div className="mt-2">{children}</div>

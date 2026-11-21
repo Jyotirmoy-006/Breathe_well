@@ -3,7 +3,7 @@
  * @description Types for the printable 1-page emergency Family Air Plan cheat-sheet.
  */
 
-import type { AqiCategory } from '../../domain/aqi/constants';
+import type { AqiCategory } from '@/domain/aqi/constants';
 
 export interface FamilyPlanPrintData {
   readonly locationName: string;

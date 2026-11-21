@@ -3,8 +3,8 @@
  * @description Types for inhaled PM2.5 microenvironmental exposure modeling.
  */
 
-import type { UserProfile } from '../profile/types';
-import type { HourOfDay, Percentage, Pm25UgM3 } from '../types';
+import type { UserProfile } from '@/domain/profile/types';
+import type { HourOfDay, Percentage, Pm25UgM3 } from '@/domain/types';
 
 /** Microenvironment classification for daily activity locations. */
 export type ExposureMicroenvironment = 'indoors_home' | 'transit' | 'outdoors';

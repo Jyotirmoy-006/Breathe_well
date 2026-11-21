@@ -3,8 +3,8 @@
  * @description Types representing aggregate multi-action impact results and methodology disclosures.
  */
 
-import type { ActionConfidence } from '../catalog/types';
-import type { KgCo2e, Percentage } from '../types';
+import type { ActionConfidence } from '@/domain/catalog/types';
+import type { KgCo2e, Percentage } from '@/domain/types';
 
 /** Range representing lower and upper bounds of an estimated metric. */
 export interface MetricRange<T> {

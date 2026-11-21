@@ -7,14 +7,14 @@
 
 import { useMemo, useState } from 'react';
 
-import { generatePlan } from '../../domain/planner/engine';
-import type { ActionPlan } from '../../domain/planner/types';
-import { PROFILE_PRESETS } from '../../domain/profile/presets';
-import type { UserProfile } from '../../domain/profile/types';
-import { createPm25UgM3 } from '../../domain/types';
-import { DEFAULT_LOCATION } from '../location/types';
-import type { LocationItem } from '../location/types';
-import type { PlanLocale } from '../plan/types';
+import { generatePlan } from '@/domain/planner/engine';
+import type { ActionPlan } from '@/domain/planner/types';
+import { PROFILE_PRESETS } from '@/domain/profile/presets';
+import type { UserProfile } from '@/domain/profile/types';
+import { createPm25UgM3 } from '@/domain/types';
+import { DEFAULT_LOCATION } from '@/features/location/types';
+import type { LocationItem } from '@/features/location/types';
+import type { PlanLocale } from '@/features/plan/types';
 
 import { useActionSelection } from './useActionSelection';
 import { useAirQualityData } from './useAirQualityData';

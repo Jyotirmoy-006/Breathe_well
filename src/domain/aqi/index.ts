@@ -21,5 +21,5 @@ export {
 
 export type { HourlyAirQualityReading, LiveAirQualitySummary } from './types';
 
-export { createAqiIndex, createPm25UgM3 } from '../types';
-export type { AqiIndex, Pm25UgM3 } from '../types';
+export { createAqiIndex, createPm25UgM3 } from '@/domain/types';
+export type { AqiIndex, Pm25UgM3 } from '@/domain/types';

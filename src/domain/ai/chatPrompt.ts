@@ -4,7 +4,7 @@
  * Enforces strict grounding in the provided plan and CPCB guidelines, and forbids medical prescriptions.
  */
 
-import { sanitizePromptText } from '../sanitize';
+import { sanitizePromptText } from '@/domain/sanitize';
 
 /** Input parameters required to construct the grounded chat prompt. */
 export interface GroundedChatPromptInput {

@@ -7,10 +7,10 @@
 
 import type React from 'react';
 
-import { HeroSection } from '../features/hero';
-import type { useJournalState } from '../features/journal/useJournalState';
-import { ProfileSection } from '../features/profile';
-import { TimelineSection } from '../features/timeline';
+import { HeroSection } from '@/features/hero';
+import type { useJournalState } from '@/features/journal/useJournalState';
+import { ProfileSection } from '@/features/profile';
+import { TimelineSection } from '@/features/timeline';
 
 export interface MainAtmosphereSectionsProps {
   readonly state: ReturnType<typeof useJournalState>;

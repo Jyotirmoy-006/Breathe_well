@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { ProfilePreset } from '../../domain/profile/types';
+import type { ProfilePreset } from '@/domain/profile/types';
 
 export interface PresetButtonProps {
   readonly preset: ProfilePreset;
@@ -24,9 +24,9 @@ export function PresetButton({
     <button
       type="button"
       onClick={onSelect}
-      className={`min-h-[44px] p-2.5 text-left rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341] ${
+      className={`min-h-[44px] p-2.5 text-left rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         isSelected
-          ? 'border-[#1A5341] bg-[#1A5341]/10 text-stone-900 dark:border-[#2DD4BF] dark:bg-[#2DD4BF]/20 dark:text-stone-100 shadow-xs'
+          ? 'border-primary bg-primary/10 text-stone-900 dark:text-stone-100 shadow-xs'
           : 'border-stone-300 bg-white/70 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900/70 dark:hover:bg-stone-800'
       }`}
     >

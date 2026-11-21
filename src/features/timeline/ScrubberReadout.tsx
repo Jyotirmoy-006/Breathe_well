@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import { KeyboardShortcutHint } from '../../components/ui/KeyboardShortcutHint';
+import { Badge } from '@/components/ui/Badge';
+import { KeyboardShortcutHint } from '@/components/ui/KeyboardShortcutHint';
 
 import type { TimelineHour } from './types';
 
@@ -25,9 +25,7 @@ export function ScrubberReadout({ current, hourLabel }: ScrubberReadoutProps): R
         </Badge>
       </div>
       <div className="flex items-center gap-3">
-        <span className="font-mono text-sm font-bold text-[#1A5341] dark:text-[#2DD4BF]">
-          {current.pm25} µg/m³ PM2.5
-        </span>
+        <span className="font-mono text-sm font-bold text-primary">{current.pm25} µg/m³ PM2.5</span>
         <KeyboardShortcutHint shortcut="← / →" />
       </div>
     </div>

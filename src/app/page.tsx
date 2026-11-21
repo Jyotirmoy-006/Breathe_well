@@ -7,10 +7,10 @@
 
 import type React from 'react';
 
-import { JournalFooter } from '../components/layout/JournalFooter';
-import { JournalHeader } from '../components/layout/JournalHeader';
-import { ThemeProvider } from '../components/theme/ThemeContext';
-import { useJournalState } from '../features/journal/useJournalState';
+import { JournalFooter } from '@/components/layout/JournalFooter';
+import { JournalHeader } from '@/components/layout/JournalHeader';
+import { ThemeProvider } from '@/components/theme/ThemeContext';
+import { useJournalState } from '@/features/journal/useJournalState';
 
 import { JournalMainSections } from './JournalMainSections';
 

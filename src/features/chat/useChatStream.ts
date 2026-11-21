@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 
-import type { ActionPlan } from '../../domain/planner/types';
+import type { ActionPlan } from '@/domain/planner/types';
 
 interface StreamPayload {
   question: string;

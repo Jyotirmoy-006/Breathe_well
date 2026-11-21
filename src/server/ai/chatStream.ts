@@ -10,11 +10,11 @@ import {
   generateDeterministicChatAnswer,
   isMedicalAdviceQuestion,
   MEDICAL_REFUSAL_TEXT,
-} from '../../domain/ai/chatGuardrail';
-import { buildGroundedChatPrompt } from '../../domain/ai/chatPrompt';
-import type { GroundedChatPromptInput } from '../../domain/ai/chatPrompt';
-import { env } from '../env';
-import { logger } from '../logger';
+} from '@/domain/ai/chatGuardrail';
+import { buildGroundedChatPrompt } from '@/domain/ai/chatPrompt';
+import type { GroundedChatPromptInput } from '@/domain/ai/chatPrompt';
+import { env } from '@/server/env';
+import { logger } from '@/server/logger';
 
 /**
  * Creates a standard Web ReadableStream emitting the provided plain text.

@@ -24,7 +24,7 @@ export function SegmentButton<T extends string>({
       role="radio"
       aria-checked={isSelected}
       onClick={onSelect}
-      className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341] dark:focus-visible:ring-[#2DD4BF] ${
+      className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         isSelected
           ? 'bg-white text-stone-900 shadow-sm dark:bg-stone-800 dark:text-stone-100'
           : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'

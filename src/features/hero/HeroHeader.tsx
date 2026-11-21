@@ -12,9 +12,7 @@ export interface HeroHeaderProps {
 export function HeroHeader({ scrubberPm25 }: HeroHeaderProps): React.JSX.Element {
   return (
     <div className="flex items-center gap-3 border-b border-stone-300 dark:border-stone-800 pb-3">
-      <span className="font-mono text-xs font-bold text-[#1A5341] dark:text-[#2DD4BF] tracking-wider uppercase">
-        01
-      </span>
+      <span className="font-mono text-xs font-bold text-primary tracking-wider uppercase">01</span>
       <h2 id="section-air-now" className="text-xl sm:text-2xl font-bold font-serif">
         Air now
       </h2>

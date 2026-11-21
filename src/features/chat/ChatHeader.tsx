@@ -9,7 +9,7 @@ export function ChatHeader(): React.JSX.Element {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
       <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-[#1A5341] dark:bg-[#2DD4BF]" aria-hidden="true" />
+        <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
         <h3 className="text-base font-serif font-bold text-stone-900 dark:text-stone-100">
           Have a question about your plan?
         </h3>

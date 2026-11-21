@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
+import { Badge } from '@/components/ui/Badge';
 
 import type { TimelineHour } from './types';
 
@@ -38,7 +38,7 @@ export function TimelineTableRow({
     <tr
       className={
         isSelected
-          ? 'bg-[#1A5341]/10 dark:bg-[#2DD4BF]/20 font-medium'
+          ? 'bg-primary/10 font-medium'
           : 'hover:bg-stone-100/50 dark:hover:bg-stone-800/50'
       }
     >
@@ -54,7 +54,7 @@ export function TimelineTableRow({
         <button
           type="button"
           onClick={onSelect}
-          className="min-h-[32px] px-2 py-1 rounded text-xs underline text-[#1A5341] dark:text-[#2DD4BF] cursor-pointer"
+          className="min-h-[32px] px-2 py-1 rounded text-xs underline text-primary cursor-pointer"
         >
           Select
         </button>

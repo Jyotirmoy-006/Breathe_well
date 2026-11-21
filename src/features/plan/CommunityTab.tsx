@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { PlanCategoryGroup } from '../../domain/planner/types';
+import type { PlanCategoryGroup } from '@/domain/planner/types';
 
 import { ActionItemCard } from './ActionItemCard';
 import type { PlanLocale } from './types';

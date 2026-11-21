@@ -16,8 +16,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[#1A5341] text-[#F4EFE6] hover:bg-[#143F32] dark:bg-[#2DD4BF] dark:text-[#121418] dark:hover:bg-[#26bba8] shadow-sm',
+  primary: 'bg-primary text-primary-foreground hover:opacity-90 shadow-sm',
   secondary:
     'bg-stone-200 text-stone-900 hover:bg-stone-300 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700',
   outline:
@@ -39,7 +38,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   ref,
 ) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-transform duration-75 active:scale-[0.98] cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341] focus-visible:ring-offset-2 dark:focus-visible:ring-[#2DD4BF]';
+    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-transform duration-75 active:scale-[0.98] cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
   return (
     <button

@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { UserProfile } from '../../domain/profile/types';
+import type { UserProfile } from '@/domain/profile/types';
 
 import { ProfileDropdowns } from './ProfileDropdowns';
 import { ProfileToggles } from './ProfileToggles';

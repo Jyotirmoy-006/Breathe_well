@@ -3,8 +3,8 @@
  * @description Secure prompt generator with delimiter isolation and strict guardrails.
  */
 
-import type { AqiCategory } from '../aqi/constants';
-import type { UserProfile } from '../profile/types';
+import type { AqiCategory } from '@/domain/aqi/constants';
+import type { UserProfile } from '@/domain/profile/types';
 
 /** Parameters needed to compose the prompt for the generative AI assistant. */
 export interface PlanAiPromptInput {

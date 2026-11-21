@@ -3,18 +3,18 @@
  * @description Pure deterministic action plan generator filtering actions by profile and live AQI.
  */
 
-import { computeCpcbCategory } from '../aqi/category';
-import type { AqiCategory } from '../aqi/constants';
-import { ACTION_CATALOG } from '../catalog/actions';
+import { computeCpcbCategory } from '@/domain/aqi/category';
+import type { AqiCategory } from '@/domain/aqi/constants';
+import { ACTION_CATALOG } from '@/domain/catalog/actions';
 import type {
   ActionCatalogEntry,
   ActionCost,
   ActionEligibilityRules,
   ActionTimeBlock,
-} from '../catalog/types';
-import { combineActionImpacts } from '../impact/model';
-import type { BudgetTier, CommuteMode, HeatingMethod, UserProfile } from '../profile/types';
-import type { Pm25UgM3 } from '../types';
+} from '@/domain/catalog/types';
+import { combineActionImpacts } from '@/domain/impact/model';
+import type { BudgetTier, CommuteMode, HeatingMethod, UserProfile } from '@/domain/profile/types';
+import type { Pm25UgM3 } from '@/domain/types';
 
 import type { ActionPlan, PlanActionItem, TimeBlockGroup } from './types';
 

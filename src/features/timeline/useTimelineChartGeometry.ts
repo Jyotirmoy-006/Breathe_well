@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { TimelineWindows } from '../../domain/planner/types';
+import type { TimelineWindows } from '@/domain/planner/types';
 
 import { buildPathString, computeWindowRect } from './timelineChartMath';
 import type { TimelineHour } from './types';

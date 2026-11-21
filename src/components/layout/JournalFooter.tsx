@@ -13,7 +13,7 @@ import { FooterNotice } from './FooterNotice';
  */
 export function JournalFooter(): React.JSX.Element {
   return (
-    <footer className="border-t border-stone-300 dark:border-stone-800 bg-[#FAF6EE] dark:bg-[#1A1D23] py-8 text-xs text-stone-600 dark:text-stone-400">
+    <footer className="border-t border-stone-300 dark:border-stone-800 bg-card py-8 text-xs text-stone-600 dark:text-stone-400">
       <div className="max-w-6xl mx-auto px-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

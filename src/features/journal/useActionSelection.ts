@@ -7,7 +7,7 @@
 
 import { useMemo, useState } from 'react';
 
-import { getAllActions } from '../../domain/catalog/actions';
+import { getAllActions } from '@/domain/catalog/actions';
 
 export function useActionSelection() {
   const allActions = useMemo(() => getAllActions(), []);

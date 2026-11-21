@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import type { TimelineWindows } from '../../domain/planner/types';
+import { Badge } from '@/components/ui/Badge';
+import type { TimelineWindows } from '@/domain/planner/types';
 
 export interface TimelineWindowBadgesProps {
   readonly windows: TimelineWindows;

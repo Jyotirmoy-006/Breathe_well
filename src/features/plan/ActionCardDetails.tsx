@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { ActionCatalogEntry } from '../../domain/catalog/types';
+import type { ActionCatalogEntry } from '@/domain/catalog/types';
 
 import { PLAN_TRANSLATIONS } from './translations';
 import type { PlanLocale } from './types';

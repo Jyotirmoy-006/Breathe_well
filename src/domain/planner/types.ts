@@ -3,10 +3,10 @@
  * @description Type definitions for generated action plans and 48-hour timeline windows.
  */
 
-import type { AqiCategory } from '../aqi/constants';
-import type { ActionCatalogEntry, ActionTimeBlock } from '../catalog/types';
-import type { CombinedImpact } from '../impact/types';
-import type { Pm25UgM3 } from '../types';
+import type { AqiCategory } from '@/domain/aqi/constants';
+import type { ActionCatalogEntry, ActionTimeBlock } from '@/domain/catalog/types';
+import type { CombinedImpact } from '@/domain/impact/types';
+import type { Pm25UgM3 } from '@/domain/types';
 
 /** A planned action enhanced with deterministic rationale and execution priority. */
 export interface PlanActionItem {

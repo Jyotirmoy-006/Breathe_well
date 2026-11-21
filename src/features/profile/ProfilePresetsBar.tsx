@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { PROFILE_PRESETS } from '../../domain/profile/presets';
-import type { ProfilePreset } from '../../domain/profile/types';
+import { PROFILE_PRESETS } from '@/domain/profile/presets';
+import type { ProfilePreset } from '@/domain/profile/types';
 
 import { PresetButton } from './PresetButton';
 

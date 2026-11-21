@@ -33,7 +33,7 @@ export function LocationOptionItem({
       onMouseEnter={onHighlight}
       className={`min-h-[44px] px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer flex flex-col justify-center ${
         isSelected
-          ? 'bg-[#1A5341]/10 text-[#1A5341] dark:bg-[#2DD4BF]/20 dark:text-[#2DD4BF]'
+          ? 'bg-primary/10 text-primary'
           : 'text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800'
       }`}
     >

@@ -45,7 +45,7 @@ export function AqiSvgGauge({ aqi, category }: AqiSvgGaugeProps): React.JSX.Elem
           strokeDasharray={`${String(strokeDash)} 500`}
           strokeDashoffset="-84"
           strokeLinecap="round"
-          className="text-[#1A5341] dark:text-[#2DD4BF] transition-all duration-700 ease-out"
+          className="text-primary transition-all duration-700 ease-out"
         />
       </svg>
       <AqiCenterReadout aqi={aqi} category={category} />

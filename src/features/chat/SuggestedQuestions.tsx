@@ -41,7 +41,7 @@ export function SuggestedQuestions(props: SuggestedQuestionsProps): React.JSX.El
             onClick={() => {
               onSelect(q);
             }}
-            className="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-stone-100/80 dark:bg-stone-800/80 hover:bg-stone-200 dark:hover:bg-stone-700 hover:border-stone-400 dark:hover:border-stone-600 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-[#1A5341] dark:focus:ring-[#2DD4BF]"
+            className="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-stone-100/80 dark:bg-stone-800/80 hover:bg-stone-200 dark:hover:bg-stone-700 hover:border-stone-400 dark:hover:border-stone-600 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-primary"
           >
             {q}
           </button>

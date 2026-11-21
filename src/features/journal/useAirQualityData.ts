@@ -8,10 +8,9 @@
 import { useEffect, useState } from 'react';
 
 import type { WeatherExplainer } from '@/domain/weather';
-
-import type { LiveAirMetrics } from '../hero/types';
-import type { LocationItem } from '../location/types';
-import type { TimelineHour } from '../timeline/types';
+import type { LiveAirMetrics } from '@/features/hero/types';
+import type { LocationItem } from '@/features/location/types';
+import type { TimelineHour } from '@/features/timeline/types';
 
 import {
   BASELINE_LIVE_METRICS,

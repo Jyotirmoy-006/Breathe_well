@@ -5,12 +5,27 @@
 
 @import 'tailwindcss';
 
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
 a {
   color: inherit;
   text-decoration: inherit;
 }
 
-:root {
+:root,
+[data-theme='light'] {
   --background: #f4efe6;
   --foreground: #16181d;
   --card: #faf6ee;
@@ -98,14 +113,9 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 10pt !important;
-    line-height: 1.35 !important;
   }
 
-  .no-print,
-  nav,
-  header,
-  footer,
-  button:not(.print-include) {
+  .no-print {
     display: none !important;
   }
 
@@ -113,13 +123,22 @@ body {
     display: block !important;
   }
 
-  .page-break-avoid {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+  /* Expand all interactive containers cleanly */
+  details {
+    display: block !important;
   }
 
-  * {
-    box-shadow: none !important;
-    text-shadow: none !important;
+  details > summary {
+    display: none !important;
+  }
+
+  [role='tabpanel'] {
+    display: block !important;
+  }
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
   }
 }

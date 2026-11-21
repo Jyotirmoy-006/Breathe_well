@@ -7,7 +7,7 @@
 
 import type React from 'react';
 
-import type { ActionPlan } from '../../domain/planner/types';
+import type { ActionPlan } from '@/domain/planner/types';
 
 import { ChatHeader } from './ChatHeader';
 import { ChatInputForm } from './ChatInputForm';

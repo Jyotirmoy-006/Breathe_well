@@ -7,8 +7,8 @@
 
 import type React from 'react';
 
-import { LocationCombobox } from '../../features/location';
-import type { LocationItem } from '../../features/location';
+import { LocationCombobox } from '@/features/location';
+import type { LocationItem } from '@/features/location';
 
 import { HeaderControls } from './HeaderControls';
 import { HeaderMasthead } from './HeaderMasthead';
@@ -29,7 +29,7 @@ export function JournalHeader({
 }: JournalHeaderProps): React.JSX.Element {
   return (
     <header
-      className={`border-b border-stone-300 dark:border-stone-800 bg-[#FAF6EE]/80 dark:bg-[#1A1D23]/80 backdrop-blur-md sticky top-0 z-30 ${className}`}
+      className={`border-b border-stone-300 dark:border-stone-800 bg-card/80 sticky top-0 z-30 ${className}`}
     >
       <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <HeaderMasthead />

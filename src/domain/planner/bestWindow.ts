@@ -3,8 +3,8 @@
  * @description Analyzes hourly timeline forecast to identify optimal and high-hazard activity windows.
  */
 
-import { createPm25UgM3 } from '../types';
-import type { Pm25UgM3 } from '../types';
+import { createPm25UgM3 } from '@/domain/types';
+import type { Pm25UgM3 } from '@/domain/types';
 
 import type { TimelineWindow, TimelineWindows } from './types';
 

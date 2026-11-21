@@ -3,11 +3,11 @@
  * @description Baseline data for immediate server-side and initial client rendering.
  */
 
-import { analyzeTimelineWindows } from '../../domain/planner/bestWindow';
-import type { TimelineWindows } from '../../domain/planner/types';
-import { createPm25UgM3 } from '../../domain/types';
-import type { LiveAirMetrics } from '../hero/types';
-import type { TimelineHour } from '../timeline/types';
+import { analyzeTimelineWindows } from '@/domain/planner/bestWindow';
+import type { TimelineWindows } from '@/domain/planner/types';
+import { createPm25UgM3 } from '@/domain/types';
+import type { LiveAirMetrics } from '@/features/hero/types';
+import type { TimelineHour } from '@/features/timeline/types';
 
 export const BASELINE_LIVE_METRICS: LiveAirMetrics = {
   currentPm25: 285,

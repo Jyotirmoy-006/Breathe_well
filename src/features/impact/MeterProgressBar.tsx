@@ -18,7 +18,7 @@ export function MeterProgressBar({ progressRatio }: MeterProgressBarProps): Reac
       </div>
       <div className="h-3 w-full rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
         <div
-          className="h-full bg-linear-to-r from-emerald-600 to-[#1A5341] dark:from-teal-400 dark:to-emerald-500 transition-all duration-500 ease-out rounded-full"
+          className="h-full bg-linear-to-r from-emerald-600 to-primary transition-all duration-500 ease-out rounded-full"
           style={{ width: `${String(progressRatio)}%` }}
         />
       </div>

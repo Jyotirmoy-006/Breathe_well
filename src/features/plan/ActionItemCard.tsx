@@ -30,7 +30,7 @@ export function ActionItemCard({
     <div
       className={`rounded-xl border transition-all p-4 ${
         isSelected
-          ? 'border-[#1A5341] bg-white dark:border-[#2DD4BF] dark:bg-stone-900 shadow-xs'
+          ? 'border-primary bg-white dark:bg-stone-900 shadow-xs'
           : 'border-stone-200 bg-white/70 dark:border-stone-800 dark:bg-stone-900/60'
       } ${className}`}
     >

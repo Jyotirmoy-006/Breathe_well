@@ -3,7 +3,7 @@
  * @description Types for action plans, multi-language localization, and tab navigation.
  */
 
-import type { ActionPlan, PlanActionItem } from '../../domain/planner/types';
+import type { ActionPlan, PlanActionItem } from '@/domain/planner/types';
 
 export type PlanLocale = 'en' | 'hi' | 'bn';
 export type PlanTabId = 'routine' | 'home' | 'swaps' | 'community';

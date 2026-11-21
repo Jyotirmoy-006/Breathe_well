@@ -14,7 +14,7 @@ export function HeaderMasthead(): React.JSX.Element {
           (साफ़ साँस)
         </span>
       </h1>
-      <p className="text-[11px] font-mono uppercase tracking-wider text-[#1A5341] dark:text-[#2DD4BF]">
+      <p className="text-[11px] font-mono uppercase tracking-wider text-primary">
         Atmosphere Journal & Smog Defense Protocol
       </p>
     </div>

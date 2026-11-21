@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-body bg-background text-foreground antialiased">
         <a
           href="#main-content"
-          className="fixed -top-16 left-4 z-50 rounded-md bg-stone-900 px-4 py-2 text-stone-100 shadow-lg transition-all focus:top-4 focus:outline-none focus:ring-2 focus:ring-[#1A5341] dark:bg-stone-100 dark:text-stone-900"
+          className="fixed -top-16 left-4 z-50 rounded-md bg-stone-900 px-4 py-2 text-stone-100 shadow-lg transition-all focus:top-4 focus:outline-none focus:ring-2 focus:ring-primary dark:bg-stone-100 dark:text-stone-900"
         >
           Skip to main content
         </a>

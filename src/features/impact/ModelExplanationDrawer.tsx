@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import { ModalDrawer } from '../../components/ui/ModalDrawer';
+import { ModalDrawer } from '@/components/ui/ModalDrawer';
 
 import { ModelCitations } from './ModelCitations';
 import { ModelFormulas } from './ModelFormulas';

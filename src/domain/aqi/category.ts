@@ -3,7 +3,7 @@
  * @description Pure functions for CPCB AQI category classification, verdicts, and WHO multiple calculations.
  */
 
-import type { Pm25UgM3 } from '../types';
+import type { Pm25UgM3 } from '@/domain/types';
 
 import { CPCB_PM25_BREAKPOINTS_UG_M3, WHO_PM25_24H_GUIDELINE_UG_M3 } from './constants';
 import type { AqiCategory } from './constants';

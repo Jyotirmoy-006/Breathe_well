@@ -5,8 +5,8 @@
 
 import type React from 'react';
 
-import { Button } from '../../components/ui/Button';
-import type { ActionCatalogEntry } from '../../domain/catalog/types';
+import { Button } from '@/components/ui/Button';
+import type { ActionCatalogEntry } from '@/domain/catalog/types';
 
 export interface ActionCardHeaderProps {
   readonly action: ActionCatalogEntry;
@@ -31,7 +31,7 @@ export function ActionCardHeader({
           type="checkbox"
           checked={isSelected}
           onChange={onToggle}
-          className="mt-1 h-5 w-5 rounded border-stone-300 text-[#1A5341] accent-[#1A5341] dark:accent-[#2DD4BF] cursor-pointer"
+          className="mt-1 h-5 w-5 rounded border-stone-300 text-primary accent-primary cursor-pointer"
         />
         <label htmlFor={`action-check-${action.id}`} className="cursor-pointer">
           <span className="block text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">

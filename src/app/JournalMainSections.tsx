@@ -7,10 +7,10 @@
 
 import type React from 'react';
 
-import { ImpactSection } from '../features/impact';
-import type { useJournalState } from '../features/journal/useJournalState';
-import { PlanSection } from '../features/plan';
-import { PrintFamilyPlan } from '../features/print';
+import { ImpactSection } from '@/features/impact';
+import type { useJournalState } from '@/features/journal/useJournalState';
+import { PlanSection } from '@/features/plan';
+import { PrintFamilyPlan } from '@/features/print';
 
 import { MainAtmosphereSections } from './MainAtmosphereSections';
 

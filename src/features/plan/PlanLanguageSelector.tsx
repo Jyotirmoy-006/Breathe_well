@@ -48,7 +48,7 @@ export function PlanLanguageSelector({
             onClick={() => {
               onChangeLocale(lang.id);
             }}
-            className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5341] ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
               isSelected
                 ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-100'
                 : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'

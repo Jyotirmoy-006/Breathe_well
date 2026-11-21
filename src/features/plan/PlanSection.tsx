@@ -8,9 +8,9 @@
 import type React from 'react';
 import { useState } from 'react';
 
-import { Tabs } from '../../components/ui/Tabs';
-import type { TabItem } from '../../components/ui/Tabs';
-import { PlanFollowUpChat } from '../chat';
+import { Tabs } from '@/components/ui/Tabs';
+import type { TabItem } from '@/components/ui/Tabs';
+import { PlanFollowUpChat } from '@/features/chat';
 
 import { ActivePlanTabPanel } from './ActivePlanTabPanel';
 import { MedicalCautionBanner } from './MedicalCautionBanner';

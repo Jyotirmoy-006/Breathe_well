@@ -3,8 +3,8 @@
  * @description Types for What-If impact simulation, action toggles, and mathematical explanations.
  */
 
-import type { ActionCatalogEntry } from '../../domain/catalog/types';
-import type { CombinedImpact } from '../../domain/impact/types';
+import type { ActionCatalogEntry } from '@/domain/catalog/types';
+import type { CombinedImpact } from '@/domain/impact/types';
 
 export interface ImpactSectionProps {
   readonly allActions: readonly ActionCatalogEntry[];
