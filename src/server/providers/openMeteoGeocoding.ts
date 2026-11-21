@@ -6,10 +6,13 @@
 
 import { z } from 'zod';
 
+import type { GeocodingMatch } from '@/domain/location';
 import { err, ok } from '@/domain/result';
 import type { Result } from '@/domain/result';
 import { fetchJsonWithAllowlist } from '@/server/security/fetchAllowlist';
 import { sanitizeQuery } from '@/server/security/sanitize';
+
+export type { GeocodingMatch };
 
 const geocodingItemSchema = z.object({
   id: z.number(),
@@ -23,16 +26,6 @@ const geocodingItemSchema = z.object({
 const geocodingResponseSchema = z.object({
   results: z.array(geocodingItemSchema).optional(),
 });
-
-/** Validated location match returned from geocoding. */
-export interface GeocodingMatch {
-  readonly id: number;
-  readonly name: string;
-  readonly latitude: number;
-  readonly longitude: number;
-  readonly admin1?: string | undefined;
-  readonly country?: string | undefined;
-}
 
 const BASE_GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search' as const;
 const MAX_SEARCH_RESULTS_COUNT = 5;

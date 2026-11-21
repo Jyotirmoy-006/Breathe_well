@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import type { WeatherExplainer } from '@/server/providers/openMeteoForecast';
+import type { WeatherExplainer } from '@/domain/weather';
 
 export interface VerdictCardProps {
   readonly verdict: string;

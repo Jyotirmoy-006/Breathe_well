@@ -7,7 +7,8 @@
 
 import { useEffect, useState } from 'react';
 
-import type { WeatherExplainer } from '../../server/providers/openMeteoForecast';
+import type { WeatherExplainer } from '@/domain/weather';
+
 import type { LiveAirMetrics } from '../hero/types';
 import type { LocationItem } from '../location/types';
 import type { TimelineHour } from '../timeline/types';

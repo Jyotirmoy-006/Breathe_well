@@ -4,7 +4,7 @@
  */
 
 import type { AqiCategory } from '@/domain/aqi/constants';
-import type { WeatherExplainer } from '@/server/providers/openMeteoForecast';
+import type { WeatherExplainer } from '@/domain/weather';
 
 export interface LiveAirMetrics {
   readonly currentPm25: number;

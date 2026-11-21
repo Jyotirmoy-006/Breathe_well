@@ -4,7 +4,7 @@
  * Refuses medical and medication queries deterministically, and supplies grounded fallback advice.
  */
 
-import { stripNonPrintable } from '../../server/security/sanitize';
+import { stripNonPrintable } from '../sanitize';
 
 /** Medical terms and keywords that trigger immediate deterministic refusal. */
 export const MEDICAL_KEYWORDS: readonly string[] = [

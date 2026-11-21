@@ -3,7 +3,7 @@
  * @description Types for location search, geocoding coordinates, and selection states.
  */
 
-import type { GeocodingMatch } from '@/server/providers/openMeteoGeocoding';
+import type { GeocodingMatch } from '@/domain/location';
 
 export type LocationItem = GeocodingMatch;
 

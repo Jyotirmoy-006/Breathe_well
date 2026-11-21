@@ -8,7 +8,10 @@ import { z } from 'zod';
 
 import { err, ok } from '@/domain/result';
 import type { Result } from '@/domain/result';
+import type { WeatherExplainer } from '@/domain/weather';
 import { fetchJsonWithAllowlist } from '@/server/security/fetchAllowlist';
+
+export type { WeatherExplainer };
 
 /** Threshold below which horizontal air movement is considered stagnant: 5 km/h. */
 export const STAGNANT_WIND_THRESHOLD_KMH = 5;
@@ -34,18 +37,6 @@ const forecastResponseSchema = z.object({
 });
 
 type RawForecastResponse = z.infer<typeof forecastResponseSchema>;
-
-/** Structured atmospheric explainer identifying why pollution is trapped. */
-export interface WeatherExplainer {
-  readonly isStagnant: boolean;
-  readonly isShallowBoundaryLayer: boolean;
-  readonly hasTemperatureInversion: boolean;
-  readonly summary: string;
-  readonly factors: readonly string[];
-  readonly currentWindSpeedKmh: number;
-  readonly currentBoundaryLayerHeightM: number;
-  readonly currentTemperatureC: number;
-}
 
 const BASE_FORECAST_URL = 'https://api.open-meteo.com/v1/forecast' as const;
 
@@ -113,37 +104,32 @@ function buildExplainer(raw: RawForecastResponse): WeatherExplainer {
   };
 }
 
+const FORECAST_DAYS_SAMPLE = 1;
+
 /**
- * Fetches meteorological variables to analyze atmospheric ventilation and dispersion.
+ * Evaluates atmospheric stagnation, mixing height, and inversion risk.
  *
- * @param latitude - Target latitude.
- * @param longitude - Target longitude.
- * @returns Result containing WeatherExplainer or error description.
+ * @param latitude - Decimal latitude coordinate.
+ * @param longitude - Decimal longitude coordinate.
+ * @returns Result containing meteorological explainer or error string.
  */
 export async function fetchWeatherExplainer(
   latitude: number,
   longitude: number,
 ): Promise<Result<WeatherExplainer, string>> {
-  const params = new URLSearchParams({
-    latitude: latitude.toString(),
-    longitude: longitude.toString(),
-    hourly: 'wind_speed_10m,temperature_2m,boundary_layer_height',
-    forecast_days: '2',
-    timezone: 'auto',
-  });
-  const url = `${BASE_FORECAST_URL}?${params.toString()}`;
+  const url = `${BASE_FORECAST_URL}?latitude=${String(latitude)}&longitude=${String(longitude)}&hourly=wind_speed_10m,temperature_2m,boundary_layer_height&forecast_days=${String(FORECAST_DAYS_SAMPLE)}&timezone=auto`;
 
   try {
     const rawData = await fetchJsonWithAllowlist<unknown>(url);
     const parsed = forecastResponseSchema.safeParse(rawData);
 
     if (!parsed.success) {
-      return err('Failed to validate forecast API response schema.');
+      return err('Failed to parse weather forecast response schema.');
     }
 
     return ok(buildExplainer(parsed.data));
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Forecast fetch failed.';
+    const message = error instanceof Error ? error.message : 'Weather explainer fetch failed.';
     return err(message);
   }
 }

@@ -8,7 +8,7 @@ import type React from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { getAqiCategoryVerdict, getAqiHealthRecommendation } from '@/domain/aqi/category';
 import type { AqiCategory } from '@/domain/aqi/constants';
-import type { WeatherExplainer } from '@/server/providers/openMeteoForecast';
+import type { WeatherExplainer } from '@/domain/weather';
 
 import { VerdictAttribution } from './VerdictAttribution';
 import { VerdictCard } from './VerdictCard';
