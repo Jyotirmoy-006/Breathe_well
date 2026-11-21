@@ -11,10 +11,15 @@ import type { Result } from '@/domain/result';
 import { fetchJsonWithAllowlist } from '@/server/security/fetchAllowlist';
 
 /** Threshold below which horizontal air movement is considered stagnant: 5 km/h. */
-export const STAGNANT_WIND_THRESHOLD_KMH = 5 as const;
+export const STAGNANT_WIND_THRESHOLD_KMH = 5;
 
 /** Threshold below which the planetary boundary layer traps pollutants near ground: 500 m. */
-export const SHALLOW_BOUNDARY_LAYER_THRESHOLD_M = 500 as const;
+export const SHALLOW_BOUNDARY_LAYER_THRESHOLD_M = 500;
+
+const INVERSION_WIND_THRESHOLD_KMH = 8;
+const COLD_INVERSION_TEMP_C = 15;
+const DEFAULT_BOUNDARY_LAYER_HEIGHT_M = 600;
+const DEFAULT_AMBIENT_TEMPERATURE_C = 20;
 
 const forecastResponseSchema = z.object({
   latitude: z.number(),
@@ -46,8 +51,9 @@ const BASE_FORECAST_URL = 'https://api.open-meteo.com/v1/forecast' as const;
 
 function evaluateInversion(temp: number, boundaryHeight: number, windSpeed: number): boolean {
   return (
-    (boundaryHeight < SHALLOW_BOUNDARY_LAYER_THRESHOLD_M && windSpeed < 8) ||
-    (temp <= 15 && boundaryHeight < 600)
+    (boundaryHeight < SHALLOW_BOUNDARY_LAYER_THRESHOLD_M &&
+      windSpeed < INVERSION_WIND_THRESHOLD_KMH) ||
+    (temp <= COLD_INVERSION_TEMP_C && boundaryHeight < DEFAULT_BOUNDARY_LAYER_HEIGHT_M)
   );
 }
 
@@ -88,8 +94,8 @@ function compileSummary(stagnant: boolean, shallow: boolean, inversion: boolean)
 
 function buildExplainer(raw: RawForecastResponse): WeatherExplainer {
   const wind = raw.hourly.wind_speed_10m[0] ?? 0;
-  const temp = raw.hourly.temperature_2m[0] ?? 20;
-  const boundary = raw.hourly.boundary_layer_height?.[0] ?? 600;
+  const temp = raw.hourly.temperature_2m[0] ?? DEFAULT_AMBIENT_TEMPERATURE_C;
+  const boundary = raw.hourly.boundary_layer_height?.[0] ?? DEFAULT_BOUNDARY_LAYER_HEIGHT_M;
 
   const isStagnant = wind < STAGNANT_WIND_THRESHOLD_KMH;
   const isShallowBoundaryLayer = boundary < SHALLOW_BOUNDARY_LAYER_THRESHOLD_M;

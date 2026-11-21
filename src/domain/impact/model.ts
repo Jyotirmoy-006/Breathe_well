@@ -10,6 +10,13 @@ import type { Percentage } from '../types';
 import { MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT, WEEKS_PER_YEAR } from './constants';
 import type { CombinedImpact } from './types';
 
+const PERCENTAGE_FACTOR = 100;
+const DECIMAL_PRECISION = 10;
+
+function roundToOneDecimal(val: number): number {
+  return Math.round(val * DECIMAL_PRECISION) / DECIMAL_PRECISION;
+}
+
 function computeCombinedReduction(
   actions: readonly ActionCatalogEntry[],
   bound: 'low' | 'high',
@@ -17,11 +24,11 @@ function computeCombinedReduction(
   let product = 1.0;
   for (const action of actions) {
     const pct = action.coefficients.pm25ExposureReductionPct[bound];
-    const fraction = Math.max(0, Math.min(100, pct)) / 100;
+    const fraction = Math.max(0, Math.min(PERCENTAGE_FACTOR, pct)) / PERCENTAGE_FACTOR;
     product *= 1.0 - fraction;
   }
-  const rawPct = (1.0 - product) * 100;
-  const cappedPct = Math.min(MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT, Math.round(rawPct * 10) / 10);
+  const rawPct = (1.0 - product) * PERCENTAGE_FACTOR;
+  const cappedPct = Math.min(MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT, roundToOneDecimal(rawPct));
   return cappedPct as Percentage;
 }
 
@@ -33,7 +40,7 @@ function computeAdditiveCo2e(
   for (const action of actions) {
     total += action.coefficients.co2eKgPerWeek[bound];
   }
-  return Math.round(total * 10) / 10;
+  return roundToOneDecimal(total);
 }
 
 function resolveOverallConfidence(actions: readonly ActionCatalogEntry[]): ActionConfidence {
@@ -62,8 +69,8 @@ export function combineActionImpacts(actions: readonly ActionCatalogEntry[]): Co
   const lowCo2eWeek = computeAdditiveCo2e(actions, 'low');
   const highCo2eWeek = computeAdditiveCo2e(actions, 'high');
 
-  const lowCo2eYear = Math.round(lowCo2eWeek * WEEKS_PER_YEAR * 10) / 10;
-  const highCo2eYear = Math.round(highCo2eWeek * WEEKS_PER_YEAR * 10) / 10;
+  const lowCo2eYear = roundToOneDecimal(lowCo2eWeek * WEEKS_PER_YEAR);
+  const highCo2eYear = roundToOneDecimal(highCo2eWeek * WEEKS_PER_YEAR);
 
   const confidence = resolveOverallConfidence(actions);
   const basis =

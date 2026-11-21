@@ -10,7 +10,9 @@ import { z } from 'zod';
 import { analyzeTimelineWindows } from '@/domain/planner/bestWindow';
 import type { TimelineForecastPoint } from '@/domain/planner/bestWindow';
 import { createPm25UgM3 } from '@/domain/types';
+import type { AirQualityForecastData } from '@/server/providers/openMeteoAirQuality';
 import { fetchAirQualityForecast } from '@/server/providers/openMeteoAirQuality';
+import type { WeatherExplainer } from '@/server/providers/openMeteoForecast';
 import { fetchWeatherExplainer } from '@/server/providers/openMeteoForecast';
 import { airQualityRateLimiter, getClientIp } from '@/server/security/rateLimiter';
 
@@ -31,6 +33,24 @@ function checkRateLimit(headers: Headers): { allowed: boolean; retryAfter: numbe
   return {
     allowed: check.allowed,
     retryAfter: Math.ceil(check.resetMs / 1000),
+  };
+}
+
+function buildPayload(forecast: AirQualityForecastData, weatherExplainer: WeatherExplainer | null) {
+  const timeline: TimelineForecastPoint[] = forecast.hourly.map((h) => ({
+    hourIso: h.hourIso,
+    pm25: createPm25UgM3(h.pm25),
+  }));
+  const windows = analyzeTimelineWindows(timeline);
+
+  return {
+    live: forecast.live,
+    hourly: forecast.hourly,
+    cpcbCategory: forecast.live.cpcbCategory,
+    whoMultiple: forecast.live.whoMultiple,
+    weatherExplainer,
+    windows,
+    attribution: ATTRIBUTION_INFO,
   };
 }
 
@@ -68,24 +88,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: aqResult.error }, { status: 502 });
   }
 
-  const forecast = aqResult.value;
-  const timeline: TimelineForecastPoint[] = forecast.hourly.map((h) => ({
-    hourIso: h.hourIso,
-    pm25: createPm25UgM3(h.pm25),
-  }));
-  const windows = analyzeTimelineWindows(timeline);
-
-  const payload = {
-    live: forecast.live,
-    hourly: forecast.hourly,
-    cpcbCategory: forecast.live.cpcbCategory,
-    whoMultiple: forecast.live.whoMultiple,
-    weatherExplainer: weatherResult.ok ? weatherResult.value : null,
-    windows,
-    attribution: ATTRIBUTION_INFO,
-  };
-
-  return NextResponse.json(payload, {
+  const weatherExplainer = weatherResult.ok ? weatherResult.value : null;
+  return NextResponse.json(buildPayload(aqResult.value, weatherExplainer), {
     headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=120' },
   });
 }

@@ -72,17 +72,26 @@ function computeHourlyPoint(
   return { baseline, mitigated };
 }
 
-/**
- * Computes 24-hour inhaled PM2.5 exposure based on user activities and ambient levels.
- *
- * @param input - Exposure model configuration parameters.
- * @returns Comprehensive exposure metrics and hourly breakdown.
- */
-export function computeDailyExposure(input: ExposureModelInput): ExposureModelResult {
-  const commuteHours = input.commuteHours ?? DEFAULT_COMMUTE_HOURS;
-  const outdoorHours = input.outdoorHours ?? DEFAULT_OUTDOOR_HOURS;
-  const mitigationFraction = Math.max(0, Math.min(100, input.actionMitigationPct ?? 0)) / 100;
+const PERCENTAGE_BASE = 100;
+const DECIMAL_ROUNDING_SCALE = 10;
+const DEFAULT_FALLBACK_HOURS = 1;
 
+function roundToOneDecimal(value: number): number {
+  return Math.round(value * DECIMAL_ROUNDING_SCALE) / DECIMAL_ROUNDING_SCALE;
+}
+
+interface AccumulatedExposure {
+  totalBaseline: number;
+  totalMitigated: number;
+  points: HourlyExposurePoint[];
+}
+
+function accumulateExposurePoints(
+  input: ExposureModelInput,
+  commuteHours: readonly number[],
+  outdoorHours: readonly number[],
+  mitigationFraction: number,
+): AccumulatedExposure {
   let totalBaseline = 0;
   let totalMitigated = 0;
   const points: HourlyExposurePoint[] = [];
@@ -112,24 +121,44 @@ export function computeDailyExposure(input: ExposureModelInput): ExposureModelRe
       hour: point.hour,
       microenvironment: env,
       ambientPm25: point.ambientPm25,
-      baselineInhaledPm25: createPm25UgM3(Math.round(baseline * 10) / 10),
-      mitigatedInhaledPm25: createPm25UgM3(Math.round(mitigated * 10) / 10),
+      baselineInhaledPm25: createPm25UgM3(roundToOneDecimal(baseline)),
+      mitigatedInhaledPm25: createPm25UgM3(roundToOneDecimal(mitigated)),
     });
   }
 
-  const hoursCount = points.length > 0 ? points.length : 1;
+  return { totalBaseline, totalMitigated, points };
+}
+
+/**
+ * Computes 24-hour inhaled PM2.5 exposure based on user activities and ambient levels.
+ *
+ * @param input - Exposure model configuration parameters.
+ * @returns Comprehensive exposure metrics and hourly breakdown.
+ */
+export function computeDailyExposure(input: ExposureModelInput): ExposureModelResult {
+  const commuteHours = input.commuteHours ?? DEFAULT_COMMUTE_HOURS;
+  const outdoorHours = input.outdoorHours ?? DEFAULT_OUTDOOR_HOURS;
+  const rawMitigation = Math.max(0, Math.min(PERCENTAGE_BASE, input.actionMitigationPct ?? 0));
+  const mitigationFraction = rawMitigation / PERCENTAGE_BASE;
+
+  const { totalBaseline, totalMitigated, points } = accumulateExposurePoints(
+    input,
+    commuteHours,
+    outdoorHours,
+    mitigationFraction,
+  );
+
+  const hoursCount = points.length > 0 ? points.length : DEFAULT_FALLBACK_HOURS;
   const reductionRaw =
-    totalBaseline > 0 ? ((totalBaseline - totalMitigated) / totalBaseline) * 100 : 0;
-  const reduction = (Math.round(reductionRaw * 10) / 10) as Percentage;
+    totalBaseline > 0 ? ((totalBaseline - totalMitigated) / totalBaseline) * PERCENTAGE_BASE : 0;
+  const reduction = roundToOneDecimal(reductionRaw) as Percentage;
 
   return {
-    baselineExposureUgM3Hours: Math.round(totalBaseline * 10) / 10,
-    mitigatedExposureUgM3Hours: Math.round(totalMitigated * 10) / 10,
+    baselineExposureUgM3Hours: roundToOneDecimal(totalBaseline),
+    mitigatedExposureUgM3Hours: roundToOneDecimal(totalMitigated),
     reductionPercentage: reduction,
-    averageBaselineInhaledPm25: createPm25UgM3(Math.round((totalBaseline / hoursCount) * 10) / 10),
-    averageMitigatedInhaledPm25: createPm25UgM3(
-      Math.round((totalMitigated / hoursCount) * 10) / 10,
-    ),
+    averageBaselineInhaledPm25: createPm25UgM3(roundToOneDecimal(totalBaseline / hoursCount)),
+    averageMitigatedInhaledPm25: createPm25UgM3(roundToOneDecimal(totalMitigated / hoursCount)),
     hourlyPoints: points,
   };
 }

@@ -21,8 +21,19 @@ export const INFILTRATION_TRANSIT_OPEN = 0.95;
 /** Microenvironmental penetration factor for unshielded outdoor exposure. */
 export const INFILTRATION_OUTDOORS = 1.0;
 
+const MORNING_COMMUTE_HOUR_ONE = 8;
+const MORNING_COMMUTE_HOUR_TWO = 9;
+const EVENING_COMMUTE_HOUR_ONE = 18;
+const EVENING_COMMUTE_HOUR_TWO = 19;
+const DEFAULT_EVENING_OUTDOOR_HOUR = 17;
+
 /** Default commuter transit hours (08:00, 09:00, 18:00, 19:00). */
-export const DEFAULT_COMMUTE_HOURS: readonly number[] = [8, 9, 18, 19];
+export const DEFAULT_COMMUTE_HOURS: readonly number[] = [
+  MORNING_COMMUTE_HOUR_ONE,
+  MORNING_COMMUTE_HOUR_TWO,
+  EVENING_COMMUTE_HOUR_ONE,
+  EVENING_COMMUTE_HOUR_TWO,
+];
 
 /** Default evening outdoor recreational hours (17:00). */
-export const DEFAULT_OUTDOOR_HOURS: readonly number[] = [17];
+export const DEFAULT_OUTDOOR_HOURS: readonly number[] = [DEFAULT_EVENING_OUTDOOR_HOUR];

@@ -3,11 +3,11 @@
  * @description Accessible keyboard and drag scrubber for inspecting 48 hourly forecast points.
  */
 
+'use client';
+
 import type React from 'react';
 
-import { Badge } from '../../components/ui/Badge';
-import { KeyboardShortcutHint } from '../../components/ui/KeyboardShortcutHint';
-
+import { ScrubberReadout } from './ScrubberReadout';
 import type { TimelineHour } from './types';
 
 interface TimelineScrubberProps {
@@ -41,25 +41,8 @@ export function TimelineScrubber({
 
   return (
     <div className={`space-y-3 ${className}`}>
-      {/* Current Scrubber Value Readout */}
-      {current && (
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-sm">{hourLabel}</span>
-            <Badge variant={current.cpcbCategory} size="sm">
-              {current.cpcbCategory} ({current.cpcbSubIndex} AQI)
-            </Badge>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-sm font-bold text-[#1A5341] dark:text-[#2DD4BF]">
-              {current.pm25} µg/m³ PM2.5
-            </span>
-            <KeyboardShortcutHint shortcut="← / →" />
-          </div>
-        </div>
-      )}
+      {current && <ScrubberReadout current={current} hourLabel={hourLabel} />}
 
-      {/* Accessible Slider Scrubber */}
       <div className="flex items-center gap-3">
         <label htmlFor="timeline-scrubber-slider" className="sr-only">
           48-Hour Forecast Timeline Scrubber

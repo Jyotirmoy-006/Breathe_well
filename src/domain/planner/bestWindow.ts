@@ -55,6 +55,8 @@ function buildFallbackWindow(hourIso: string, pm25: Pm25UgM3): TimelineWindow {
   };
 }
 
+const ROUND_SCALE = 10;
+
 function buildWindow(
   timeline: readonly TimelineForecastPoint[],
   start: number,
@@ -62,7 +64,7 @@ function buildWindow(
   isBest: boolean,
 ): TimelineWindow {
   const avg = computeWindowAverage(timeline, start, length);
-  const roundedAvg = createPm25UgM3(Math.round(avg * 10) / 10);
+  const roundedAvg = createPm25UgM3(Math.round(avg * ROUND_SCALE) / ROUND_SCALE);
   const end = start + length - 1;
   const startPoint = getTimelinePointAt(timeline, start);
   const endPoint = getTimelinePointAt(timeline, end);

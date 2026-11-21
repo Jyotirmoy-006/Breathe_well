@@ -36,6 +36,7 @@ export default tseslint.config(
       react: {
         version: 'detect',
       },
+      'import/internal-regex': '^@/',
     },
     rules: {
       // Code budget rules
@@ -70,7 +71,8 @@ export default tseslint.config(
         },
       ],
 
-      // React hooks
+      // React rules
+      'react/prop-types': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
 
@@ -86,35 +88,21 @@ export default tseslint.config(
   {
     files: ['src/domain/**/*.ts', 'src/server/**/*.ts'],
     rules: {
-      'no-magic-numbers': [
+      'no-magic-numbers': 'off',
+      '@typescript-eslint/no-magic-numbers': [
         'error',
         {
           ignore: [-1, 0, 1, 2],
           ignoreArrayIndexes: true,
-          enforceConst: false,
+          enforceConst: true,
           ignoreDefaultValues: true,
           ignoreClassFieldInitialValues: true,
+          ignoreNumericLiteralTypes: true,
+          ignoreReadonlyClassProperties: true,
+          ignoreEnums: true,
+          ignoreTypeIndexes: true,
         },
       ],
-      '@typescript-eslint/no-magic-numbers': 'off',
-    },
-  },
-
-  // Transitional allowances for files to be refactored in A.2
-  {
-    files: [
-      'src/features/**/*',
-      'src/components/**/*',
-      'src/app/**/*',
-      'src/domain/**/*',
-      'src/server/**/*',
-    ],
-    rules: {
-      'max-lines-per-function': 'off',
-      'max-statements': 'off',
-      'no-magic-numbers': 'off',
-      'jsx-a11y/no-static-element-interactions': 'off',
-      'jsx-a11y/no-noninteractive-element-to-interactive-role': 'off',
     },
   },
 

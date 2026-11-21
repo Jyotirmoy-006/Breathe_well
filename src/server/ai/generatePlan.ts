@@ -4,8 +4,6 @@
  * Injects medical advisories and merges Gemini rationales into catalog recommendations.
  */
 
-import { requestGeminiPersonalization } from './geminiClient';
-
 import { buildPlanAiPrompt } from '@/domain/ai/prompt';
 import type { StructuredAiResponse } from '@/domain/ai/schema';
 import { getAqiCategoryVerdict } from '@/domain/aqi';
@@ -14,6 +12,8 @@ import type { ActionPlan, PlanActionItem } from '@/domain/planner/types';
 import type { UserProfile } from '@/domain/profile/types';
 import type { Pm25UgM3 } from '@/domain/types';
 import { detectPromptInjection } from '@/server/security/sanitize';
+
+import { requestGeminiPersonalization } from './geminiClient';
 
 /** Critical medical alert for Severe and Very Poor air quality categories. */
 export const SEVERE_MEDICAL_ADVISORY =
@@ -75,12 +75,17 @@ function applyAiEnhancements(
   };
 }
 
+const MAX_ACTION_IDS_FOR_PROMPT = 8;
+
 function collectAllActionIds(plan: ActionPlan): readonly string[] {
   const routineIds = plan.routine.timeBlocks.flatMap((b) => b.actions.map((a) => a.action.id));
   const homeIds = plan.homeAir.actions.map((a) => a.action.id);
   const swapIds = plan.swaps.actions.map((a) => a.action.id);
   const communityIds = plan.community.actions.map((a) => a.action.id);
-  return [...routineIds, ...homeIds, ...swapIds, ...communityIds].slice(0, 8);
+  return [...routineIds, ...homeIds, ...swapIds, ...communityIds].slice(
+    0,
+    MAX_ACTION_IDS_FOR_PROMPT,
+  );
 }
 
 function resolveAdvisory(category: string): string | undefined {

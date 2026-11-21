@@ -7,10 +7,10 @@
 import { logger } from '../logger';
 
 /** Default outbound request timeout: 8 seconds. */
-export const DEFAULT_FETCH_TIMEOUT_MS = 8_000 as const;
+export const DEFAULT_FETCH_TIMEOUT_MS = 8_000;
 
 /** Maximum response payload size: 1 MB. */
-export const MAX_RESPONSE_PAYLOAD_BYTES = 1_048_576 as const;
+export const MAX_RESPONSE_PAYLOAD_BYTES = 1_048_576;
 
 /** Permitted error categorization codes for allowlist operations. */
 export type FetchAllowlistErrorCode =

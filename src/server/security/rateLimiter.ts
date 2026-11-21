@@ -27,9 +27,9 @@ interface RateLimitRecord {
   resetTimeMs: number;
 }
 
-const DEFAULT_WINDOW_MS = 60_000 as const;
-const DEFAULT_MAX_REQUESTS = 30 as const;
-const MAX_ENTRIES_BEFORE_PRUNING = 5_000 as const;
+const DEFAULT_WINDOW_MS = 60_000;
+const DEFAULT_MAX_REQUESTS = 30;
+const MAX_ENTRIES_BEFORE_PRUNING = 5_000;
 
 class MemoryRateLimiter {
   private readonly records = new Map<string, RateLimitRecord>();

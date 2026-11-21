@@ -8,7 +8,7 @@
  * WHO 2021 PM2.5 24-hour mean guideline in micrograms per cubic metre.
  * Reference: WHO Global Air Quality Guidelines 2021.
  */
-export const WHO_PM25_24H_GUIDELINE_UG_M3 = 15 as const;
+export const WHO_PM25_24H_GUIDELINE_UG_M3 = 15;
 
 /**
  * CPCB air quality category labels for PM2.5.

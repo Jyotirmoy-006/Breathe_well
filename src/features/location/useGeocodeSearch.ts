@@ -25,15 +25,35 @@ interface ApiResponse {
   readonly error?: string;
 }
 
-/**
- * Manages debounced location search queries and results against `/api/geocode`.
- */
-export function useGeocodeSearch(): UseGeocodeSearchResult {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState<readonly LocationItem[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+function fetchLocations(
+  query: string,
+  signal: AbortSignal,
+  onSuccess: (items: readonly LocationItem[]) => void,
+  onError: (err: string) => void,
+): void {
+  void fetch(`/api/geocode?q=${encodeURIComponent(query)}`, { signal })
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`Search request failed with status ${String(res.status)}`);
+      }
+      return res.json() as Promise<ApiResponse>;
+    })
+    .then((data) => {
+      onSuccess(data.locations ?? []);
+    })
+    .catch((err: unknown) => {
+      if (!signal.aborted) {
+        onError(err instanceof Error ? err.message : 'Failed to search locations');
+      }
+    });
+}
 
+function useDebouncedGeocode(
+  query: string,
+  setResults: (items: readonly LocationItem[]) => void,
+  setIsLoading: (loading: boolean) => void,
+  setError: (err: string | null) => void,
+): void {
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length < 2) {
@@ -48,36 +68,47 @@ export function useGeocodeSearch(): UseGeocodeSearchResult {
     const controller = new AbortController();
 
     const timer = setTimeout(() => {
-      void fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal })
-        .then(async (res) => {
-          if (!res.ok) {
-            throw new Error(`Search request failed with status ${String(res.status)}`);
-          }
-          return res.json() as Promise<ApiResponse>;
-        })
-        .then((data) => {
-          setResults(data.locations ?? []);
+      fetchLocations(
+        trimmed,
+        controller.signal,
+        (items) => {
+          setResults(items);
           setIsLoading(false);
-        })
-        .catch((err: unknown) => {
-          if (controller.signal.aborted) {
-            return;
-          }
-          setError(err instanceof Error ? err.message : 'Failed to search locations');
+        },
+        (errMsg) => {
+          setError(errMsg);
           setIsLoading(false);
-        });
+        },
+      );
     }, DEBOUNCE_DELAY_MS);
 
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query]);
+  }, [query, setResults, setIsLoading, setError]);
+}
 
-  const clearResults = (): void => {
-    setResults([]);
-    setError(null);
+/**
+ * Manages debounced location search queries and results against `/api/geocode`.
+ */
+export function useGeocodeSearch(): UseGeocodeSearchResult {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<readonly LocationItem[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useDebouncedGeocode(query, setResults, setIsLoading, setError);
+
+  return {
+    query,
+    setQuery,
+    results,
+    isLoading,
+    error,
+    clearResults: () => {
+      setResults([]);
+      setError(null);
+    },
   };
-
-  return { query, setQuery, results, isLoading, error, clearResults };
 }

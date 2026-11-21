@@ -38,6 +38,9 @@ export function findBreakpoint(c: number): CpcbSubIndexBreakpoint {
  * @param pm25 - PM2.5 concentration in µg/m³.
  * @returns Branded AqiIndex between 0 and 500.
  */
+const SEVERE_PM25_CUTOFF_UG_M3 = 350;
+const MAX_CPCB_AQI = 500;
+
 export function computeCpcbSubIndex(pm25: Pm25UgM3): AqiIndex {
   if (Number.isNaN(pm25) || pm25 <= 0) {
     return createAqiIndex(0);
@@ -45,12 +48,12 @@ export function computeCpcbSubIndex(pm25: Pm25UgM3): AqiIndex {
 
   const c = Math.round(pm25);
   const bp = findBreakpoint(c);
-  if (c >= 350) {
-    return createAqiIndex(500);
+  if (c >= SEVERE_PM25_CUTOFF_UG_M3) {
+    return createAqiIndex(MAX_CPCB_AQI);
   }
 
   const factor = (bp.iHiAqi - bp.iLoAqi) / (bp.bHiUgM3 - bp.bLoUgM3);
   const index = Math.round(factor * (c - bp.bLoUgM3) + bp.iLoAqi);
 
-  return createAqiIndex(Math.min(500, Math.max(0, index)));
+  return createAqiIndex(Math.min(MAX_CPCB_AQI, Math.max(0, index)));
 }

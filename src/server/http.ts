@@ -6,7 +6,9 @@
 import { logger } from './logger';
 
 /** Default request timeout in milliseconds. */
-export const DEFAULT_HTTP_TIMEOUT_MS = 10_000 as const;
+export const DEFAULT_HTTP_TIMEOUT_MS = 10_000;
+
+const HTTP_STATUS_INTERNAL_ERROR = 500;
 
 /** Custom error representing HTTP request failures. */
 export class HttpError extends Error {
@@ -69,7 +71,7 @@ export async function httpGet<T>(url: string, options: FetchOptions = {}): Promi
     }
     const message = error instanceof Error ? error.message : 'Unknown fetch error';
     logger.error('HTTP request failed unexpectedly', { url, message });
-    throw new HttpError(message, 500);
+    throw new HttpError(message, HTTP_STATUS_INTERNAL_ERROR);
   } finally {
     clearTimeout(timer);
   }

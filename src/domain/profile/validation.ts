@@ -10,6 +10,8 @@ import type { Result } from '../result';
 
 import type { UserProfile } from './types';
 
+const MAX_HOUSEHOLD_MEMBERS = 20;
+
 /**
  * Zod validation schema for UserProfile domain entity.
  */
@@ -18,7 +20,7 @@ export const profileSchema = z.object({
     .number()
     .int('Household size must be an integer')
     .min(1, 'Household size must be at least 1')
-    .max(20, 'Household size cannot exceed 20'),
+    .max(MAX_HOUSEHOLD_MEMBERS, 'Household size cannot exceed 20'),
   children: z.boolean(),
   elderly: z.boolean(),
   sensitiveGroup: z.boolean(),

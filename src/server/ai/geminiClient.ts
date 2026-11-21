@@ -14,10 +14,10 @@ import { env } from '@/server/env';
 import { logger } from '@/server/logger';
 
 /** Timeout in milliseconds for Gemini API requests: 15 seconds. */
-export const GEMINI_TIMEOUT_MS = 15_000 as const;
+export const GEMINI_TIMEOUT_MS = 15_000;
 
 /** Exponential backoff delay for transient retries: 1 second. */
-export const RETRY_DELAY_MS = 1_000 as const;
+export const RETRY_DELAY_MS = 1_000;
 
 export type GeminiErrorCode =
   | 'AI_NOT_CONFIGURED'
@@ -105,6 +105,36 @@ async function executeWithRetry(client: GoogleGenAI, prompt: string): Promise<st
   }
 }
 
+function parseAndValidateResponse(rawText: string): Result<StructuredAiResponse, GeminiErrorCode> {
+  const cleaned = cleanResponseText(rawText);
+  const parsedJson: unknown = JSON.parse(cleaned);
+
+  const validationResult = validateAiResponse(parsedJson);
+  if (!validationResult.ok) {
+    logger.warn('Gemini response failed schema validation', { error: validationResult.error });
+    return err('SCHEMA_VALIDATION_ERROR');
+  }
+
+  if (!checkGuardrails(validationResult.value)) {
+    logger.warn('Gemini response violated medical advice guardrail');
+    return err('GUARDRAIL_VIOLATION');
+  }
+
+  return ok(validationResult.value);
+}
+
+function handleGeminiError(error: unknown): Result<StructuredAiResponse, GeminiErrorCode> {
+  const msg = error instanceof Error ? error.message : '';
+  if (msg.includes('GEMINI_TIMEOUT')) {
+    return err('GEMINI_TIMEOUT');
+  }
+  if (isTransientError(error)) {
+    return err('TRANSIENT_ERROR');
+  }
+  logger.error('Gemini invocation error', { error });
+  return err('API_ERROR');
+}
+
 /**
  * Requests structured lifestyle guidance from Gemini with safety guards and schema validation.
  *
@@ -124,30 +154,8 @@ export async function requestGeminiPersonalization(
       httpOptions: { apiVersion: 'v1beta' },
     });
     const rawText = await executeWithRetry(ai, prompt);
-    const cleaned = cleanResponseText(rawText);
-    const parsedJson: unknown = JSON.parse(cleaned);
-
-    const validationResult = validateAiResponse(parsedJson);
-    if (!validationResult.ok) {
-      logger.warn('Gemini response failed schema validation', { error: validationResult.error });
-      return err('SCHEMA_VALIDATION_ERROR');
-    }
-
-    if (!checkGuardrails(validationResult.value)) {
-      logger.warn('Gemini response violated medical advice guardrail');
-      return err('GUARDRAIL_VIOLATION');
-    }
-
-    return ok(validationResult.value);
+    return parseAndValidateResponse(rawText);
   } catch (error) {
-    const msg = error instanceof Error ? error.message : '';
-    if (msg.includes('GEMINI_TIMEOUT')) {
-      return err('GEMINI_TIMEOUT');
-    }
-    if (isTransientError(error)) {
-      return err('TRANSIENT_ERROR');
-    }
-    logger.error('Gemini invocation error', { error });
-    return err('API_ERROR');
+    return handleGeminiError(error);
   }
 }

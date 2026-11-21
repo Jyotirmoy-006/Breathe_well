@@ -13,13 +13,16 @@ export interface GroundedChatPromptInput {
   readonly aqiSummary?: Record<string, unknown> | undefined;
 }
 
+const MAX_CONTEXT_LENGTH = 1000;
+const MAX_QUESTION_LENGTH = 300;
+
 function formatSafeContext(context?: Record<string, unknown>): string {
   if (!context || Object.keys(context).length === 0) {
     return 'None provided.';
   }
   try {
     const raw = JSON.stringify(context);
-    return sanitizePromptText(raw, 1000);
+    return sanitizePromptText(raw, MAX_CONTEXT_LENGTH);
   } catch {
     return 'Context serialization error.';
   }
@@ -32,7 +35,7 @@ function formatSafeContext(context?: Record<string, unknown>): string {
  * @returns Fully formatted system and data prompt string.
  */
 export function buildGroundedChatPrompt(input: GroundedChatPromptInput): string {
-  const safeQuestion = sanitizePromptText(input.question, 300);
+  const safeQuestion = sanitizePromptText(input.question, MAX_QUESTION_LENGTH);
   const safePlanContext = formatSafeContext(input.planContext);
   const safeAqi = formatSafeContext(input.aqiSummary);
 

@@ -35,7 +35,7 @@ export interface GeocodingMatch {
 }
 
 const BASE_GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search' as const;
-const MAX_SEARCH_RESULTS_COUNT = 5 as const;
+const MAX_SEARCH_RESULTS_COUNT = 5;
 
 /**
  * Searches locations matching a query string using Open-Meteo Geocoding.

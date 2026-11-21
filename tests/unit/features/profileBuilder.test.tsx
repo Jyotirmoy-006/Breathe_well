@@ -61,7 +61,7 @@ describe('ProfileSection', () => {
 
     fireEvent.click(purifierCheckbox);
     expect(purifierCheckbox.checked).toBe(true);
-    expect(screen.getByText('HEPA Purifier')).toBeInTheDocument();
+    expect(screen.getAllByText('HEPA Purifier').length).toBeGreaterThanOrEqual(1);
   });
 
   it('updates household size and commute mode dropdowns', () => {

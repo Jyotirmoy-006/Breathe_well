@@ -8,12 +8,23 @@ import { z } from 'zod';
 import { err, ok } from '../result';
 import type { Result } from '../result';
 
+const MIN_TITLE_CHARS = 2;
+const MAX_TITLE_CHARS = 150;
+const MIN_EXPLANATION_CHARS = 5;
+const MAX_EXPLANATION_CHARS = 600;
+const MIN_RATIONALE_CHARS = 5;
+const MAX_RATIONALE_CHARS = 400;
+const MIN_NARRATIVE_CHARS = 10;
+const MAX_NARRATIVE_CHARS = 800;
+const MIN_TALKING_POINT_CHARS = 5;
+const MAX_TALKING_POINT_CHARS = 400;
+
 /**
  * Zod schema for an unquantified AI creative suggestion.
  */
 export const aiSuggestionSchema = z.object({
-  title: z.string().min(2).max(150),
-  explanation: z.string().min(5).max(600),
+  title: z.string().min(MIN_TITLE_CHARS).max(MAX_TITLE_CHARS),
+  explanation: z.string().min(MIN_EXPLANATION_CHARS).max(MAX_EXPLANATION_CHARS),
   flaggedAsUnquantified: z.literal(true).default(true),
 });
 
@@ -22,16 +33,18 @@ export const aiSuggestionSchema = z.object({
  */
 export const actionRationaleSchema = z.object({
   actionId: z.string().min(1),
-  personalRationale: z.string().min(5).max(400),
+  personalRationale: z.string().min(MIN_RATIONALE_CHARS).max(MAX_RATIONALE_CHARS),
 });
 
 /**
  * Master Zod schema validating structured GenAI plan narrative and advice.
  */
 export const structuredAiResponseSchema = z.object({
-  dayNarrative: z.string().min(10).max(800),
+  dayNarrative: z.string().min(MIN_NARRATIVE_CHARS).max(MAX_NARRATIVE_CHARS),
   actionRationales: z.array(actionRationaleSchema),
-  communityTalkingPoints: z.array(z.string().min(5).max(400)),
+  communityTalkingPoints: z.array(
+    z.string().min(MIN_TALKING_POINT_CHARS).max(MAX_TALKING_POINT_CHARS),
+  ),
   aiSuggestions: z.array(aiSuggestionSchema).default([]),
 });
 

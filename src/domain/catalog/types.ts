@@ -58,11 +58,21 @@ export interface ActionCatalogEntry {
   readonly evidenceNotes: string;
 }
 
+const MAX_EFFORT_RATING = 3;
+const MAX_REDUCTION_PCT = 100;
+const MIN_TITLE_LENGTH = 3;
+const MIN_DESCRIPTION_LENGTH = 10;
+const MIN_EVIDENCE_LENGTH = 5;
+
 /** Zod schema validating ActionCategory enum. */
 export const actionCategorySchema = z.enum(['routine', 'home', 'swap', 'community']);
 
 /** Zod schema validating ActionEffort rating. */
-export const actionEffortSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+export const actionEffortSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(MAX_EFFORT_RATING),
+]);
 
 /** Zod schema validating ActionCost tier. */
 export const actionCostSchema = z.enum(['free', 'low', 'medium', 'high']);
@@ -93,8 +103,8 @@ export const actionEligibilityRulesSchema = z.object({
 /** Zod schema validating ActionCoefficients. */
 export const actionCoefficientsSchema = z.object({
   pm25ExposureReductionPct: z.object({
-    low: z.number().min(0).max(100),
-    high: z.number().min(0).max(100),
+    low: z.number().min(0).max(MAX_REDUCTION_PCT),
+    high: z.number().min(0).max(MAX_REDUCTION_PCT),
   }),
   co2eKgPerWeek: z.object({
     low: z.number().min(0),
@@ -107,13 +117,13 @@ export const actionCoefficientsSchema = z.object({
 /** Zod schema validating a complete ActionCatalogEntry. */
 export const actionCatalogEntrySchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Must be kebab-case'),
-  title: z.string().min(3),
-  description: z.string().min(10),
+  title: z.string().min(MIN_TITLE_LENGTH),
+  description: z.string().min(MIN_DESCRIPTION_LENGTH),
   category: actionCategorySchema,
   effort: actionEffortSchema,
   cost: actionCostSchema,
   timeBlock: actionTimeBlockSchema,
   eligibilityRules: actionEligibilityRulesSchema,
   coefficients: actionCoefficientsSchema,
-  evidenceNotes: z.string().min(5),
+  evidenceNotes: z.string().min(MIN_EVIDENCE_LENGTH),
 });

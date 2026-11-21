@@ -6,17 +6,13 @@
 'use client';
 
 import type React from 'react';
-import { useState } from 'react';
 
 import type { LocationItem } from './types';
+import { useGeolocation } from './useGeolocation';
 
 export interface GeolocationButtonProps {
   readonly onLocationDetected: (loc: LocationItem) => void;
   readonly className?: string;
-}
-
-function roundToTwoDecimals(val: number): number {
-  return Math.round(val * 100) / 100;
 }
 
 /**
@@ -26,39 +22,7 @@ export function GeolocationButton({
   onLocationDetected,
   className = '',
 }: GeolocationButtonProps): React.JSX.Element {
-  const [isLocating, setIsLocating] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-
-  const handleGetLocation = (): void => {
-    if (typeof window === 'undefined' || !('geolocation' in navigator)) {
-      setStatusMessage('Geolocation is not supported by your browser.');
-      return;
-    }
-
-    setIsLocating(true);
-    setStatusMessage(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setIsLocating(false);
-        const lat = roundToTwoDecimals(pos.coords.latitude);
-        const lon = roundToTwoDecimals(pos.coords.longitude);
-        onLocationDetected({
-          id: Math.floor(lat * 1000 + lon),
-          name: `My Location (${String(lat)}°, ${String(lon)}°)`,
-          latitude: lat,
-          longitude: lon,
-          admin1: 'Nearby',
-          country: 'India',
-        });
-      },
-      (err) => {
-        setIsLocating(false);
-        setStatusMessage(err.message || 'Unable to retrieve your location.');
-      },
-      { timeout: 8000, enableHighAccuracy: false },
-    );
-  };
+  const { isLocating, statusMessage, handleGetLocation } = useGeolocation(onLocationDetected);
 
   return (
     <div>

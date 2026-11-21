@@ -54,12 +54,15 @@ export function createAqiIndex(value: number): AqiIndex {
   return value as AqiIndex;
 }
 
+const MAX_HOUR_OF_DAY = 23;
+const MAX_PERCENTAGE = 100;
+
 /**
  * Constructs a validated branded HourOfDay.
  * @param value - Integer between 0 and 23 inclusive.
  */
 export function createHourOfDay(value: number): Result<HourOfDay, string> {
-  if (!Number.isInteger(value) || value < 0 || value > 23) {
+  if (!Number.isInteger(value) || value < 0 || value > MAX_HOUR_OF_DAY) {
     return err(`HourOfDay must be an integer between 0 and 23. Received: ${String(value)}`);
   }
   return ok(value as HourOfDay);
@@ -70,7 +73,7 @@ export function createHourOfDay(value: number): Result<HourOfDay, string> {
  * @param value - Number between 0 and 100 inclusive.
  */
 export function createPercentage(value: number): Result<Percentage, string> {
-  if (Number.isNaN(value) || value < 0 || value > 100) {
+  if (Number.isNaN(value) || value < 0 || value > MAX_PERCENTAGE) {
     return err(`Percentage must be between 0 and 100. Received: ${String(value)}`);
   }
   return ok(value as Percentage);
