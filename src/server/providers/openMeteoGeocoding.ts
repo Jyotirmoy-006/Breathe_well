@@ -47,7 +47,7 @@ export async function searchLocations(
   const url = `${BASE_GEOCODING_URL}?name=${encodeURIComponent(safeQuery)}&count=${String(MAX_SEARCH_RESULTS_COUNT)}&language=en&format=json`;
 
   try {
-    const rawData = await fetchJsonWithAllowlist<unknown>(url);
+    const rawData = await fetchJsonWithAllowlist(url);
     const parsed = geocodingResponseSchema.safeParse(rawData);
 
     if (!parsed.success) {

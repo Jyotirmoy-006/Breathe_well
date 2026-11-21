@@ -120,7 +120,7 @@ export async function fetchWeatherExplainer(
   const url = `${BASE_FORECAST_URL}?latitude=${String(latitude)}&longitude=${String(longitude)}&hourly=wind_speed_10m,temperature_2m,boundary_layer_height&forecast_days=${String(FORECAST_DAYS_SAMPLE)}&timezone=auto`;
 
   try {
-    const rawData = await fetchJsonWithAllowlist<unknown>(url);
+    const rawData = await fetchJsonWithAllowlist(url);
     const parsed = forecastResponseSchema.safeParse(rawData);
 
     if (!parsed.success) {

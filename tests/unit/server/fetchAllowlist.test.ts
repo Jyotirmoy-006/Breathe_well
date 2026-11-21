@@ -4,6 +4,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 
 import {
   FetchAllowlistError,
@@ -24,6 +25,11 @@ describe('isAllowedUrl', () => {
     expect(
       isAllowedUrl('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash'),
     ).toBe(true);
+  });
+
+  it('enforces HTTPS only, rejecting plaintext HTTP even for allowlisted domains', () => {
+    expect(isAllowedUrl('http://api.open-meteo.com/v1/forecast')).toBe(false);
+    expect(isAllowedUrl('http://open-meteo.com')).toBe(false);
   });
 
   it('rejects unauthorized external hostnames', () => {
@@ -58,6 +64,17 @@ describe('fetchWithAllowlist', () => {
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
+  });
+
+  it('passes redirect: error to fetch options to prevent open redirect abuse', async () => {
+    let capturedInit: RequestInit | undefined;
+    globalThis.fetch = vi.fn().mockImplementation((_url, init?: RequestInit) => {
+      capturedInit = init;
+      return Promise.resolve(new Response('{"ok":true}', { status: 200 }));
+    });
+
+    await fetchWithAllowlist('https://api.open-meteo.com/v1/forecast');
+    expect(capturedInit?.redirect).toBe('error');
   });
 
   it('throws DOMAIN_NOT_ALLOWED before network dispatch for forbidden hosts', async () => {
@@ -116,9 +133,8 @@ describe('fetchJsonWithAllowlist', () => {
       }),
     );
 
-    const data = await fetchJsonWithAllowlist<{ status: string; data: number }>(
-      'https://api.open-meteo.com/v1/forecast',
-    );
+    const raw = await fetchJsonWithAllowlist('https://api.open-meteo.com/v1/forecast');
+    const data = z.object({ status: z.string(), data: z.number() }).parse(raw);
     expect(data.status).toBe('ok');
     expect(data.data).toBe(42);
   });
@@ -146,14 +162,35 @@ describe('fetchJsonWithAllowlist', () => {
     ).rejects.toThrow(FetchAllowlistError);
   });
 
-  it('throws RESPONSE_TOO_LARGE when response body byte count exceeds cap', async () => {
-    const largeBody = JSON.stringify({ payload: 'x'.repeat(2000) });
-    globalThis.fetch = vi.fn().mockResolvedValue(new Response(largeBody, { status: 200 }));
+  it('streams response body with running byte counter and cancels stream when exceeding cap', async () => {
+    let cancelled = false;
+    const chunk1 = new TextEncoder().encode('{"items":[');
+    const chunk2 = new TextEncoder().encode(
+      '"large-payload-chunk-that-will-tip-the-byte-limit-over-budget"',
+    );
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(chunk1);
+        controller.enqueue(chunk2);
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(stream, {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
 
     await expect(
       fetchJsonWithAllowlist('https://api.open-meteo.com/v1/forecast', undefined, {
-        maxBytes: 500,
+        maxBytes: 25,
       }),
     ).rejects.toThrow(FetchAllowlistError);
+
+    expect(cancelled).toBe(true);
   });
 });

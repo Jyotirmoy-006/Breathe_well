@@ -1,33 +1,26 @@
 /**
  * @file fetchAllowlist.ts
- * @description Outbound fetch wrapper enforcing strict hostname allowlisting, timeouts, and payload limits.
- * Prevents SSRF attacks, outbound abuse, and unbounded memory consumption.
+ * @description Outbound fetch wrapper enforcing HTTPS-only hostname allowlisting, timeouts, and payload limits.
+ * Prevents SSRF attacks, outbound abuse, open redirects, and unbounded memory consumption.
  */
 
 import { logger } from '@/server/logger';
+
+import {
+  FetchAllowlistError,
+  type FetchAllowlistErrorCode,
+  type FetchAllowlistOptions,
+} from './fetchAllowlistTypes';
+import { readResponseBodyWithLimit } from './streamReader';
+
+export { FetchAllowlistError };
+export type { FetchAllowlistErrorCode, FetchAllowlistOptions };
 
 /** Default outbound request timeout: 8 seconds. */
 export const DEFAULT_FETCH_TIMEOUT_MS = 8_000;
 
 /** Maximum response payload size: 1 MB. */
 export const MAX_RESPONSE_PAYLOAD_BYTES = 1_048_576;
-
-/** Permitted error categorization codes for allowlist operations. */
-export type FetchAllowlistErrorCode =
-  'DOMAIN_NOT_ALLOWED' | 'TIMEOUT' | 'RESPONSE_TOO_LARGE' | 'INVALID_URL' | 'HTTP_ERROR';
-
-/** Custom typed error representing allowlist and safety assertion failures. */
-export class FetchAllowlistError extends Error {
-  readonly code: FetchAllowlistErrorCode;
-  readonly status?: number | undefined;
-
-  constructor(message: string, code: FetchAllowlistErrorCode, status?: number) {
-    super(message);
-    this.name = 'FetchAllowlistError';
-    this.code = code;
-    this.status = status;
-  }
-}
 
 function matchesDomain(hostname: string): boolean {
   if (hostname === 'generativelanguage.googleapis.com') {
@@ -40,15 +33,15 @@ function matchesDomain(hostname: string): boolean {
 }
 
 /**
- * Validates whether a raw URL targets an authorized external service.
+ * Validates whether a raw URL targets an authorized external service over HTTPS.
  *
  * @param rawUrl - Target URL string.
- * @returns True if URL protocol and hostname pass the allowlist.
+ * @returns True if URL protocol is HTTPS and hostname passes the allowlist.
  */
 export function isAllowedUrl(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    if (parsed.protocol !== 'https:') {
       return false;
     }
     if (parsed.username || parsed.password) {
@@ -60,41 +53,8 @@ export function isAllowedUrl(rawUrl: string): boolean {
   }
 }
 
-/** Optional parameters for allowlisted fetch calls. */
-export interface FetchAllowlistOptions {
-  readonly timeoutMs?: number;
-  readonly maxBytes?: number;
-}
-
-function checkContentLength(response: Response, maxBytes: number): void {
-  const lengthHeader = response.headers.get('content-length');
-  if (lengthHeader) {
-    const parsed = parseInt(lengthHeader, 10);
-    if (!Number.isNaN(parsed) && parsed > maxBytes) {
-      throw new FetchAllowlistError(
-        `Response content-length ${String(parsed)} exceeds ${String(maxBytes)} byte cap.`,
-        'RESPONSE_TOO_LARGE',
-        response.status,
-      );
-    }
-  }
-}
-
-async function verifyPayloadSize(response: Response, maxBytes: number): Promise<string> {
-  const text = await response.text();
-  const byteLength = new TextEncoder().encode(text).length;
-  if (byteLength > maxBytes) {
-    throw new FetchAllowlistError(
-      `Response body size ${String(byteLength)} exceeds ${String(maxBytes)} byte cap.`,
-      'RESPONSE_TOO_LARGE',
-      response.status,
-    );
-  }
-  return text;
-}
-
 /**
- * Executes an outbound fetch ensuring domain allowlisting, timeout, and response size constraints.
+ * Executes an outbound fetch ensuring domain allowlisting, timeout, and redirect constraints.
  *
  * @param url - Destination URL string.
  * @param init - Standard RequestInit options.
@@ -118,7 +78,11 @@ export async function fetchWithAllowlist(
   }, timeoutMs);
 
   try {
-    const response = await fetch(url, { ...init, signal: controller.signal });
+    const response = await fetch(url, {
+      redirect: 'error',
+      ...init,
+      signal: controller.signal,
+    });
     return response;
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
@@ -134,19 +98,18 @@ export async function fetchWithAllowlist(
 }
 
 /**
- * Performs an allowlisted fetch and parses JSON with strict size constraints.
+ * Performs an allowlisted fetch and parses JSON with strict streaming byte counter.
  *
- * @typeParam T - Expected parsed JSON type.
  * @param url - Destination URL string.
  * @param init - Request options.
  * @param options - Custom timeout and payload size overrides.
- * @returns Parsed JSON body.
+ * @returns Parsed JSON body as unknown for explicit schema validation at the call site.
  */
-export async function fetchJsonWithAllowlist<T>(
+export async function fetchJsonWithAllowlist(
   url: string,
   init?: RequestInit,
   options?: FetchAllowlistOptions,
-): Promise<T> {
+): Promise<unknown> {
   const maxBytes = options?.maxBytes ?? MAX_RESPONSE_PAYLOAD_BYTES;
   const response = await fetchWithAllowlist(url, init, options);
 
@@ -159,7 +122,6 @@ export async function fetchJsonWithAllowlist<T>(
     );
   }
 
-  checkContentLength(response, maxBytes);
-  const rawText = await verifyPayloadSize(response, maxBytes);
-  return JSON.parse(rawText) as T;
+  const rawText = await readResponseBodyWithLimit(response, maxBytes);
+  return JSON.parse(rawText);
 }

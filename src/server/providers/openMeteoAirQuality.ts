@@ -144,7 +144,7 @@ export async function fetchAirQualityForecast(
   const url = `${BASE_AIR_QUALITY_URL}?latitude=${String(latitude)}&longitude=${String(longitude)}&hourly=pm2_5,pm10,nitrogen_dioxide,us_aqi&forecast_days=${String(FORECAST_DAYS_COUNT)}&timezone=auto`;
 
   try {
-    const rawData = await fetchJsonWithAllowlist<unknown>(url);
+    const rawData = await fetchJsonWithAllowlist(url);
     const parsed = airQualityResponseSchema.safeParse(rawData);
 
     if (!parsed.success) {
