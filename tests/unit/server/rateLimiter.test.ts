@@ -62,33 +62,50 @@ describe('rateLimiter', () => {
     expect(fresh.allowed).toBe(true);
     expect(fresh.remaining).toBe(2);
   });
+
+  it('enforces stricter bucket capacity for unknown-client requests', () => {
+    // With maxRequests = 3, unknown bucket has stricter limit (e.g. 1)
+    const first = limiter.check('unknown-client');
+    expect(first.allowed).toBe(true);
+
+    const second = limiter.check('unknown-client');
+    expect(second.allowed).toBe(false);
+  });
 });
 
 describe('getClientIp', () => {
-  it('extracts primary client IP from x-forwarded-for header with proxies', () => {
+  it('ignores untrusted x-forwarded-for header completely to prevent IP spoofing', () => {
     const headers = new Headers({
       'x-forwarded-for': '203.0.113.195, 70.41.3.18, 150.172.238.178',
     });
-    expect(getClientIp(headers)).toBe('203.0.113.195');
+    expect(getClientIp(headers)).toBe('unknown-client');
   });
 
-  it('extracts IP from x-real-ip when forwarded-for is absent', () => {
+  it('extracts IP from platform-trusted x-real-ip header even if x-forwarded-for is present', () => {
     const headers = new Headers({
+      'x-forwarded-for': 'attacker-spoofed-ip',
       'x-real-ip': '198.51.100.22',
     });
     expect(getClientIp(headers)).toBe('198.51.100.22');
   });
 
-  it('falls back to 127.0.0.1 when no IP headers are present', () => {
+  it('extracts IP from platform-trusted x-vercel-forwarded-for header', () => {
+    const headers = new Headers({
+      'x-vercel-forwarded-for': '198.51.100.33',
+    });
+    expect(getClientIp(headers)).toBe('198.51.100.33');
+  });
+
+  it('falls back to unknown-client when no trusted headers are present', () => {
     const headers = new Headers();
-    expect(getClientIp(headers)).toBe('127.0.0.1');
+    expect(getClientIp(headers)).toBe('unknown-client');
   });
 
   it('handles empty or whitespace-only header values gracefully', () => {
     const headers = new Headers({
-      'x-forwarded-for': '   ',
-      'x-real-ip': '',
+      'x-real-ip': '   ',
+      'x-vercel-forwarded-for': '',
     });
-    expect(getClientIp(headers)).toBe('127.0.0.1');
+    expect(getClientIp(headers)).toBe('unknown-client');
   });
 });

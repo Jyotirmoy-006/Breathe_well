@@ -158,4 +158,22 @@ Prior to publication, production builds must be verified with active API keys, r
 2. **PostCSS with Tailwind v4:** Integrated `@tailwindcss/postcss` and `postcss.config.mjs` ensuring atomic utility classes compile into the production bundle.
 3. **WCAG 2.1 AA Contrast Enforcement:** Updated secondary and muted text across all UI elements (`HeroVerdict`, `AqiDial`, `ImpactExposureMeter`, `JournalFooter`, `ModelExplanationDrawer`) from `text-stone-500` to `text-stone-600 dark:text-stone-400` ensuring contrast ratios exceed 5.5:1 against the `#FAF6EE` paper background.
 4. **Real-Browser Axe-Core Auditing:** Automated `@axe-core/playwright` across desktop and mobile viewports, auditing light and night themes, modal drawers, and all interactive controls with zero violations.
-5. **Opt-in Live Smoke Script:** Added `scripts/smoke-live.mjs` (`npm run smoke:live`) for opt-in verification of live Gemini response schema validation, streaming tokens, and deterministic medical guardrails without compromising CI safety.
+
+---
+
+## ADR-009: Platform-Trusted Rate Limiting and Serverless Limitations
+
+- **Date:** 2026-11-21
+- **Status:** Accepted
+- **Deciders:** SaafSaans Team
+
+### Context
+
+Relying on user-controllable headers like `x-forwarded-for` allows attackers to bypass per-IP rate limiting through header rotation. Additionally, in-memory rate limiting has fundamental scope boundaries in serverless architectures.
+
+### Decisions
+
+1. **Platform-Trusted Headers Only:** Rate-limit keys are extracted strictly from platform-injected, trusted headers: `x-real-ip` and `x-vercel-forwarded-for`. The client-controllable `x-forwarded-for` header is ignored entirely.
+2. **Stricter Shared Unknown Bucket:** Clients lacking platform-trusted IP headers are assigned to the canonical `unknown-client` key, which shares a single bucket throttled at 1/3 of the standard limit.
+3. **Serverless Concurrency Limitation:** In-memory rate limiting guards individual container instances against local resource exhaustion. In multi-instance serverless deployments (e.g. Vercel / AWS Lambda), state is isolated per container; full cross-instance global enforcement requires external persistent storage (such as Upstash Redis).
+4. **Opt-in Live Smoke Script:** Added `scripts/smoke-live.mjs` (`npm run smoke:live`) for opt-in verification of live Gemini response schema validation, streaming tokens, and deterministic medical guardrails without compromising CI safety.
