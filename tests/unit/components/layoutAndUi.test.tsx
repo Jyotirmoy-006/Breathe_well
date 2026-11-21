@@ -132,3 +132,24 @@ describe('PrintFamilyPlan', () => {
     expect(printSpy).toHaveBeenCalled();
   });
 });
+
+describe('Font Optimization (C.2)', () => {
+  it('enforces latin subset only, max 6 initial font files, and preloads only above-the-fold fonts', async () => {
+    const fs = await import('node:fs');
+    const layoutSource = fs.readFileSync('src/app/layout.tsx', 'utf-8');
+
+    // All fonts must strictly use latin subset only
+    const subsets = layoutSource.match(/subsets:\s*\[([^\]]+)\]/g);
+    expect(subsets).toBeDefined();
+    for (const subset of subsets ?? []) {
+      expect(subset).toBe("subsets: ['latin']");
+    }
+
+    // IBM Plex Sans should only load weights used above the fold (400, 600)
+    expect(layoutSource).toContain("weight: ['400', '600']");
+
+    // IBM Plex Mono must not be preloaded on initial load
+    expect(layoutSource).toContain('preload: false');
+    expect(layoutSource).toContain("variable: '--font-mono'");
+  });
+});

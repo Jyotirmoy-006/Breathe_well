@@ -22,13 +22,13 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: 'swap',
   preload: true,
   variable: '--font-body',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600'],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   display: 'swap',
-  preload: true,
+  preload: false,
   variable: '--font-mono',
   weight: ['400', '500'],
 });
