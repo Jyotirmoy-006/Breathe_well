@@ -3,7 +3,7 @@
  * @description Hand-crafted accessible SVG area chart for 48-hour PM2.5 concentration with window bands.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { TimelineWindows } from '../../domain/planner/types';
 

@@ -3,7 +3,7 @@
  * @description Accessible tablist and tab panels implementing WAI-ARIA Tabs design pattern.
  */
 
-import React from 'react';
+import type React from 'react';
 
 export interface TabItem<T extends string> {
   readonly id: T;

@@ -3,7 +3,7 @@
  * @description Slide-over drawer explaining the non-double-counting multiplicative mathematical model.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { ModalDrawer } from '../../components/ui/ModalDrawer';
 

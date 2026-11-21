@@ -3,7 +3,7 @@
  * @description Interactive checklist enabling real-time toggling of interventions for What-If simulation.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';

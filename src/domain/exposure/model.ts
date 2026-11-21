@@ -62,7 +62,7 @@ function resolveInfiltrationFactor(
 }
 
 function computeHourlyPoint(
-  hour: number,
+  _hour: number,
   ambientPm25: number,
   factor: number,
   mitigationFraction: number,

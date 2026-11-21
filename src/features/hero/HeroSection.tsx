@@ -3,7 +3,7 @@
  * @description Numbered section 01 Air now integrating the interactive skyline, particle simulation, dial, and verdict.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { AqiDial } from './AqiDial';
 import { HeroVerdict } from './HeroVerdict';

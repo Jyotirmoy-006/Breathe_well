@@ -3,7 +3,7 @@
  * @description Tab 4: Collective neighborhood and institutional air quality playbooks.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { PlanCategoryGroup } from '../../domain/planner/types';
 

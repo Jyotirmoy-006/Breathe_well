@@ -3,7 +3,7 @@
  * @description Rapid 1-click household profile presets for under 45-second onboarding.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { PROFILE_PRESETS } from '../../domain/profile/presets';
 import type { ProfilePreset } from '../../domain/profile/types';

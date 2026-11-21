@@ -3,7 +3,7 @@
  * @description Plain-language verdict banner, honest attribution callout, and AI/rule plan status pill.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '@/components/ui/Badge';
 import { getAqiCategoryVerdict, getAqiHealthRecommendation } from '@/domain/aqi/category';

@@ -3,7 +3,7 @@
  * @description Accessible form controls for granular household demographic and dwelling adjustments.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type {
   BudgetTier,

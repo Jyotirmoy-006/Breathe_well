@@ -3,7 +3,7 @@
  * @description Accessible keyboard shortcut badge indicator element.
  */
 
-import React from 'react';
+import type React from 'react';
 
 export interface KeyboardShortcutHintProps {
   readonly shortcut: string;

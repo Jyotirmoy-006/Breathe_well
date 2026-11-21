@@ -3,7 +3,7 @@
  * @description Tab 2: Ranked indoor air quality measures by exposure reduction, effort, and cost.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { PlanCategoryGroup } from '../../domain/planner/types';
 

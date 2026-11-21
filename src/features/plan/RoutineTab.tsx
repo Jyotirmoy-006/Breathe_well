@@ -3,7 +3,7 @@
  * @description Tab 1: Time-blocked daily schedule for personal exposure mitigation.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { TimeBlockGroup } from '../../domain/planner/types';
 

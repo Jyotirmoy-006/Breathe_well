@@ -7,7 +7,7 @@
 
 import { fireEvent, render } from '@testing-library/react';
 import axe from 'axe-core';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getAllActions } from '@/domain/catalog/actions';
@@ -23,7 +23,6 @@ import {
   generateBaselineHourly,
 } from '@/features/journal/journalBaseline';
 import { PlanSection } from '@/features/plan/PlanSection';
-import type { PlanTabId } from '@/features/plan/types';
 import { ProfileSection } from '@/features/profile/ProfileSection';
 import { TimelineSection } from '@/features/timeline/TimelineSection';
 
@@ -114,7 +113,7 @@ describe('Accessibility Audits (axe-core)', () => {
   });
 
   describe('PlanSection across all 4 tabs', () => {
-    function PlanSectionHarness({ initialTab }: { initialTab: PlanTabId }) {
+    function PlanSectionHarness() {
       const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(
         new Set(['routine-n95-commute']),
       );
@@ -137,24 +136,24 @@ describe('Accessibility Audits (axe-core)', () => {
     }
 
     it('passes axe audit on Routine tab', async () => {
-      const { container } = render(<PlanSectionHarness initialTab="routine" />);
+      const { container } = render(<PlanSectionHarness />);
       await checkA11y(container);
     });
 
     it('passes axe audit on Home air tab', async () => {
-      const { container, getByRole } = render(<PlanSectionHarness initialTab="routine" />);
+      const { container, getByRole } = render(<PlanSectionHarness />);
       fireEvent.click(getByRole('tab', { name: /home air/i }));
       await checkA11y(container);
     });
 
     it('passes axe audit on Swaps tab', async () => {
-      const { container, getByRole } = render(<PlanSectionHarness initialTab="routine" />);
+      const { container, getByRole } = render(<PlanSectionHarness />);
       fireEvent.click(getByRole('tab', { name: /swaps/i }));
       await checkA11y(container);
     });
 
     it('passes axe audit on Community tab', async () => {
-      const { container, getByRole } = render(<PlanSectionHarness initialTab="routine" />);
+      const { container, getByRole } = render(<PlanSectionHarness />);
       fireEvent.click(getByRole('tab', { name: /community/i }));
       await checkA11y(container);
     });

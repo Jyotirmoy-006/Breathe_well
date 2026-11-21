@@ -5,7 +5,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 
 import { LocationCombobox } from '../../features/location';
 import type { LocationItem } from '../../features/location';

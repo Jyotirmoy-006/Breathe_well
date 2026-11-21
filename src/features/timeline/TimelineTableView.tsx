@@ -3,7 +3,7 @@
  * @description Accessible tabular presentation of 48-hour forecast points for screen readers.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '../../components/ui/Badge';
 

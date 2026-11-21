@@ -3,7 +3,7 @@
  * @description Accessible segmented language selector supporting English, Hindi, and Bengali.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { PlanLocale } from './types';
 

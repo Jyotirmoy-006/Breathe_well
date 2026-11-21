@@ -3,7 +3,7 @@
  * @description Accessible editorial footer with Open-Meteo attribution, CPCB reference, and privacy policy.
  */
 
-import React from 'react';
+import type React from 'react';
 
 /**
  * Editorial footer providing citations, regulatory links, and privacy disclosures.

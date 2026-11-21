@@ -5,7 +5,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 
 /** Predefined grounded prompt suggestions for quick selection. */
 export const SUGGESTED_QUESTIONS: readonly string[] = [

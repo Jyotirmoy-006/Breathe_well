@@ -3,7 +3,7 @@
  * @description Accessible keyboard and drag scrubber for inspecting 48 hourly forecast points.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '../../components/ui/Badge';
 import { KeyboardShortcutHint } from '../../components/ui/KeyboardShortcutHint';

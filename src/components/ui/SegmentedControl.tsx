@@ -3,7 +3,7 @@
  * @description Accessible segmented chip selector with ARIA radiogroup semantics.
  */
 
-import React from 'react';
+import type React from 'react';
 
 export interface SegmentOption<T extends string> {
   readonly value: T;

@@ -3,7 +3,7 @@
  * @description Accessible CPCB air quality and metadata badge component.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { AqiCategory } from '@/domain/aqi/constants';
 

@@ -3,7 +3,7 @@
  * @description Dynamic live animated gauge visualizing exposure reduction and emissions averted.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';

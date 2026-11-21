@@ -3,7 +3,7 @@
  * @description Severe smog emergency medical advisory banner for vulnerable populations.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { PLAN_TRANSLATIONS } from './translations';
 import type { PlanLocale } from './types';

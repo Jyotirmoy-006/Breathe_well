@@ -3,7 +3,7 @@
  * @description Tab 3: Sustainable lifestyle alternatives quantifying carbon and exposure savings.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import type { PlanCategoryGroup } from '../../domain/planner/types';
 

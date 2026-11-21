@@ -3,7 +3,7 @@
  * @description Layered SVG city skyline interpolating haze opacity (0.10 to 0.85) and color tint with PM2.5.
  */
 
-import React from 'react';
+import type React from 'react';
 
 interface SkylineHazeProps {
   readonly pm25: number;

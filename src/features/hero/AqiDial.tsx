@@ -3,7 +3,7 @@
  * @description Accessible custom SVG circular gauge dial for CPCB AQI, PM2.5, and WHO multiples.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '@/components/ui/Badge';
 import type { AqiCategory } from '@/domain/aqi/constants';

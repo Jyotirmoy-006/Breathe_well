@@ -3,7 +3,7 @@
  * @description Dynamic live summary badge bar displaying active household profile parameters.
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { Badge } from '../../components/ui/Badge';
 import type { UserProfile } from '../../domain/profile/types';

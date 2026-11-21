@@ -5,7 +5,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 
 import { JournalFooter } from '../components/layout/JournalFooter';
 import { JournalHeader } from '../components/layout/JournalHeader';
