@@ -64,7 +64,7 @@ describe('chatStream', () => {
 
     const stream = await streamChatResponse({
       question: 'Is it safe for my child to play outdoors?',
-      aqiSummary: { category: 'Severe' },
+      currentPm25: 350,
     });
     const text = await readStream(stream);
     expect(text).toContain('outdoor physical exertion for children should be strictly avoided');
@@ -83,7 +83,7 @@ describe('chatStream', () => {
 
     const stream = await streamChatResponse({
       question: 'When to ventilate?',
-      aqiSummary: { category: 'Moderate' },
+      currentPm25: 75,
     });
     const text = await readStream(stream);
     expect(text).toBe('Ventilate during midday.');
@@ -99,7 +99,7 @@ describe('chatStream', () => {
 
     const stream = await streamChatResponse({
       question: 'How do I clean my filter?',
-      aqiSummary: { category: 'Severe' },
+      currentPm25: 350,
     });
     const text = await readStream(stream);
     expect(text).toContain('Corsi-Rosenthal box');

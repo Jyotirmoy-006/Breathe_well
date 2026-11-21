@@ -7,6 +7,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
+import { profileSchema } from '@/domain/profile/validation';
 import { streamChatResponse } from '@/server/ai/chatStream';
 import { chatRateLimiter, getClientIp } from '@/server/security/rateLimiter';
 import { parseBoundedJsonBody } from '@/server/security/requestBody';
@@ -14,11 +15,15 @@ import { detectPromptInjection } from '@/server/security/sanitize';
 
 export const maxDuration = 10;
 
-const chatRequestBodySchema = z.object({
-  question: z.string().min(2).max(300),
-  planContext: z.record(z.string(), z.unknown()).optional(),
-  aqiSummary: z.record(z.string(), z.unknown()).optional(),
-});
+const chatRequestBodySchema = z
+  .object({
+    question: z.string().min(2).max(300),
+    profile: profileSchema.optional(),
+    currentPm25: z.number().min(0).max(1500).optional(),
+    actionIds: z.array(z.string().max(64)).max(50).optional(),
+    locale: z.enum(['en', 'hi', 'bn']).optional(),
+  })
+  .strict();
 
 function checkRateLimit(headers: Headers): { allowed: boolean; retryAfter: number } {
   const clientIp = getClientIp(headers);
@@ -52,7 +57,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     return NextResponse.json({ error: 'Invalid chat request schema.' }, { status: 400 });
   }
 
-  const { question, planContext, aqiSummary } = parsed.data;
+  const { question } = parsed.data;
 
   if (detectPromptInjection(question)) {
     return NextResponse.json(
@@ -61,7 +66,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
   }
 
-  const stream = await streamChatResponse({ question, planContext, aqiSummary });
+  const stream = await streamChatResponse(parsed.data);
 
   return new Response(stream, {
     headers: {

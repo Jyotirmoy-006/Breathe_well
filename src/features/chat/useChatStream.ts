@@ -11,8 +11,8 @@ import type { ActionPlan } from '@/domain/planner/types';
 
 interface StreamPayload {
   question: string;
-  planContext: Record<string, unknown>;
-  aqiSummary: Record<string, unknown>;
+  currentPm25?: number;
+  actionIds?: string[];
 }
 
 async function readStreamToState(
@@ -64,6 +64,16 @@ export interface UseChatStreamParams {
     | undefined;
 }
 
+function extractPlanActionIds(plan: ActionPlan): string[] {
+  const routineIds = plan.routine.timeBlocks.flatMap((tb) =>
+    tb.actions.map((item) => item.action.id),
+  );
+  const homeAirIds = plan.homeAir.actions.map((item) => item.action.id);
+  const swapIds = plan.swaps.actions.map((item) => item.action.id);
+  const communityIds = plan.community.actions.map((item) => item.action.id);
+  return [...routineIds, ...homeAirIds, ...swapIds, ...communityIds];
+}
+
 export function useChatStream({ plan, aqiSummary }: UseChatStreamParams) {
   const [question, setQuestion] = useState('');
   const [response, setResponse] = useState('');
@@ -78,11 +88,10 @@ export function useChatStream({ plan, aqiSummary }: UseChatStreamParams) {
     setResponse('');
     setError(null);
 
-    const fallbackSummary = { category: plan.aqiCategory, currentPm25: plan.currentPm25 };
     const payload: StreamPayload = {
       question: trimmed,
-      planContext: { aqiCategory: plan.aqiCategory, currentPm25: plan.currentPm25 },
-      aqiSummary: aqiSummary ?? fallbackSummary,
+      currentPm25: aqiSummary?.currentPm25 ?? plan.currentPm25,
+      actionIds: extractPlanActionIds(plan),
     };
 
     try {

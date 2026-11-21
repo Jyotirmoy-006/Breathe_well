@@ -60,25 +60,82 @@ describe('chatGuardrail', () => {
 });
 
 describe('chatPrompt', () => {
-  it('builds grounded prompt with safe context serialization', () => {
+  it('builds grounded prompt with rebuilt plan actions and PM2.5 grounding', () => {
     const prompt = buildGroundedChatPrompt({
       question: 'When should I open windows?',
-      planContext: { aqiCategory: 'Severe', currentPm25: 350 },
-      aqiSummary: { category: 'Severe' },
+      currentPm25: 350,
+      actionIds: ['home-diy-box-fan-hepa', 'home-cross-ventilation-midday'],
     });
 
     expect(prompt).toContain('SaafSaans (साफ़ साँस) Follow-up Assistant');
     expect(prompt).toContain('STRICT GROUNDING & SAFETY RULES:');
     expect(prompt).toContain('When should I open windows?');
-    expect(prompt).toContain('"aqiCategory":"Severe"');
+    expect(prompt).toContain('CURRENT_AIR_QUALITY: PM2.5 350 µg/m³ (Severe)');
+    expect(prompt).toContain('ACTIONS_IN_PLAN:');
+    expect(prompt).toContain('DIY Corsi-Rosenthal box fan air cleaner');
   });
 
-  it('handles empty context gracefully', () => {
-    const prompt = buildGroundedChatPrompt({
+  it('handles empty context gracefully and includes locale language instruction', () => {
+    const englishPrompt = buildGroundedChatPrompt({
       question: 'General question?',
+      locale: 'en',
+    });
+    expect(englishPrompt).toContain('5. LANGUAGE: Respond in English.');
+
+    const hindiPrompt = buildGroundedChatPrompt({
+      question: 'मुझे क्या करना चाहिए?',
+      locale: 'hi',
+    });
+    expect(hindiPrompt).toContain('5. LANGUAGE: Respond strictly in Hindi (हिंदी)');
+
+    const bengaliPrompt = buildGroundedChatPrompt({
+      question: 'আমি কি করতে পারি?',
+      locale: 'bn',
+    });
+    expect(bengaliPrompt).toContain('5. LANGUAGE: Respond strictly in Bengali (বাংলা)');
+  });
+
+  it('formats profile vulnerabilities and handles unknown action ids gracefully', () => {
+    const promptWithVulns = buildGroundedChatPrompt({
+      question: 'Safeguards for home?',
+      profile: {
+        householdSize: 4,
+        children: true,
+        elderly: true,
+        sensitiveGroup: true,
+        homeType: 'apartment',
+        commuteMode: 'metro_bus',
+        cookingFuel: 'lpg_induction',
+        heatingMethod: 'electric_heater',
+        hasAirPurifier: true,
+        budget: 'flexible',
+      },
+      actionIds: ['unknown-action-id-999'],
     });
 
-    expect(prompt).toContain('None provided');
-    expect(prompt).toContain('General question?');
+    expect(promptWithVulns).toContain('Children present');
+    expect(promptWithVulns).toContain('Elderly present');
+    expect(promptWithVulns).toContain('Respiratory/Cardiac risk');
+    expect(promptWithVulns).toContain('General CPCB winter smog safeguards.');
+
+    const promptNoVulns = buildGroundedChatPrompt({
+      question: 'Safeguards for home?',
+      profile: {
+        householdSize: 2,
+        children: false,
+        elderly: false,
+        sensitiveGroup: false,
+        homeType: 'independent',
+        commuteMode: 'wfh',
+        cookingFuel: 'electric',
+        heatingMethod: 'none',
+        hasAirPurifier: false,
+        budget: 'free',
+      },
+      actionIds: [],
+    });
+
+    expect(promptNoVulns).toContain('Vulnerabilities: None reported');
+    expect(promptNoVulns).toContain('General CPCB winter smog safeguards.');
   });
 });

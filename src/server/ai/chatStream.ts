@@ -13,6 +13,8 @@ import {
 } from '@/domain/ai/chatGuardrail';
 import { buildGroundedChatPrompt } from '@/domain/ai/chatPrompt';
 import type { GroundedChatPromptInput } from '@/domain/ai/chatPrompt';
+import { computeCpcbCategory } from '@/domain/aqi/category';
+import { createPm25UgM3 } from '@/domain/types';
 import { env } from '@/server/env';
 import { logger } from '@/server/logger';
 
@@ -30,13 +32,6 @@ export function createTextStream(text: string): ReadableStream<Uint8Array> {
       controller.close();
     },
   });
-}
-
-function extractAqiCategory(aqiSummary?: Record<string, unknown>): string {
-  if (aqiSummary && typeof aqiSummary.category === 'string') {
-    return aqiSummary.category;
-  }
-  return 'Severe';
 }
 
 async function streamFromGemini(
@@ -60,9 +55,8 @@ async function streamFromGemini(
       async start(controller) {
         try {
           for await (const chunk of streamResult) {
-            const piece = chunk.text;
-            if (piece) {
-              controller.enqueue(encoder.encode(piece));
+            if (chunk.text) {
+              controller.enqueue(encoder.encode(chunk.text));
             }
           }
           controller.close();
@@ -79,29 +73,26 @@ async function streamFromGemini(
   }
 }
 
-/**
- * Processes a chat follow-up query, applying medical guardrails and streaming the response.
- *
- * @param input - The user query, plan context, and current air quality metrics.
- * @returns ReadableStream of encoded UTF-8 chunks.
- */
+const DEFAULT_CHAT_PM25 = 150;
+
 export async function streamChatResponse(
   input: GroundedChatPromptInput,
 ): Promise<ReadableStream<Uint8Array>> {
-  const { question, planContext, aqiSummary } = input;
+  const { question } = input;
 
   if (isMedicalAdviceQuestion(question)) {
     logger.info('Medical advice question blocked by guardrail', { question });
     return createTextStream(MEDICAL_REFUSAL_TEXT);
   }
 
-  const aqiCategory = extractAqiCategory(aqiSummary);
+  const pm25Value = input.currentPm25 ?? DEFAULT_CHAT_PM25;
+  const aqiCategory = computeCpcbCategory(createPm25UgM3(pm25Value));
   const fallback = generateDeterministicChatAnswer(question, aqiCategory);
 
   if (!env.GEMINI_API_KEY) {
     return createTextStream(fallback);
   }
 
-  const prompt = buildGroundedChatPrompt({ question, planContext, aqiSummary });
+  const prompt = buildGroundedChatPrompt(input);
   return streamFromGemini(env.GEMINI_API_KEY, prompt, fallback);
 }

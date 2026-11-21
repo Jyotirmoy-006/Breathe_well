@@ -102,13 +102,30 @@ describe('API Route: /api/chat', () => {
     expect(text).toBe(MEDICAL_REFUSAL_TEXT);
   });
 
-  it('returns 200 with streamed grounded guidance on valid question', async () => {
+  it('rejects unrecognized free-form fields with 400 and generic error without details', async () => {
+    const request = new NextRequest('http://localhost:3000/api/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        question: 'How to clean air?',
+        freeFormObject: { injected: 'unsafe' },
+      }),
+    });
+
+    const response = await chatPost(request);
+    expect(response.status).toBe(400);
+
+    const body = (await response.json()) as Record<string, unknown>;
+    expect(body.error).toBe('Invalid chat request schema.');
+    expect(body).not.toHaveProperty('details');
+  });
+
+  it('returns 200 with streamed grounded guidance on valid question and actionIds', async () => {
     const request = new NextRequest('http://localhost:3000/api/chat', {
       method: 'POST',
       body: JSON.stringify({
         question: 'Is it safe for my child to play outdoors today?',
-        planContext: { aqiCategory: 'Severe' },
-        aqiSummary: { category: 'Severe', currentPm25: 350 },
+        currentPm25: 350,
+        actionIds: ['routine-school-run', 'home-hepa-run'],
       }),
     });
 
