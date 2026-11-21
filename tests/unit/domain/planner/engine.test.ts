@@ -36,6 +36,14 @@ describe('Planner Engine', () => {
     expect(plan1.impact.exposureReductionPct.high).toBeGreaterThan(0);
   });
 
+  it('is strictly pure and uses provided now parameter for timestamp', () => {
+    const fixedDate = new Date('2026-11-21T10:00:00.000Z');
+    const plan1 = generatePlan(baseProfile, createPm25UgM3(150), undefined, fixedDate);
+    const plan2 = generatePlan(baseProfile, createPm25UgM3(150), undefined, fixedDate);
+    expect(plan1.generatedAtIso).toBe('2026-11-21T10:00:00.000Z');
+    expect(plan1).toEqual(plan2);
+  });
+
   it('filters out car-specific actions for non-car commuters', () => {
     const carPlan = generatePlan(baseProfile, createPm25UgM3(150));
     const bikePlan = generatePlan(

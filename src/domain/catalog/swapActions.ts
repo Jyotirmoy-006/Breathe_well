@@ -18,7 +18,7 @@ export const SWAP_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 3,
     cost: 'medium',
     timeBlock: 'all_day',
-    eligibilityRules: { maxBudget: 'medium' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 70, high: 90 },
       co2eKgPerWeek: { low: 15, high: 28 },
@@ -37,7 +37,7 @@ export const SWAP_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 2,
     cost: 'medium',
     timeBlock: 'night',
-    eligibilityRules: { needsHeating: true, maxBudget: 'medium' },
+    eligibilityRules: { needsHeating: true },
     coefficients: {
       pm25ExposureReductionPct: { low: 60, high: 85 },
       co2eKgPerWeek: { low: 8, high: 16 },
@@ -130,7 +130,7 @@ export const SWAP_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'night',
-    eligibilityRules: { needsHeating: true, maxBudget: 'low' },
+    eligibilityRules: { needsHeating: true },
     coefficients: {
       pm25ExposureReductionPct: { low: 0, high: 0 },
       co2eKgPerWeek: { low: 5, high: 10 },
@@ -148,7 +148,7 @@ export const SWAP_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 3,
     cost: 'high',
     timeBlock: 'all_day',
-    eligibilityRules: { maxBudget: 'high' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 30, high: 60 },
       co2eKgPerWeek: { low: 10, high: 22 },

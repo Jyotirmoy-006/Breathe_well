@@ -130,12 +130,14 @@ function groupRoutineActions(items: readonly PlanActionItem[]): readonly TimeBlo
  * @param profile - User demographic and dwelling profile.
  * @param currentPm25 - Real-time or forecasted PM2.5 concentration in µg/m³.
  * @param catalog - Optional custom catalog override (defaults to ACTION_CATALOG).
+ * @param now - Optional timestamp for deterministic plan generation (defaults to current date).
  * @returns Fully populated ActionPlan.
  */
 export function generatePlan(
   profile: UserProfile,
   currentPm25: Pm25UgM3,
   catalog: readonly ActionCatalogEntry[] = ACTION_CATALOG,
+  now: Date = new Date(),
 ): ActionPlan {
   const aqiCategory = computeCpcbCategory(currentPm25);
   const eligible = catalog.filter((action) => isActionEligible(action, profile, aqiCategory));
@@ -165,6 +167,6 @@ export function generatePlan(
     community: { actions: communityItems },
     impact,
     totalActionCount: items.length,
-    generatedAtIso: new Date().toISOString(),
+    generatedAtIso: now.toISOString(),
   };
 }

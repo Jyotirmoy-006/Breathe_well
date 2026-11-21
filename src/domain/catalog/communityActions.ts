@@ -37,7 +37,7 @@ export const COMMUNITY_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'night',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 25, high: 50 },
       co2eKgPerWeek: { low: 4, high: 9 },
@@ -73,7 +73,7 @@ export const COMMUNITY_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'morning',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 10, high: 25 },
       co2eKgPerWeek: { low: 0, high: 0 },
@@ -91,7 +91,7 @@ export const COMMUNITY_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 2,
     cost: 'medium',
     timeBlock: 'all_day',
-    eligibilityRules: { maxBudget: 'medium' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 15, high: 30 },
       co2eKgPerWeek: { low: 0, high: 0 },
@@ -109,7 +109,7 @@ export const COMMUNITY_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'morning',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 50, high: 80 },
       co2eKgPerWeek: { low: 0, high: 0 },

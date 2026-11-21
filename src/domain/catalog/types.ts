@@ -26,7 +26,6 @@ export interface ActionEligibilityRules {
   readonly needsTwoWheeler?: boolean;
   readonly needsHeating?: boolean;
   readonly hasPurifier?: boolean;
-  readonly maxBudget?: 'free' | 'low' | 'medium' | 'high';
   readonly minAqiCategory?: readonly string[];
 }
 
@@ -96,7 +95,6 @@ export const actionEligibilityRulesSchema = z.object({
   needsTwoWheeler: z.boolean().optional(),
   needsHeating: z.boolean().optional(),
   hasPurifier: z.boolean().optional(),
-  maxBudget: z.enum(['free', 'low', 'medium', 'high']).optional(),
   minAqiCategory: z.array(z.string()).readonly().optional(),
 });
 

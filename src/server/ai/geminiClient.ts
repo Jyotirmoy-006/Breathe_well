@@ -1,7 +1,7 @@
 /**
  * @file geminiClient.ts
  * @description Server-side Gemini client using @google/genai SDK with retry and schema validation.
- * Enforces strict 8s timeout, single retry on 429/503, JSON schema parsing, and guardrail enforcement.
+ * Enforces strict 15s timeout, single retry on 429/503, JSON schema parsing, and guardrail enforcement.
  */
 
 import { GoogleGenAI } from '@google/genai';

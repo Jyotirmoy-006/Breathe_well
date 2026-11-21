@@ -63,16 +63,17 @@ function resolveOverallConfidence(actions: readonly ActionCatalogEntry[]): Actio
  * @returns Combined impact with multiplicative exposure reduction and additive carbon savings.
  */
 export function combineActionImpacts(actions: readonly ActionCatalogEntry[]): CombinedImpact {
-  const lowRed = computeCombinedReduction(actions, 'low');
-  const highRed = computeCombinedReduction(actions, 'high');
+  const sorted = [...actions].sort((a, b) => a.id.localeCompare(b.id));
+  const lowRed = computeCombinedReduction(sorted, 'low');
+  const highRed = computeCombinedReduction(sorted, 'high');
 
-  const lowCo2eWeek = computeAdditiveCo2e(actions, 'low');
-  const highCo2eWeek = computeAdditiveCo2e(actions, 'high');
+  const lowCo2eWeek = computeAdditiveCo2e(sorted, 'low');
+  const highCo2eWeek = computeAdditiveCo2e(sorted, 'high');
 
   const lowCo2eYear = roundToOneDecimal(lowCo2eWeek * WEEKS_PER_YEAR);
   const highCo2eYear = roundToOneDecimal(highCo2eWeek * WEEKS_PER_YEAR);
 
-  const confidence = resolveOverallConfidence(actions);
+  const confidence = resolveOverallConfidence(sorted);
   const basis =
     'Multiplicative exposure model: R = 1 - Π(1 - r_i) capped at 85% physical ceiling. ' +
     'Additive carbon accounting across independent fuel and transport substitutions.';

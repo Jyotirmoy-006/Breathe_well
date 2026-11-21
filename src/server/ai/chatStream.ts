@@ -90,22 +90,18 @@ export async function streamChatResponse(
 ): Promise<ReadableStream<Uint8Array>> {
   const { question, planContext, aqiSummary } = input;
 
-  // 1. Deterministic medical advice guardrail check
   if (isMedicalAdviceQuestion(question)) {
     logger.info('Medical advice question blocked by guardrail', { question });
     return createTextStream(MEDICAL_REFUSAL_TEXT);
   }
 
-  // 2. Prepare fallback deterministic text
   const aqiCategory = extractAqiCategory(aqiSummary);
   const fallback = generateDeterministicChatAnswer(question, aqiCategory);
 
-  // 3. Fall back immediately if Gemini is not configured
   if (!env.GEMINI_API_KEY) {
     return createTextStream(fallback);
   }
 
-  // 4. Stream response via Gemini
   const prompt = buildGroundedChatPrompt({ question, planContext, aqiSummary });
   return streamFromGemini(env.GEMINI_API_KEY, prompt, fallback);
 }

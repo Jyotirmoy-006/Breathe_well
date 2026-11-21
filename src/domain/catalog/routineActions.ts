@@ -54,7 +54,7 @@ export const ROUTINE_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'morning',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 15, high: 30 },
       co2eKgPerWeek: { low: 0, high: 0 },

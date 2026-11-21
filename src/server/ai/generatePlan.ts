@@ -100,13 +100,15 @@ function resolveAdvisory(category: string): string | undefined {
  *
  * @param profile - Validated user profile.
  * @param currentPm25 - Real-time or forecasted PM2.5 in µg/m³.
+ * @param now - Optional timestamp for deterministic plan generation.
  * @returns Combined plan result with execution metadata.
  */
 export async function orchestratePlan(
   profile: UserProfile,
   currentPm25: Pm25UgM3,
+  now?: Date,
 ): Promise<OrchestratedPlanResult> {
-  const basePlan = buildDeterministicPlan(profile, currentPm25);
+  const basePlan = buildDeterministicPlan(profile, currentPm25, undefined, now);
   const advisory = resolveAdvisory(basePlan.aqiCategory);
 
   if (detectPromptInjection(JSON.stringify(profile))) {

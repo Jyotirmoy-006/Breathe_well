@@ -18,7 +18,7 @@ export const HOME_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 2,
     cost: 'low',
     timeBlock: 'all_day',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 40, high: 75 },
       co2eKgPerWeek: { low: 0, high: 0 },
@@ -90,7 +90,7 @@ export const HOME_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 1,
     cost: 'low',
     timeBlock: 'all_day',
-    eligibilityRules: { maxBudget: 'low' },
+    eligibilityRules: {},
     coefficients: {
       pm25ExposureReductionPct: { low: 2, high: 5 },
       co2eKgPerWeek: { low: 0.05, high: 0.1 },
