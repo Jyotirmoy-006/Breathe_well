@@ -3,11 +3,20 @@
  * @description Root layout for SaafSaans. Loads fonts and sets up accessibility structure.
  */
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import { headers } from 'next/headers';
 
 import './globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#121212' },
+  ],
+};
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -35,6 +44,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 /** Root metadata for SaafSaans. */
 export const metadata: Metadata = {
+  metadataBase: new URL('https://saaf-saans.vercel.app'),
   title: {
     default: 'SaafSaans — साफ़ साँस',
     template: '%s | SaafSaans',
@@ -43,6 +53,9 @@ export const metadata: Metadata = {
   keywords: ['air quality', 'AQI', 'smog', 'PM2.5', 'Delhi', 'India', 'health'],
   authors: [{ name: 'SaafSaans Team' }],
   robots: { index: true, follow: true },
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 /** Root layout component wrapping all pages. */
