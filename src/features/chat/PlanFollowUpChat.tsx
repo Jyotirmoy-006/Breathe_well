@@ -23,14 +23,16 @@ export interface PlanFollowUpChatProps {
         readonly category?: string | undefined;
       }
     | undefined;
+  readonly locale?: 'en' | 'hi' | 'bn' | undefined;
   readonly className?: string | undefined;
 }
 
 export function PlanFollowUpChat(props: PlanFollowUpChatProps): React.JSX.Element {
-  const { plan, aqiSummary, className = '' } = props;
+  const { plan, aqiSummary, locale, className = '' } = props;
   const { question, setQuestion, response, isStreaming, error, handleSubmit } = useChatStream({
     plan,
     aqiSummary,
+    locale,
   });
 
   return (

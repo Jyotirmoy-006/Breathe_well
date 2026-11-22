@@ -45,7 +45,7 @@ export function ActionItemCard({
           setIsExpanded((prev) => !prev);
         }}
       />
-      <ActionCardBadges action={action} />
+      <ActionCardBadges action={action} locale={locale} />
       {isExpanded && <ActionCardDetails action={action} rationale={rationale} locale={locale} />}
     </div>
   );

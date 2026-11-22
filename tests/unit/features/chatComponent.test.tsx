@@ -130,4 +130,36 @@ describe('PlanFollowUpChat', () => {
       expect(screen.getByRole('alert')).toHaveTextContent(/failed to query assistant/i);
     });
   });
+
+  it('sends locale in request payload when asking a question', async () => {
+    let capturedBody = '';
+    globalThis.fetch = vi.fn().mockImplementation((_url, init) => {
+      capturedBody = (init as { body: string }).body;
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode('उत्तर'));
+          controller.close();
+        },
+      });
+      return Promise.resolve(
+        new Response(stream, {
+          status: 200,
+          headers: { 'Content-Type': 'text/plain' },
+        }),
+      );
+    });
+
+    render(<PlanFollowUpChat plan={testPlan} locale="hi" />);
+
+    const input = screen.getByPlaceholderText(/ask a question about your routine/i);
+    fireEvent.change(input, { target: { value: 'क्या मास्क पहनना चाहिए?' } });
+
+    const askButton = screen.getByRole('button', { name: /^ask$/i });
+    fireEvent.click(askButton);
+
+    await waitFor(() => {
+      expect(capturedBody).toContain('"locale":"hi"');
+    });
+  });
 });

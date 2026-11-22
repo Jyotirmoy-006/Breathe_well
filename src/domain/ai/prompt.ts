@@ -12,6 +12,7 @@ export interface PlanAiPromptInput {
   readonly aqiCategory: AqiCategory;
   readonly aqiVerdict: string;
   readonly selectedActionIds: readonly string[];
+  readonly locale?: 'en' | 'hi' | 'bn' | undefined;
 }
 
 function sanitizeText(text: string): string {
@@ -34,6 +35,16 @@ function formatProfileJson(profile: UserProfile): string {
   return JSON.stringify(sanitized);
 }
 
+function getLanguageInstruction(locale?: 'en' | 'hi' | 'bn'): string {
+  if (locale === 'hi') {
+    return '5. LANGUAGE: Respond strictly in Hindi (हिंदी).';
+  }
+  if (locale === 'bn') {
+    return '5. LANGUAGE: Respond strictly in Bengali (বাংলা).';
+  }
+  return '5. LANGUAGE: Respond in English.';
+}
+
 /** Master system instruction for plan personalization. */
 export const PLAN_SYSTEM_INSTRUCTION = [
   'You are the AI lifestyle companion for SaafSaans.',
@@ -54,6 +65,7 @@ export function buildPlanAiPrompt(input: PlanAiPromptInput): string {
   const safeVerdict = sanitizeText(input.aqiVerdict);
   const safeProfile = formatProfileJson(input.profile);
   const safeActions = input.selectedActionIds.map(sanitizeText).join(', ');
+  const langRule = getLanguageInstruction(input.locale);
 
   return [
     'You are the AI lifestyle companion for SaafSaans.',
@@ -64,6 +76,7 @@ export function buildPlanAiPrompt(input: PlanAiPromptInput): string {
     '3. BE CONCISE: 1-2 sentences per rationale. Keep dayNarrative to 2-3 sentences.',
     '4. EXACT JSON SCHEMA: Return JSON matching this exact structure:',
     '{"dayNarrative":"<2-3 sentences overview>","actionRationales":[{"actionId":"<id>","personalRationale":"<1-2 sentences>"}],"communityTalkingPoints":["<point 1>"],"aiSuggestions":[{"title":"<title>","explanation":"<advice>","flaggedAsUnquantified":true}]}',
+    langRule,
     '<<<END_INSTRUCTIONS>>>',
     '<<<DATA>>>',
     `AIR QUALITY TIER: ${safeCategory}`,

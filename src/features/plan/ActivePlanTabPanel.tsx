@@ -23,6 +23,7 @@ export function ActivePlanTabPanel({
       id={`tabpanel-${activeTab}`}
       aria-labelledby={`tab-${activeTab}`}
       tabIndex={0}
+      lang={props.activeLocale}
     >
       <ActivePlanTabContent activeTab={activeTab} props={props} />
     </div>

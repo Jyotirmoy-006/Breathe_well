@@ -129,6 +129,7 @@ export async function orchestratePlan(
   profile: UserProfile,
   currentPm25: Pm25UgM3,
   now?: Date,
+  locale?: 'en' | 'hi' | 'bn',
 ): Promise<OrchestratedPlanResult> {
   const basePlan = buildDeterministicPlan(profile, currentPm25, undefined, now);
   const advisory = resolveAdvisory(basePlan.aqiCategory);
@@ -145,6 +146,7 @@ export async function orchestratePlan(
     aqiCategory: basePlan.aqiCategory,
     aqiVerdict: getAqiCategoryVerdict(basePlan.aqiCategory),
     selectedActionIds: collectAllActionIds(basePlan),
+    locale,
   };
 
   const prompt = buildPlanAiPrompt(promptInput);

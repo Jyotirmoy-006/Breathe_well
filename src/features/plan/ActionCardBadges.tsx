@@ -8,24 +8,22 @@ import type React from 'react';
 import { Badge } from '@/components/ui/Badge';
 import type { ActionCatalogEntry } from '@/domain/catalog/types';
 
-const EFFORT_LABELS: Record<number, string> = {
-  1: 'Low Effort',
-  2: 'Med Effort',
-  3: 'High Effort',
-};
-
-const COST_LABELS: Record<string, string> = {
-  free: 'Free',
-  low: 'Low Cost',
-  medium: 'Med Cost',
-  high: 'High Cost',
-};
+import { PLAN_TRANSLATIONS } from './translations';
+import type { PlanLocale } from './types';
 
 export interface ActionCardBadgesProps {
   readonly action: ActionCatalogEntry;
+  readonly locale?: PlanLocale | undefined;
 }
 
-export function ActionCardBadges({ action }: ActionCardBadgesProps): React.JSX.Element {
+export function ActionCardBadges({
+  action,
+  locale = 'en',
+}: ActionCardBadgesProps): React.JSX.Element {
+  const strings = PLAN_TRANSLATIONS[locale];
+  const costLabel = strings.costLabels[action.cost] ?? action.cost;
+  const effortLabel = strings.effortLabels[action.effort] ?? `Effort ${String(action.effort)}`;
+
   return (
     <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-100 dark:border-stone-800">
       <Badge variant="accent" size="sm">
@@ -37,10 +35,10 @@ export function ActionCardBadges({ action }: ActionCardBadgesProps): React.JSX.E
         </Badge>
       )}
       <Badge variant="neutral" size="sm">
-        {COST_LABELS[action.cost] ?? action.cost}
+        {costLabel}
       </Badge>
       <Badge variant="neutral" size="sm">
-        {EFFORT_LABELS[action.effort] ?? `Effort ${String(action.effort)}`}
+        {effortLabel}
       </Badge>
     </div>
   );

@@ -70,6 +70,7 @@ export function PlanSection(props: PlanSectionProps): React.JSX.Element {
       <PlanFollowUpChat
         plan={plan}
         aqiSummary={{ currentPm25: plan.currentPm25, category: plan.aqiCategory }}
+        locale={activeLocale}
       />
     </section>
   );

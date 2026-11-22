@@ -13,6 +13,8 @@ export interface PlanTranslation {
   readonly evidenceSource: string;
   readonly includeInImpact: string;
   readonly timeBlocks: Record<string, string>;
+  readonly effortLabels: Record<number, string>;
+  readonly costLabels: Record<string, string>;
 }
 
 export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
@@ -37,6 +39,17 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
       night: 'Night (20:00 - 06:00)',
       all_day: 'All day',
     },
+    effortLabels: {
+      1: 'Low Effort',
+      2: 'Med Effort',
+      3: 'High Effort',
+    },
+    costLabels: {
+      free: 'Free',
+      low: 'Low Cost',
+      medium: 'Med Cost',
+      high: 'High Cost',
+    },
   },
   hi: {
     title: 'आपकी व्यक्तिगत वायु सुरक्षा योजना',
@@ -58,6 +71,17 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
       night: 'रात (20:00 - 06:00)',
       all_day: 'पूरे दिन',
     },
+    effortLabels: {
+      1: 'कम',
+      2: 'मध्यम',
+      3: 'उच्च',
+    },
+    costLabels: {
+      free: 'मुफ़्त',
+      low: 'कम',
+      medium: 'मध्यम',
+      high: 'उच्च',
+    },
   },
   bn: {
     title: 'আপনার ব্যক্তিগত বায়ু সুরক্ষা পরিকল্পনা',
@@ -78,6 +102,17 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
       evening: 'সন্ধ্যা (১৬:০০ - ১৯:৩০)',
       night: 'রাত (২০:০০ - ০৬:০০)',
       all_day: 'সারাদিন',
+    },
+    effortLabels: {
+      1: 'কম',
+      2: 'মাঝারি',
+      3: 'বেশি',
+    },
+    costLabels: {
+      free: 'বিনামূল্যে',
+      low: 'কম',
+      medium: 'মাঝারি',
+      high: 'বেশি',
     },
   },
 };

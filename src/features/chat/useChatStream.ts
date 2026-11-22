@@ -13,6 +13,7 @@ interface StreamPayload {
   question: string;
   currentPm25?: number;
   actionIds?: string[];
+  locale?: 'en' | 'hi' | 'bn' | undefined;
 }
 
 async function readStreamToState(
@@ -62,6 +63,7 @@ export interface UseChatStreamParams {
         readonly category?: string | undefined;
       }
     | undefined;
+  readonly locale?: 'en' | 'hi' | 'bn' | undefined;
 }
 
 function extractPlanActionIds(plan: ActionPlan): string[] {
@@ -74,7 +76,7 @@ function extractPlanActionIds(plan: ActionPlan): string[] {
   return [...routineIds, ...homeAirIds, ...swapIds, ...communityIds];
 }
 
-export function useChatStream({ plan, aqiSummary }: UseChatStreamParams) {
+export function useChatStream({ plan, aqiSummary, locale }: UseChatStreamParams) {
   const [question, setQuestion] = useState('');
   const [response, setResponse] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -92,6 +94,7 @@ export function useChatStream({ plan, aqiSummary }: UseChatStreamParams) {
       question: trimmed,
       currentPm25: aqiSummary?.currentPm25 ?? plan.currentPm25,
       actionIds: extractPlanActionIds(plan),
+      locale,
     };
 
     try {

@@ -99,6 +99,41 @@ describe('PlanSection', () => {
     expect(
       screen.getByRole('heading', { name: /आपकी व्यक्तिगत वायु सुरक्षा योजना/i }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('lang', 'hi');
+    expect(screen.getAllByText('कम').length).toBeGreaterThan(0);
+  });
+
+  it('switches plan language to Bengali (বাংলা) and updates content, lang attribute, and badges', () => {
+    const handleLocaleChange = vi.fn();
+    const { rerender } = render(
+      <PlanSection
+        plan={testPlan}
+        activeLocale="en"
+        onLocaleChange={handleLocaleChange}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+      />,
+    );
+
+    const bengaliBtn = screen.getByRole('radio', { name: /বাংলা/i });
+    fireEvent.click(bengaliBtn);
+    expect(handleLocaleChange).toHaveBeenCalledWith('bn');
+
+    rerender(
+      <PlanSection
+        plan={testPlan}
+        activeLocale="bn"
+        onLocaleChange={handleLocaleChange}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /আপনার ব্যক্তিগত বায়ু সুরক্ষা পরিকল্পনা/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('lang', 'bn');
+    expect(screen.getAllByText('কম').length).toBeGreaterThan(0);
   });
 
   it('displays severe medical alert banner when air tier is Severe / Very Poor', () => {

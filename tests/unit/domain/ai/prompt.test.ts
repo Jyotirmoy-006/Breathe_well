@@ -55,4 +55,15 @@ describe('AI Prompt Builder', () => {
     expect(dataSection).not.toContain('<<<');
     expect(dataSection).not.toContain('>>>');
   });
+
+  it('includes language instructions matching the active locale', () => {
+    const hindiPrompt = buildPlanAiPrompt({ ...baseInput, locale: 'hi' });
+    expect(hindiPrompt).toContain('5. LANGUAGE: Respond strictly in Hindi (हिंदी).');
+
+    const bengaliPrompt = buildPlanAiPrompt({ ...baseInput, locale: 'bn' });
+    expect(bengaliPrompt).toContain('5. LANGUAGE: Respond strictly in Bengali (বাংলা).');
+
+    const englishPrompt = buildPlanAiPrompt({ ...baseInput, locale: 'en' });
+    expect(englishPrompt).toContain('5. LANGUAGE: Respond in English.');
+  });
 });
