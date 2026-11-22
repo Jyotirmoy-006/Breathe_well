@@ -162,4 +162,83 @@ describe('Planner Engine', () => {
     expect(goodHasAssembly).toBe(false);
     expect(severeHasAssembly).toBe(true);
   });
+
+  it('ranks indoor hacks by impact desc, effort asc, cost asc', () => {
+    const plan = generatePlan(baseProfile, createPm25UgM3(200));
+    const homeActions = plan.homeAir.actions;
+    expect(homeActions.length).toBeGreaterThan(1);
+
+    const costRanks: Record<string, number> = { free: 0, low: 1, medium: 2, high: 3 };
+
+    for (let i = 0; i < homeActions.length - 1; i++) {
+      const curr = homeActions[i]!.action;
+      const next = homeActions[i + 1]!.action;
+
+      const currImpact = curr.coefficients.pm25ExposureReductionPct.high;
+      const nextImpact = next.coefficients.pm25ExposureReductionPct.high;
+
+      if (currImpact !== nextImpact) {
+        expect(currImpact).toBeGreaterThanOrEqual(nextImpact);
+      } else if (curr.effort !== next.effort) {
+        expect(curr.effort).toBeLessThanOrEqual(next.effort);
+      } else {
+        expect(costRanks[curr.cost]!).toBeLessThanOrEqual(costRanks[next.cost]!);
+      }
+    }
+  });
+
+  it('adapts kitchen ventilation for biomass cooking and avoids combustion warnings for electric heaters', () => {
+    const biomassProfile: UserProfile = {
+      ...baseProfile,
+      cookingFuel: 'biomass_coal',
+      heatingMethod: 'wood_angithi',
+    };
+    const electricProfile: UserProfile = {
+      ...baseProfile,
+      cookingFuel: 'electric',
+      heatingMethod: 'electric_heater',
+    };
+
+    const biomassPlan = generatePlan(biomassProfile, createPm25UgM3(200));
+    const electricPlan = generatePlan(electricProfile, createPm25UgM3(200));
+
+    // Biomass cooking prompts kitchen exhaust with solid fuel context
+    const biomassKitchenAction = biomassPlan.homeAir.actions.find(
+      (a) => a.action.id === 'home-kitchen-exhaust',
+    );
+    expect(biomassKitchenAction?.rationale).toMatch(/biomass|solid fuel/i);
+
+    // Biomass heating gets angithi swap
+    const biomassHasAngithiSwap = biomassPlan.swaps.actions.some(
+      (a) => a.action.id === 'swap-electric-heater-angithi',
+    );
+    expect(biomassHasAngithiSwap).toBe(true);
+
+    // Electric heater avoids combustion warning and does not get angithi swap
+    const electricHasAngithiSwap = electricPlan.swaps.actions.some(
+      (a) => a.action.id === 'swap-electric-heater-angithi',
+    );
+    expect(electricHasAngithiSwap).toBe(false);
+  });
+
+  it('differentiates cross-ventilation rules between apartment and independent house', () => {
+    const apartmentPlan = generatePlan(
+      { ...baseProfile, homeType: 'apartment' },
+      createPm25UgM3(150),
+    );
+    const independentPlan = generatePlan(
+      { ...baseProfile, homeType: 'independent' },
+      createPm25UgM3(150),
+    );
+
+    const aptVent = apartmentPlan.homeAir.actions.find(
+      (a) => a.action.id === 'home-cross-ventilation-midday',
+    );
+    const indVent = independentPlan.homeAir.actions.find(
+      (a) => a.action.id === 'home-cross-ventilation-midday',
+    );
+
+    expect(aptVent?.rationale).toMatch(/apartment|corridor|balcony/i);
+    expect(indVent?.rationale).toMatch(/independent|dual-aspect|windward/i);
+  });
 });

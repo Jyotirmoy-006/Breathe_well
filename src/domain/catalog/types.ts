@@ -22,11 +22,12 @@ export type ActionConfidence = 'high' | 'medium' | 'assumption';
 
 /** Rules determining whether an action applies to a specific user profile and AQI. */
 export interface ActionEligibilityRules {
-  readonly needsCar?: boolean;
-  readonly needsTwoWheeler?: boolean;
-  readonly needsHeating?: boolean;
-  readonly hasPurifier?: boolean;
-  readonly minAqiCategory?: readonly string[];
+  readonly needsCar?: boolean | undefined;
+  readonly needsTwoWheeler?: boolean | undefined;
+  readonly needsHeating?: boolean | undefined;
+  readonly needsCombustionHeating?: boolean | undefined;
+  readonly hasPurifier?: boolean | undefined;
+  readonly minAqiCategory?: readonly string[] | undefined;
 }
 
 /** Quantitative impact coefficients for exposure reduction and carbon savings. */
@@ -94,6 +95,7 @@ export const actionEligibilityRulesSchema = z.object({
   needsCar: z.boolean().optional(),
   needsTwoWheeler: z.boolean().optional(),
   needsHeating: z.boolean().optional(),
+  needsCombustionHeating: z.boolean().optional(),
   hasPurifier: z.boolean().optional(),
   minAqiCategory: z.array(z.string()).readonly().optional(),
 });

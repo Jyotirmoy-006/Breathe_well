@@ -37,3 +37,18 @@ export const DEFAULT_COMMUTE_HOURS: readonly number[] = [
 
 /** Default evening outdoor recreational hours (17:00). */
 export const DEFAULT_OUTDOOR_HOURS: readonly number[] = [DEFAULT_EVENING_OUTDOOR_HOUR];
+
+/** Reference low adult 24-hour minute ventilation volume in m³/day. */
+export const ADULT_DAILY_INHALATION_M3_LOW = 12;
+
+/** Reference high adult 24-hour minute ventilation volume in m³/day. */
+export const ADULT_DAILY_INHALATION_M3_HIGH = 16;
+
+/** Demographic vulnerability increment for children (higher minute volume/kg). */
+export const DEMO_CHILDREN_FACTOR = 0.25;
+
+/** Demographic vulnerability increment for elderly adults (impaired clearance). */
+export const DEMO_ELDERLY_FACTOR = 0.15;
+
+/** Demographic vulnerability increment for sensitive respiratory/cardiac groups. */
+export const DEMO_SENSITIVE_FACTOR = 0.3;

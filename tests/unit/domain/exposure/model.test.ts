@@ -100,4 +100,37 @@ describe('Exposure Model', () => {
     expect(result.baselineExposureUgM3Hours).toBe(0);
     expect(result.hourlyPoints).toHaveLength(0);
   });
+
+  it('visibly scales exposure and inhaled dose numbers with demographic vulnerabilities', () => {
+    const ambient = generate24hAmbient(200);
+    const defaultProfile = {
+      hasAirPurifier: false,
+      commuteMode: 'car_ac' as const,
+      children: false,
+      elderly: false,
+      sensitiveGroup: false,
+    };
+    const vulnerableProfile = {
+      hasAirPurifier: false,
+      commuteMode: 'car_ac' as const,
+      children: true,
+      elderly: true,
+      sensitiveGroup: true,
+    };
+
+    const baseResult = computeDailyExposure({
+      profile: defaultProfile,
+      hourlyAmbient: ambient,
+    });
+    const vulnerableResult = computeDailyExposure({
+      profile: vulnerableProfile,
+      hourlyAmbient: ambient,
+    });
+
+    expect(vulnerableResult.inhaledDoseUgDay.high).toBeGreaterThan(
+      baseResult.inhaledDoseUgDay.high,
+    );
+    expect(vulnerableResult.inhaledDoseUgDay.low).toBeGreaterThan(baseResult.inhaledDoseUgDay.low);
+    expect(vulnerableResult.inhaledDoseRangeFormatted).toMatch(/[\d,]+–[\d,]+\sµg\/day/);
+  });
 });

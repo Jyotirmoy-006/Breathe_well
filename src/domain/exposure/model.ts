@@ -8,8 +8,13 @@ import { createPm25UgM3 } from '@/domain/types';
 import type { Percentage } from '@/domain/types';
 
 import {
+  ADULT_DAILY_INHALATION_M3_HIGH,
+  ADULT_DAILY_INHALATION_M3_LOW,
   DEFAULT_COMMUTE_HOURS,
   DEFAULT_OUTDOOR_HOURS,
+  DEMO_CHILDREN_FACTOR,
+  DEMO_ELDERLY_FACTOR,
+  DEMO_SENSITIVE_FACTOR,
   INFILTRATION_INDOORS_HOME_NO_PURIFIER,
   INFILTRATION_INDOORS_HOME_WITH_PURIFIER,
   INFILTRATION_OUTDOORS,
@@ -22,6 +27,7 @@ import type {
   ExposureModelInput,
   ExposureModelResult,
   HourlyExposurePoint,
+  InhaledDoseRange,
 } from './types';
 
 function resolveMicroenvironment(
@@ -129,6 +135,28 @@ function accumulateExposurePoints(
   return { totalBaseline, totalMitigated, points };
 }
 
+function computeDemographicFactor(profile?: ExposureModelInput['profile']): number {
+  let factor = 1.0;
+  if (profile?.children) factor += DEMO_CHILDREN_FACTOR;
+  if (profile?.elderly) factor += DEMO_ELDERLY_FACTOR;
+  if (profile?.sensitiveGroup) factor += DEMO_SENSITIVE_FACTOR;
+  return factor;
+}
+
+function computeInhaledDose(
+  mitigatedUgM3Hours: number,
+  hoursCount: number,
+  demographicFactor: number,
+): { inhaledDoseUgDay: InhaledDoseRange; inhaledDoseRangeFormatted: string } {
+  const avgMitigated = hoursCount > 0 ? mitigatedUgM3Hours / hoursCount : 0;
+  const lowDose = Math.round(avgMitigated * ADULT_DAILY_INHALATION_M3_LOW * demographicFactor);
+  const highDose = Math.round(avgMitigated * ADULT_DAILY_INHALATION_M3_HIGH * demographicFactor);
+  return {
+    inhaledDoseUgDay: { low: lowDose, high: highDose },
+    inhaledDoseRangeFormatted: `${lowDose.toLocaleString()}–${highDose.toLocaleString()} µg/day`,
+  };
+}
+
 /**
  * Computes 24-hour inhaled PM2.5 exposure based on user activities and ambient levels.
  *
@@ -152,6 +180,11 @@ export function computeDailyExposure(input: ExposureModelInput): ExposureModelRe
   const reductionRaw =
     totalBaseline > 0 ? ((totalBaseline - totalMitigated) / totalBaseline) * PERCENTAGE_BASE : 0;
   const reduction = roundToOneDecimal(reductionRaw) as Percentage;
+  const dose = computeInhaledDose(
+    totalMitigated,
+    hoursCount,
+    computeDemographicFactor(input.profile),
+  );
 
   return {
     baselineExposureUgM3Hours: roundToOneDecimal(totalBaseline),
@@ -159,6 +192,8 @@ export function computeDailyExposure(input: ExposureModelInput): ExposureModelRe
     reductionPercentage: reduction,
     averageBaselineInhaledPm25: createPm25UgM3(roundToOneDecimal(totalBaseline / hoursCount)),
     averageMitigatedInhaledPm25: createPm25UgM3(roundToOneDecimal(totalMitigated / hoursCount)),
+    inhaledDoseUgDay: dose.inhaledDoseUgDay,
+    inhaledDoseRangeFormatted: dose.inhaledDoseRangeFormatted,
     hourlyPoints: points,
   };
 }

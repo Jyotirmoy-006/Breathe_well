@@ -37,7 +37,7 @@ export const SWAP_ACTIONS: readonly ActionCatalogEntry[] = [
     effort: 2,
     cost: 'medium',
     timeBlock: 'night',
-    eligibilityRules: { needsHeating: true },
+    eligibilityRules: { needsHeating: true, needsCombustionHeating: true },
     coefficients: {
       pm25ExposureReductionPct: { low: 60, high: 85 },
       co2eKgPerWeek: { low: 8, high: 16 },

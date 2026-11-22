@@ -16,6 +16,8 @@ import { combineActionImpacts } from '@/domain/impact/model';
 import type { BudgetTier, CommuteMode, HeatingMethod, UserProfile } from '@/domain/profile/types';
 import type { Pm25UgM3 } from '@/domain/types';
 
+import { rankHomeActions } from './ranking';
+import { generateRationale } from './rationales';
 import type { ActionPlan, PlanActionItem, TimeBlockGroup } from './types';
 
 const TIME_BLOCKS: readonly ActionTimeBlock[] = [
@@ -55,6 +57,9 @@ function checkDwellingEligibility(
   if (rules.needsHeating && heatingMethod === 'none') {
     return false;
   }
+  if (rules.needsCombustionHeating && heatingMethod !== 'wood_angithi') {
+    return false;
+  }
   if (rules.hasPurifier !== undefined && rules.hasPurifier !== hasPurifier) {
     return false;
   }
@@ -84,37 +89,6 @@ function isActionEligible(
     return false;
   }
   return checkBudget(action.cost, profile.budget);
-}
-
-function generateVulnerableRationale(
-  action: ActionCatalogEntry,
-  profile: UserProfile,
-): string | undefined {
-  if (profile.children && action.category === 'community') {
-    return 'Protects school-going children in the society during high pollution.';
-  }
-  if (profile.elderly && action.category === 'home') {
-    return 'Safeguards vulnerable senior family members in indoor living areas.';
-  }
-  if (profile.commuteMode === 'two_wheeler' && action.timeBlock === 'commute') {
-    return 'Crucial protective barrier against direct roadway vehicular exhaust.';
-  }
-  return undefined;
-}
-
-function generateRationale(
-  action: ActionCatalogEntry,
-  profile: UserProfile,
-  category: AqiCategory,
-): string {
-  const vulnerable = generateVulnerableRationale(action, profile);
-  if (vulnerable) {
-    return vulnerable;
-  }
-  if (category === 'Severe' || category === 'Very Poor') {
-    return `Priority measure for ${category} air quality: ${action.coefficients.basis}.`;
-  }
-  return `Targeted mitigation: ${action.coefficients.basis}.`;
 }
 
 function groupRoutineActions(items: readonly PlanActionItem[]): readonly TimeBlockGroup[] {
@@ -149,7 +123,7 @@ export function generatePlan(
   }));
 
   const routineItems = items.filter((item) => item.action.category === 'routine');
-  const homeItems = items.filter((item) => item.action.category === 'home');
+  const homeItems = rankHomeActions(items.filter((item) => item.action.category === 'home'));
   const swapItems = items.filter((item) => item.action.category === 'swap');
   const communityItems = items.filter((item) => item.action.category === 'community');
 
