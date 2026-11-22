@@ -45,6 +45,27 @@ describe('PlanSection', () => {
     expect(screen.getByText(/06:00 AM – 09:00 AM/i)).toBeInTheDocument();
   });
 
+  it('renders explicit night block in Routine tab with nocturnal inversion guidance', () => {
+    render(
+      <PlanSection
+        plan={testPlan}
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+      />,
+    );
+
+    // Assert explicit night block heading
+    expect(screen.getByText(/Night \(08:00 PM – 06:00 AM\)/i)).toBeInTheDocument();
+
+    // Assert nocturnal inversion guidance copy
+    expect(screen.getByText(/Nocturnal Inversion Advisory/i)).toBeInTheDocument();
+
+    // Assert nocturnal inversion action title
+    expect(screen.getByText(/Nocturnal inversion bedroom seal/i)).toBeInTheDocument();
+  });
+
   it('switches between Home air, Swaps, and Community tabs', () => {
     render(
       <PlanSection

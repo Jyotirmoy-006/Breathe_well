@@ -154,4 +154,22 @@ export const ROUTINE_ACTIONS: readonly ActionCatalogEntry[] = [
     evidenceNotes:
       'ASHRAE filtration maintenance guidelines (Note: captures coarse dust; PM2.5 reduction is an assumption).',
   },
+  {
+    id: 'routine-night-inversion-seal',
+    title: 'Nocturnal inversion bedroom seal',
+    description:
+      'Seal bedroom windows before sunset (around 7 PM) to block nocturnal radiation inversion trapping toxic surface smog overnight.',
+    category: 'routine',
+    effort: 1,
+    cost: 'free',
+    timeBlock: 'night',
+    eligibilityRules: {},
+    coefficients: {
+      pm25ExposureReductionPct: { low: 20, high: 40 },
+      co2eKgPerWeek: { low: 0, high: 0 },
+      basis: 'Thermal radiation inversion trapping cold air pool and surface particulates',
+      confidence: 'high',
+    },
+    evidenceNotes: 'IMD & CPCB boundary-layer thermal inversion dynamics during winter nights.',
+  },
 ] as const;
