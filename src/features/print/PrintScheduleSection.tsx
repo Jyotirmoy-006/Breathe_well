@@ -13,20 +13,20 @@ export function PrintScheduleSection(): React.JSX.Element {
       </h2>
       <div className="grid grid-cols-2 gap-2 text-[11px]">
         <div>
-          <strong>Morning (06:00-09:00):</strong> Keep windows sealed; avoid morning jogs/outdoor
-          yoga.
+          <strong>Morning (06:00 AM – 09:00 AM):</strong> Keep windows sealed; avoid morning
+          jogs/outdoor yoga.
         </div>
         <div>
           <strong>Commute Hours:</strong> Wear fitted N95 mask; seal car AC on internal
           recirculation.
         </div>
         <div>
-          <strong>Midday (11:00-15:00):</strong> Optimal outdoor window if sunlight breaks surface
-          inversion.
+          <strong>Midday (11:00 AM – 03:00 PM):</strong> Optimal outdoor window if sunlight breaks
+          surface inversion.
         </div>
         <div>
-          <strong>Night (20:00-06:00):</strong> Run HEPA filter on quiet/sleep mode in closed
-          bedrooms.
+          <strong>Night (08:00 PM – 06:00 AM):</strong> Run HEPA filter on quiet/sleep mode in
+          closed bedrooms.
         </div>
       </div>
     </div>

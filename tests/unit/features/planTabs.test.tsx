@@ -42,6 +42,7 @@ describe('PlanSection', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /routine/i })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/morning/i)).toBeInTheDocument();
+    expect(screen.getByText(/06:00 AM – 09:00 AM/i)).toBeInTheDocument();
   });
 
   it('switches between Home air, Swaps, and Community tabs', () => {

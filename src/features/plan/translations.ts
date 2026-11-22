@@ -32,11 +32,11 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
     evidenceSource: 'Evidence source',
     includeInImpact: 'Include in impact simulation',
     timeBlocks: {
-      morning: 'Morning (06:00 - 09:00)',
+      morning: 'Morning (06:00 AM – 09:00 AM)',
       commute: 'Commute hours',
-      midday: 'Midday (11:00 - 15:00)',
-      evening: 'Evening (16:00 - 19:30)',
-      night: 'Night (20:00 - 06:00)',
+      midday: 'Midday (11:00 AM – 03:00 PM)',
+      evening: 'Evening (04:00 PM – 07:30 PM)',
+      night: 'Night (08:00 PM – 06:00 AM)',
       all_day: 'All day',
     },
     effortLabels: {
@@ -64,11 +64,11 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
     evidenceSource: 'प्रमाण स्रोत',
     includeInImpact: 'प्रभाव गणना में शामिल करें',
     timeBlocks: {
-      morning: 'सुबह (06:00 - 09:00)',
+      morning: 'सुबह (06:00 AM – 09:00 AM)',
       commute: 'यात्रा का समय',
-      midday: 'दोपहर (11:00 - 15:00)',
-      evening: 'शाम (16:00 - 19:30)',
-      night: 'रात (20:00 - 06:00)',
+      midday: 'दोपहर (11:00 AM – 03:00 PM)',
+      evening: 'शाम (04:00 PM – 07:30 PM)',
+      night: 'रात (08:00 PM – 06:00 AM)',
       all_day: 'पूरे दिन',
     },
     effortLabels: {
@@ -96,11 +96,11 @@ export const PLAN_TRANSLATIONS: Record<PlanLocale, PlanTranslation> = {
     evidenceSource: 'তথ্যের উৎস',
     includeInImpact: 'প্রভাব হিসেবে যোগ করুন',
     timeBlocks: {
-      morning: 'সকাল (০৬:০০ - ০৯:০০)',
+      morning: 'সকাল (০৬:০০ AM – ০৯:০০ AM)',
       commute: 'যাতায়াতের সময়',
-      midday: 'দুপুর (১১:০০ - ১৫:০০)',
-      evening: 'সন্ধ্যা (১৬:০০ - ১৯:৩০)',
-      night: 'রাত (২০:০০ - ০৬:০০)',
+      midday: 'দুপুর (১১:০০ AM – ০৩:০০ PM)',
+      evening: 'সন্ধ্যা (০৪:০০ PM – ০৭:৩০ PM)',
+      night: 'রাত (০৮:০০ PM – ০৬:০০ AM)',
       all_day: 'সারাদিন',
     },
     effortLabels: {

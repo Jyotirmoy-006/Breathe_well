@@ -90,4 +90,12 @@ describe('TimelineSection', () => {
     const slider = screen.getByRole('slider') as HTMLInputElement;
     expect(slider).toBeInTheDocument();
   });
+
+  it('renders localized 12-hour AM/PM format in window badges', () => {
+    render(<TimelineHarness />);
+
+    // Must match 12-hour format with AM/PM (e.g. 06:00 AM, 02:00 PM)
+    const timeElements = screen.getAllByText(/\b\d{1,2}:\d{2}\s+(?:AM|PM)\b/i);
+    expect(timeElements.length).toBeGreaterThanOrEqual(2);
+  });
 });

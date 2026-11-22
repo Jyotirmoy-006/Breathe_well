@@ -8,6 +8,8 @@ import type React from 'react';
 import { Badge } from '@/components/ui/Badge';
 import type { TimelineWindows } from '@/domain/planner/types';
 
+import { formatHour12 } from './timelineHourFormat';
+
 export interface TimelineWindowBadgesProps {
   readonly windows: TimelineWindows;
 }
@@ -21,7 +23,8 @@ export function TimelineWindowBadges({ windows }: TimelineWindowBadgesProps): Re
         </Badge>
         <div className="text-xs">
           <span className="font-bold text-emerald-950 dark:text-emerald-200">
-            {windows.bestWindow.startHour} - {windows.bestWindow.endHour}
+            {formatHour12(windows.bestWindow.startHour)} –{' '}
+            {formatHour12(windows.bestWindow.endHour)}
           </span>
           <p className="text-emerald-800 dark:text-emerald-300 mt-0.5">
             Avg {windows.bestWindow.averagePm25} µg/m³. {windows.bestWindow.recommendation}
@@ -35,7 +38,8 @@ export function TimelineWindowBadges({ windows }: TimelineWindowBadgesProps): Re
         </Badge>
         <div className="text-xs">
           <span className="font-bold text-rose-950 dark:text-rose-200">
-            {windows.avoidWindow.startHour} - {windows.avoidWindow.endHour}
+            {formatHour12(windows.avoidWindow.startHour)} –{' '}
+            {formatHour12(windows.avoidWindow.endHour)}
           </span>
           <p className="text-rose-800 dark:text-rose-300 mt-0.5">
             Avg {windows.avoidWindow.averagePm25} µg/m³. {windows.avoidWindow.recommendation}
