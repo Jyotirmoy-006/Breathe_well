@@ -19,7 +19,7 @@ export function JournalFooter(): React.JSX.Element {
           <div>
             <p className="font-serif font-bold text-foreground">SaafSaans (साफ़ साँस)</p>
             <p className="text-[11px] text-muted-foreground">
-              Personalized Winter Smog Defense Protocol
+              Personalized Winter Smog Defense Protocol · Powered by Google Gemini AI
             </p>
           </div>
           <FooterLinks />

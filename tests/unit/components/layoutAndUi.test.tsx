@@ -64,6 +64,23 @@ describe('JournalFooter', () => {
     );
     expect(screen.getByText(/Zero personally identifiable information/i)).toBeInTheDocument();
   });
+
+  it('explicitly credits Google Gemini AI in footer and opens attribution dialog', () => {
+    render(<JournalFooter />);
+
+    expect(screen.getByText(/Powered by Google Gemini AI/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Google Gemini AI/i })).toHaveAttribute(
+      'href',
+      'https://deepmind.google/technologies/gemini/',
+    );
+
+    const trigger = screen.getByRole('button', { name: /Data & Model Attributions/i });
+    expect(trigger).toBeInTheDocument();
+
+    fireEvent.click(trigger);
+    expect(screen.getByRole('dialog', { name: /Data & Model Attributions/i })).toBeInTheDocument();
+    expect(screen.getByText(/Google Gemini 2.5 Flash/i)).toBeInTheDocument();
+  });
 });
 
 describe('SegmentedControl', () => {
