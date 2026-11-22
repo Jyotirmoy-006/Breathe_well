@@ -35,15 +35,41 @@ Both **low-bound** ($r_{i,\text{low}}$) and **high-bound** ($r_{i,\text{high}}$)
 
 ---
 
-### 2.2 Additive Greenhouse Gas Abatement ($CO_2e$)
+### 2.2 Additive Greenhouse Gas Abatement ($CO_2e$) & Realistic Household Ceiling
 
 Unlike particulate filtration (which acts on the same inhaled air stream in series), greenhouse gas emission reductions from fuel switching and transport substitution act on independent fossil emission sources.
 
-Therefore, emissions savings are strictly **additive**:
+Therefore, emissions savings are strictly **additive**, capped at a realistic household physical limit of **100 kg $CO_2e$ / week** (~5.2 tonnes $CO_2e$ / year) to prevent unbounded accumulation across broad action selections:
 
-$$\Delta CO_2e_{\text{week}} = \sum_{i=1}^{n} \text{co2e}_{i,\text{week}} \quad [\text{kg } CO_2e / \text{week}]$$
+$$\Delta CO_2e_{\text{week, raw}} = \sum_{i=1}^{n} \text{co2e}_{i,\text{week}} \quad [\text{kg } CO_2e / \text{week}]$$
 
-$$\Delta CO_2e_{\text{year}} = \Delta CO_2e_{\text{week}} \times 52.14 \quad [\text{kg } CO_2e / \text{year}]$$
+$$\Delta CO_2e_{\text{week}} = \min(100.0, \Delta CO_2e_{\text{week, raw}})$$
+
+$$\Delta CO_2e_{\text{year}} = \Delta CO_2e_{\text{week}} \times 52.0 \quad [\text{kg } CO_2e / \text{year}]$$
+
+---
+
+### 2.3 Microenvironmental Time-Budget & Inhaled Dose Interval
+
+Human exposure to urban $PM_{2.5}$ occurs across distinct microenvironments with variable penetration and activity ventilation rates. We model the diurnal 24-hour cycle using the standard environmental health time-budget distribution:
+
+- **Indoors (Home/Work):** 80% of daily time (19.2 h). Baseline infiltration $F_{\text{inf}} = 0.50$ (unfiltered) or $0.15$ (operational HEPA).
+- **Commute (Transit):** 10% of daily time (2.4 h). Cabin infiltration $F_{\text{transit}} = 0.30$ (car AC recirculation), $0.40$ (metro rail), or $0.95$ (open roadway/two-wheeler).
+- **Outdoors:** 10% of daily time (2.4 h). Unattenuated ambient air $F_{\text{outdoor}} = 1.00$.
+
+The composite time-weighted exposure factor $F_{\text{weighted}}$ is:
+
+$$F_{\text{weighted}} = 0.80 \times F_{\text{indoor}} + 0.10 \times F_{\text{transit}} + 0.10 \times F_{\text{outdoor}}$$
+
+Estimated daily inhaled dose is reported as an empirical **interval** (e.g. `320–480 µg/day`) incorporating baseline adult respiratory minute volume variations ($12 \text{ to } 16 \text{ m}^3/\text{day}$) and demographic vulnerability scaling multipliers ($S_{\text{demo}}$):
+
+- Children ($\le 12$ yrs): $+25\%$ higher minute volume per kg body mass
+- Elderly ($\ge 60$ yrs): $+15\%$ impaired mucociliary clearance
+- Sensitive Group (respiratory/cardiac): $+30\%$ airway hypersensitivity
+
+$$\text{Dose}_{\text{low}} = C_{\text{ambient}} \times F_{\text{weighted}} \times (1 - R_{\text{high}}/100) \times 12 \times S_{\text{demo}} \quad [\mu\text{g/day}]$$
+
+$$\text{Dose}_{\text{high}} = C_{\text{ambient}} \times F_{\text{weighted}} \times (1 - R_{\text{low}}/100) \times 16 \times S_{\text{demo}} \quad [\mu\text{g/day}]$$
 
 ---
 

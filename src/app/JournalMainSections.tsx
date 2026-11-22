@@ -8,6 +8,7 @@
 import dynamic from 'next/dynamic';
 import type React from 'react';
 
+import type { AqiCategory } from '@/domain/aqi/constants';
 import type { useJournalState } from '@/features/journal/useJournalState';
 
 import { MainAtmosphereSections } from './MainAtmosphereSections';
@@ -27,6 +28,36 @@ const PrintFamilyPlan = dynamic(
 
 export interface JournalMainSectionsProps {
   readonly state: ReturnType<typeof useJournalState>;
+}
+
+interface PrintPlanWrapperProps {
+  locationName: string;
+  aqi: number;
+  cpcbCategory: AqiCategory;
+  pm25: number;
+}
+
+function PrintPlanWrapper({
+  locationName,
+  aqi,
+  cpcbCategory,
+  pm25,
+}: PrintPlanWrapperProps): React.JSX.Element {
+  return (
+    <PrintFamilyPlan
+      data={{
+        locationName,
+        aqi,
+        cpcbCategory,
+        pm25,
+        generatedDate: new Date().toLocaleDateString([], {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        }),
+      }}
+    />
+  );
 }
 
 export function JournalMainSections({ state }: JournalMainSectionsProps): React.JSX.Element {
@@ -51,19 +82,14 @@ export function JournalMainSections({ state }: JournalMainSectionsProps): React.
         onToggleAction={state.toggleAction}
         onSelectAll={state.selectAllActions}
         onDeselectAll={state.deselectAllActions}
+        currentPm25={state.liveMetrics.currentPm25}
+        profile={state.profile}
       />
-      <PrintFamilyPlan
-        data={{
-          locationName: state.location.name,
-          aqi: state.liveMetrics.aqi,
-          cpcbCategory: state.liveMetrics.cpcbCategory,
-          pm25: state.liveMetrics.currentPm25,
-          generatedDate: new Date().toLocaleDateString([], {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-          }),
-        }}
+      <PrintPlanWrapper
+        locationName={state.location.name}
+        aqi={state.liveMetrics.aqi}
+        cpcbCategory={state.liveMetrics.cpcbCategory}
+        pm25={state.liveMetrics.currentPm25}
       />
     </main>
   );

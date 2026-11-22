@@ -52,3 +52,12 @@ export const DEMO_ELDERLY_FACTOR = 0.15;
 
 /** Demographic vulnerability increment for sensitive respiratory/cardiac groups. */
 export const DEMO_SENSITIVE_FACTOR = 0.3;
+
+/** Proportion of daily hours spent indoors at home/office (80%). */
+export const MICROENV_INDOOR_WEIGHT = 0.8;
+
+/** Proportion of daily hours spent in transit/commute (10%). */
+export const MICROENV_COMMUTE_WEIGHT = 0.1;
+
+/** Proportion of daily hours spent outdoors (10%). */
+export const MICROENV_OUTDOOR_WEIGHT = 0.1;

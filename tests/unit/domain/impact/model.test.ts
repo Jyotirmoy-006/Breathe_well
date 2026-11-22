@@ -87,4 +87,12 @@ describe('Impact Model', () => {
     expect(result.confidence).toBe('high');
     expect(result.basis).toContain('85%');
   });
+
+  it('caps combined carbon reduction at the realistic 100 kg CO2e/week household ceiling', () => {
+    const excessiveActions = Array.from({ length: 15 }, (_, i) =>
+      createMockAction(`huge-${String(i)}`, 10, 20, 10, 20),
+    );
+    const result = combineActionImpacts(excessiveActions);
+    expect(result.co2eKgPerWeek.high).toBeLessThanOrEqual(100);
+  });
 });

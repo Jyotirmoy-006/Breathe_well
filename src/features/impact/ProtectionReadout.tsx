@@ -10,9 +10,13 @@ import type { CombinedImpact } from '@/domain/impact/types';
 
 export interface ProtectionReadoutProps {
   readonly impact: CombinedImpact;
+  readonly doseRangeFormatted?: string | undefined;
 }
 
-export function ProtectionReadout({ impact }: ProtectionReadoutProps): React.JSX.Element {
+export function ProtectionReadout({
+  impact,
+  doseRangeFormatted,
+}: ProtectionReadoutProps): React.JSX.Element {
   const highReduction = impact.exposureReductionPct.high;
   const lowReduction = impact.exposureReductionPct.low;
 
@@ -28,6 +32,12 @@ export function ProtectionReadout({ impact }: ProtectionReadoutProps): React.JSX
         <p className="text-xs text-stone-600 dark:text-stone-400">
           Estimated reduction in inhaled PM2.5 exposure
         </p>
+        {doseRangeFormatted && (
+          <p className="mt-1.5 text-xs text-stone-700 dark:text-stone-300 font-medium">
+            Estimated daily inhaled dose:{' '}
+            <span className="font-semibold text-primary">{doseRangeFormatted}</span>
+          </p>
+        )}
       </div>
       <Badge variant={impact.actionCount > 0 ? 'Good' : 'neutral'} size="md">
         {impact.actionCount} active action{impact.actionCount !== 1 ? 's' : ''}

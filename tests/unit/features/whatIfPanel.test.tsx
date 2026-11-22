@@ -88,4 +88,21 @@ describe('ImpactSection', () => {
       screen.queryByText(/multiplicative non-double-counting formula/i),
     ).not.toBeInTheDocument();
   });
+
+  it('displays estimated daily inhaled dose as a range rather than a point estimate', () => {
+    const actions = getAllActions();
+    render(
+      <ImpactSection
+        allActions={actions}
+        selectedActionIds={new Set(['routine-n95-commute'])}
+        onToggleAction={() => {}}
+        onSelectAll={() => {}}
+        onDeselectAll={() => {}}
+        currentPm25={200}
+      />,
+    );
+
+    expect(screen.getByText(/estimated daily inhaled dose/i)).toBeInTheDocument();
+    expect(screen.getByText(/[\d,]+–[\d,]+\sµg\/day/)).toBeInTheDocument();
+  });
 });

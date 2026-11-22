@@ -19,6 +19,7 @@ export interface ImpactGridProps {
   readonly onSelectAll: () => void;
   readonly onDeselectAll: () => void;
   readonly onOpenExplanation: () => void;
+  readonly doseRangeFormatted?: string | undefined;
 }
 
 export function ImpactGrid({
@@ -29,11 +30,16 @@ export function ImpactGrid({
   onSelectAll,
   onDeselectAll,
   onOpenExplanation,
+  doseRangeFormatted,
 }: ImpactGridProps): React.JSX.Element {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       <div className="md:col-span-5">
-        <ImpactExposureMeter impact={combinedImpact} onOpenExplanation={onOpenExplanation} />
+        <ImpactExposureMeter
+          impact={combinedImpact}
+          onOpenExplanation={onOpenExplanation}
+          doseRangeFormatted={doseRangeFormatted}
+        />
       </div>
       <div className="md:col-span-7 rounded-2xl border border-stone-300 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 p-5">
         <ImpactActionChecklist

@@ -7,7 +7,11 @@ import type { ActionCatalogEntry, ActionConfidence } from '@/domain/catalog/type
 import { createKgCo2e } from '@/domain/types';
 import type { Percentage } from '@/domain/types';
 
-import { MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT, WEEKS_PER_YEAR } from './constants';
+import {
+  MAX_PHYSICAL_EXPOSURE_REDUCTION_PCT,
+  MAX_REALISTIC_CO2E_KG_PER_WEEK,
+  WEEKS_PER_YEAR,
+} from './constants';
 import type { CombinedImpact } from './types';
 
 const PERCENTAGE_FACTOR = 100;
@@ -40,7 +44,8 @@ function computeAdditiveCo2e(
   for (const action of actions) {
     total += action.coefficients.co2eKgPerWeek[bound];
   }
-  return roundToOneDecimal(total);
+  const rounded = roundToOneDecimal(total);
+  return Math.min(MAX_REALISTIC_CO2E_KG_PER_WEEK, rounded);
 }
 
 function resolveOverallConfidence(actions: readonly ActionCatalogEntry[]): ActionConfidence {

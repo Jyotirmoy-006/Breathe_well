@@ -9,6 +9,7 @@ export type {
   HourlyExposurePoint,
   ExposureModelInput,
   ExposureModelResult,
+  InhaledDoseRange,
 } from './types';
 
 export {
@@ -23,3 +24,4 @@ export {
 } from './constants';
 
 export { computeDailyExposure } from './model';
+export { computeMicroenvironmentDoseRange } from './microenvironmentDose';
