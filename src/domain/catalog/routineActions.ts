@@ -149,8 +149,9 @@ export const ROUTINE_ACTIONS: readonly ActionCatalogEntry[] = [
       pm25ExposureReductionPct: { low: 5, high: 12 },
       co2eKgPerWeek: { low: 0.2, high: 0.5 },
       basis: 'HVAC efficiency preservation and coarse particle trapping',
-      confidence: 'medium',
+      confidence: 'assumption',
     },
-    evidenceNotes: 'ASHRAE filtration maintenance guidelines.',
+    evidenceNotes:
+      'ASHRAE filtration maintenance guidelines (Note: captures coarse dust; PM2.5 reduction is an assumption).',
   },
 ] as const;

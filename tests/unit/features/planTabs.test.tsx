@@ -70,6 +70,24 @@ describe('PlanSection', () => {
     expect(screen.getByText(/institutional initiatives/i)).toBeInTheDocument();
   });
 
+  it('displays (assumption) tag in UI for actions with unverified or assumption coefficients', () => {
+    render(
+      <PlanSection
+        plan={testPlan}
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+      />,
+    );
+
+    const homeTab = screen.getByRole('tab', { name: /home air/i });
+    fireEvent.click(homeTab);
+
+    const assumptionTags = screen.getAllByText(/\(assumption\)/i);
+    expect(assumptionTags.length).toBeGreaterThan(0);
+  });
+
   it('switches plan language to Hindi (हिन्दी) and updates content & lang attribute', () => {
     const handleLocaleChange = vi.fn();
     const { rerender } = render(

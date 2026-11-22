@@ -78,9 +78,10 @@ export const COMMUNITY_ACTIONS: readonly ActionCatalogEntry[] = [
       pm25ExposureReductionPct: { low: 10, high: 25 },
       co2eKgPerWeek: { low: 0, high: 0 },
       basis: 'Moisture binding preventing mechanical tyre and wind dust re-entrainment',
-      confidence: 'medium',
+      confidence: 'assumption',
     },
-    evidenceNotes: 'CPCB Guidelines on dust control and anti-smog misting deployment.',
+    evidenceNotes:
+      'CPCB Guidelines on dust control and anti-smog misting (Note: PM2.5 fraction suppression is an assumption).',
   },
   {
     id: 'community-air-curtains',
