@@ -5,14 +5,25 @@
 
 'use client';
 
+import dynamic from 'next/dynamic';
 import type React from 'react';
 
-import { ImpactSection } from '@/features/impact';
 import type { useJournalState } from '@/features/journal/useJournalState';
-import { PlanSection } from '@/features/plan';
-import { PrintFamilyPlan } from '@/features/print';
 
 import { MainAtmosphereSections } from './MainAtmosphereSections';
+
+const PlanSection = dynamic(() => import('@/features/plan').then((mod) => mod.PlanSection), {
+  loading: () => null,
+});
+
+const ImpactSection = dynamic(() => import('@/features/impact').then((mod) => mod.ImpactSection), {
+  loading: () => null,
+});
+
+const PrintFamilyPlan = dynamic(
+  () => import('@/features/print').then((mod) => mod.PrintFamilyPlan),
+  { loading: () => null },
+);
 
 export interface JournalMainSectionsProps {
   readonly state: ReturnType<typeof useJournalState>;

@@ -5,18 +5,23 @@
 
 'use client';
 
+import dynamic from 'next/dynamic';
 import type React from 'react';
 import { useState } from 'react';
 
 import { Tabs } from '@/components/ui/Tabs';
 import type { TabItem } from '@/components/ui/Tabs';
-import { PlanFollowUpChat } from '@/features/chat';
 
 import { ActivePlanTabPanel } from './ActivePlanTabPanel';
 import { MedicalCautionBanner } from './MedicalCautionBanner';
 import { PlanHeader } from './PlanHeader';
 import { PLAN_TRANSLATIONS } from './translations';
 import type { PlanSectionProps, PlanTabId } from './types';
+
+const PlanFollowUpChat = dynamic(
+  () => import('@/features/chat').then((mod) => mod.PlanFollowUpChat),
+  { loading: () => null },
+);
 
 function createPlanTabs(
   strings: (typeof PLAN_TRANSLATIONS)[keyof typeof PLAN_TRANSLATIONS],
