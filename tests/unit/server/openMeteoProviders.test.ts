@@ -262,5 +262,38 @@ describe('openMeteoForecast provider (explainer)', () => {
     globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
     const errResult = await fetchWeatherExplainer(28.6, 77.2);
     expect(errResult.ok).toBe(false);
+
+    // Inversion-only condition
+    const mockInversionOnly = {
+      latitude: 28.6,
+      longitude: 77.2,
+      timezone: 'Asia/Kolkata',
+      hourly: {
+        time: ['2026-11-18T00:00:00Z'],
+        wind_speed_10m: [10.0],
+        temperature_2m: [12.0],
+        boundary_layer_height: [550],
+      },
+    };
+    globalThis.fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify(mockInversionOnly), { status: 200 }));
+    const invResult = await fetchWeatherExplainer(28.6, 77.2);
+    expect(invResult.ok).toBe(true);
+    if (invResult.ok) {
+      expect(invResult.value.summary).toContain('Thermal inversion layer');
+    }
+
+    // Invalid schema
+    globalThis.fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ bad: 'schema' }), { status: 200 }));
+    const badSchemaResult = await fetchWeatherExplainer(28.6, 77.2);
+    expect(badSchemaResult.ok).toBe(false);
+
+    // Non-Error rejection
+    globalThis.fetch = vi.fn().mockRejectedValue('Plain string rejection');
+    const strErrResult = await fetchAirQualityForecast(28.6, 77.2);
+    expect(strErrResult.ok).toBe(false);
   });
 });

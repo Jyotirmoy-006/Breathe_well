@@ -18,6 +18,7 @@ export interface TimelineTableRowProps {
 function formatRowTime(iso: string): string {
   try {
     const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
     return d.toLocaleString([], {
       weekday: 'short',
       hour: '2-digit',

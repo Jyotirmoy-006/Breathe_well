@@ -5,7 +5,13 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { computeDailyExposure, createHourOfDay, createPercentage, createPm25UgM3 } from '@/domain';
+import {
+  computeDailyExposure,
+  computeMicroenvironmentDoseRange,
+  createHourOfDay,
+  createPercentage,
+  createPm25UgM3,
+} from '@/domain';
 import type { HourlyAmbientPoint } from '@/domain/exposure';
 import type { Percentage } from '@/domain/types';
 
@@ -132,5 +138,33 @@ describe('Exposure Model', () => {
     );
     expect(vulnerableResult.inhaledDoseUgDay.low).toBeGreaterThan(baseResult.inhaledDoseUgDay.low);
     expect(vulnerableResult.inhaledDoseRangeFormatted).toMatch(/[\d,]+–[\d,]+\sµg\/day/);
+  });
+
+  it('covers individual microenvironment dose range parameters', () => {
+    const withoutProfile = computeMicroenvironmentDoseRange(100, { low: 0, high: 20 });
+    expect(withoutProfile.dose.high).toBeGreaterThan(0);
+
+    const metro = computeMicroenvironmentDoseRange(
+      100,
+      { low: 10, high: 30 },
+      { commuteMode: 'metro_bus' },
+    );
+    const car = computeMicroenvironmentDoseRange(
+      100,
+      { low: 10, high: 30 },
+      { commuteMode: 'car_ac' },
+    );
+    expect(car.dose.low).toBeLessThan(metro.dose.low);
+
+    const child = computeMicroenvironmentDoseRange(100, { low: 0, high: 10 }, { children: true });
+    const elder = computeMicroenvironmentDoseRange(100, { low: 0, high: 10 }, { elderly: true });
+    const sens = computeMicroenvironmentDoseRange(
+      100,
+      { low: 0, high: 10 },
+      { sensitiveGroup: true },
+    );
+    expect(child.dose.low).toBeGreaterThan(withoutProfile.dose.low);
+    expect(elder.dose.low).toBeGreaterThan(withoutProfile.dose.low);
+    expect(sens.dose.low).toBeGreaterThan(withoutProfile.dose.low);
   });
 });

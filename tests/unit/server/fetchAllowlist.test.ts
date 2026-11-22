@@ -193,4 +193,19 @@ describe('fetchJsonWithAllowlist', () => {
 
     expect(cancelled).toBe(true);
   });
+
+  it('reads response safely when body stream is absent (response.text fallback)', async () => {
+    const { readResponseBodyWithLimit } = await import('@/server/security/streamReader');
+    const dummyResponse = {
+      status: 200,
+      headers: new Headers(),
+      body: null,
+      text: () => Promise.resolve('{"data": 1}'),
+    } as unknown as Response;
+
+    const text = await readResponseBodyWithLimit(dummyResponse, 100);
+    expect(text).toBe('{"data": 1}');
+
+    await expect(readResponseBodyWithLimit(dummyResponse, 5)).rejects.toThrow(FetchAllowlistError);
+  });
 });

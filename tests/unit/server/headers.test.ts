@@ -45,4 +45,10 @@ describe('security headers', () => {
     expect(headers.get('content-security-policy')).toContain("default-src 'self'");
     expect(headers.get('strict-transport-security')).toContain('max-age=');
   });
+
+  it('applies custom nonce to Content-Security-Policy header when provided', () => {
+    const headers = new Headers();
+    applySecurityHeaders(headers, 'test-nonce-1234');
+    expect(headers.get('content-security-policy')).toContain("'nonce-test-nonce-1234'");
+  });
 });

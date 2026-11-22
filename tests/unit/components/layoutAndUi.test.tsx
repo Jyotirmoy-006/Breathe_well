@@ -34,6 +34,19 @@ describe('JournalHeader', () => {
     expect(screen.getByRole('button', { name: /switch to night theme/i })).toBeInTheDocument();
   });
 
+  it('toggles to night theme and renders Paper theme switcher label', () => {
+    render(
+      <ThemeProvider>
+        <JournalHeader selectedLocation={dummyLocation} onSelectLocation={vi.fn()} />
+      </ThemeProvider>,
+    );
+
+    const toggleBtn = screen.getByRole('button', { name: /switch to night theme/i });
+    fireEvent.click(toggleBtn);
+
+    expect(screen.getByRole('button', { name: /switch to paper theme/i })).toBeInTheDocument();
+  });
+
   it('renders bilingual brand name साफ़ साँस alongside SaafSaans in header and metadata', async () => {
     render(
       <ThemeProvider>
@@ -186,5 +199,89 @@ describe('Font Optimization (C.2)', () => {
     // IBM Plex Mono must not be preloaded on initial load
     expect(layoutSource).toContain('preload: false');
     expect(layoutSource).toContain("variable: '--font-mono'");
+  });
+});
+
+describe('Button & SelectField UI components', () => {
+  it('renders Button with icon, different sizes, and variants', async () => {
+    const { Button } = await import('@/components/ui/Button');
+    render(
+      <div>
+        <Button variant="secondary" size="sm" icon={<span data-testid="test-icon">★</span>}>
+          Secondary
+        </Button>
+        <Button variant="ghost" size="lg">
+          Ghost
+        </Button>
+        <Button variant="outline">Outline</Button>
+      </div>,
+    );
+    expect(screen.getByTestId('test-icon')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /secondary/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ghost/i })).toBeInTheDocument();
+  });
+
+  it('handles SelectField unknown value change gracefully without crashing', async () => {
+    const { SelectField } = await import('@/components/ui/SelectField');
+    const handleChange = vi.fn();
+    render(
+      <SelectField
+        id="test-select"
+        label="Test Select"
+        value="opt1"
+        options={[{ value: 'opt1', label: 'Option 1' }]}
+        onChange={handleChange}
+      />,
+    );
+    const select = screen.getByLabelText('Test Select');
+    fireEvent.change(select, { target: { value: 'non-existent' } });
+    expect(handleChange).not.toHaveBeenCalled();
+  });
+
+  it('renders KeyboardShortcutHint without label', async () => {
+    const { KeyboardShortcutHint } = await import('@/components/ui/KeyboardShortcutHint');
+    render(<KeyboardShortcutHint shortcut="?" />);
+    expect(screen.getByText('?')).toBeInTheDocument();
+  });
+
+  it('throws error when useTheme is called outside ThemeProvider', async () => {
+    const { useTheme } = await import('@/components/theme/ThemeContext');
+    const TestComponent = () => {
+      useTheme();
+      return null;
+    };
+    expect(() => render(<TestComponent />)).toThrow(/useTheme must be used within a ThemeProvider/);
+  });
+
+  it('respects prefers-color-scheme: dark when no theme is stored', async () => {
+    const { ThemeProvider, useTheme } = await import('@/components/theme/ThemeContext');
+    localStorage.clear();
+    const matchMediaSpy = vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: query === '(prefers-color-scheme: dark)',
+          media: query,
+          onchange: null,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          dispatchEvent: vi.fn(),
+        }) as unknown as MediaQueryList,
+    );
+
+    let currentTheme = '';
+    const Consumer = () => {
+      const { theme } = useTheme();
+      currentTheme = theme;
+      return <span>{theme}</span>;
+    };
+
+    render(
+      <ThemeProvider>
+        <Consumer />
+      </ThemeProvider>,
+    );
+
+    expect(currentTheme).toBe('night');
+    matchMediaSpy.mockRestore();
   });
 });

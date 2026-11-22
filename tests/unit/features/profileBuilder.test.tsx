@@ -112,4 +112,40 @@ describe('ProfileSection', () => {
     fireEvent.change(budgetSelect, { target: { value: 'free' } });
     expect(handleProfileChange).toHaveBeenCalled();
   });
+
+  it('renders single-member and elderly badges correctly in ProfileSummaryBadge', () => {
+    const singleElderlyProfile: UserProfile = {
+      ...baseProfile,
+      householdSize: 1,
+      elderly: true,
+      children: false,
+    };
+    render(<ProfileSection profile={singleElderlyProfile} onProfileChange={vi.fn()} />);
+    expect(screen.getByText('1 member')).toBeInTheDocument();
+    expect(screen.getByText('Elderly')).toBeInTheDocument();
+  });
+
+  it('renders ProfilePresetsBar with active preset selected state', async () => {
+    const { ProfilePresetsBar } = await import('../../../src/features/profile/ProfilePresetsBar');
+    render(<ProfilePresetsBar activePresetId="family-with-kids" onSelectPreset={vi.fn()} />);
+    const selectedBtn = screen.getByText('Family with kids').closest('button');
+    expect(selectedBtn).toHaveClass('border-primary');
+  });
+
+  it('renders sensitive health, HEPA purifier, and custom fallback badges in ProfileSummaryBadge', async () => {
+    const { ProfileSummaryBadge } =
+      await import('../../../src/features/profile/ProfileSummaryBadge');
+    const customProfile: UserProfile = {
+      ...baseProfile,
+      sensitiveGroup: true,
+      hasAirPurifier: true,
+      commuteMode: 'custom_mode' as UserProfile['commuteMode'],
+      homeType: 'treehouse' as UserProfile['homeType'],
+    };
+    render(<ProfileSummaryBadge profile={customProfile} />);
+    expect(screen.getByText('Sensitive health')).toBeInTheDocument();
+    expect(screen.getByText('HEPA Purifier')).toBeInTheDocument();
+    expect(screen.getByText('custom_mode')).toBeInTheDocument();
+    expect(screen.getByText('treehouse')).toBeInTheDocument();
+  });
 });

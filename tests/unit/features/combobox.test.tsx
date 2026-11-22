@@ -140,4 +140,68 @@ describe('LocationCombobox', () => {
       expect.objectContaining({ latitude: 28.61, longitude: 77.21 }),
     );
   });
+
+  it('handles geolocation error callback gracefully without crashing', () => {
+    const mockGeolocation = {
+      getCurrentPosition: vi.fn((_success: PositionCallback, error?: PositionErrorCallback) => {
+        if (error) {
+          error({
+            code: 1,
+            message: 'User denied Geolocation',
+            PERMISSION_DENIED: 1,
+            POSITION_UNAVAILABLE: 2,
+            TIMEOUT: 3,
+          } as GeolocationPositionError);
+        }
+      }),
+    };
+    vi.stubGlobal('navigator', { geolocation: mockGeolocation });
+
+    const handleSelect = vi.fn();
+    render(
+      <LocationCombobox selectedLocation={DEFAULT_LOCATION} onSelectLocation={handleSelect} />,
+    );
+    const geoBtn = screen.getByRole('button', { name: /use my current location/i });
+    fireEvent.click(geoBtn);
+    expect(mockGeolocation.getCurrentPosition).toHaveBeenCalled();
+    expect(handleSelect).not.toHaveBeenCalled();
+  });
+
+  it('navigates search suggestions with ArrowUp and selects on click', async () => {
+    const handleSelect = vi.fn();
+    render(
+      <LocationCombobox selectedLocation={DEFAULT_LOCATION} onSelectLocation={handleSelect} />,
+    );
+    const input = screen.getByRole('combobox');
+
+    fireEvent.change(input, { target: { value: 'Gur' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
+
+    const option = screen.getByText('Gurugram');
+    fireEvent.mouseDown(option);
+    expect(handleSelect).toHaveBeenCalledWith(MOCK_RESULTS[0]);
+  });
+
+  it('wraps highlighted index on ArrowDown and ArrowUp bounds', async () => {
+    const handleSelect = vi.fn();
+    render(
+      <LocationCombobox selectedLocation={DEFAULT_LOCATION} onSelectLocation={handleSelect} />,
+    );
+    const input = screen.getByRole('combobox');
+
+    fireEvent.change(input, { target: { value: 'Gur' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(handleSelect).toHaveBeenCalledWith(MOCK_RESULTS[0]);
+  });
 });

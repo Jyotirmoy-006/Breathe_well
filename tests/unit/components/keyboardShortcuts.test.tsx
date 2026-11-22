@@ -106,4 +106,13 @@ describe('KeyboardShortcuts', () => {
     fireEvent.keyDown(window, { key: '?' });
     expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
   });
+
+  it('initializes useShortcutsPreference with false when localStorage has false', async () => {
+    const { useShortcutsPreference } = await import('@/components/useShortcutsPreference');
+    const { renderHook } = await import('@testing-library/react');
+    localStorage.setItem('saafsaans_shortcuts_enabled', 'false');
+    const { result } = renderHook(() => useShortcutsPreference());
+    expect(result.current[0]).toBe(false);
+    localStorage.removeItem('saafsaans_shortcuts_enabled');
+  });
 });

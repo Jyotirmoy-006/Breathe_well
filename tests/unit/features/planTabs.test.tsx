@@ -211,4 +211,75 @@ describe('PlanSection', () => {
     fireEvent.click(checkbox);
     expect(handleToggle).toHaveBeenCalled();
   });
+
+  it('renders PlanHeader with AI enrichment button states', async () => {
+    const { PlanHeader } = await import('../../../src/features/plan/PlanHeader');
+    const { rerender } = render(
+      <PlanHeader
+        title="Personalized Plan"
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        planMode="rule-based"
+        isEnriching={false}
+        onRegenerateAi={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Personalize with AI')).toBeInTheDocument();
+
+    rerender(
+      <PlanHeader
+        title="Personalized Plan"
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        planMode="ai"
+        isEnriching={false}
+        onRegenerateAi={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Regenerate with AI')).toBeInTheDocument();
+
+    rerender(
+      <PlanHeader
+        title="Personalized Plan"
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        planMode="ai"
+        isEnriching={true}
+        onRegenerateAi={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Personalizing...')).toBeInTheDocument();
+  });
+
+  it('renders RoutineTab safely when a time block has zero actions', async () => {
+    const { RoutineTab } = await import('../../../src/features/plan/RoutineTab');
+    render(
+      <RoutineTab
+        timeBlocks={[
+          { timeBlock: 'morning', actions: [] },
+          { timeBlock: 'night', actions: [] },
+        ]}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+        locale="en"
+      />,
+    );
+    expect(screen.queryByText(/morning/i)).not.toBeInTheDocument();
+  });
+
+  it('renders PlanSection when AQI is Good (non-severe)', () => {
+    const goodPlan = generatePlan(testProfile, createPm25UgM3(20));
+    render(
+      <PlanSection
+        plan={goodPlan}
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', { name: /your personalized air protection plan/i }),
+    ).toBeInTheDocument();
+  });
 });

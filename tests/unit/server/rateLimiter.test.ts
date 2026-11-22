@@ -71,6 +71,14 @@ describe('rateLimiter', () => {
     const second = limiter.check('unknown-client');
     expect(second.allowed).toBe(false);
   });
+
+  it('prunes expired entries when records map reaches pruning capacity', () => {
+    for (let i = 0; i <= 5005; i += 1) {
+      limiter.check(`ip-${String(i)}`);
+    }
+    const res = limiter.check('fresh-ip');
+    expect(res.allowed).toBe(true);
+  });
 });
 
 describe('getClientIp', () => {

@@ -5,7 +5,7 @@
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   computeBaselineWindows,
@@ -85,6 +85,17 @@ describe('TimelineSection', () => {
     expect(svg).toBeInTheDocument();
 
     if (svg) {
+      svg.getBoundingClientRect = () => ({
+        width: 800,
+        height: 200,
+        top: 0,
+        left: 0,
+        bottom: 200,
+        right: 800,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      });
       fireEvent.click(svg, { clientX: 200 });
     }
     const slider = screen.getByRole('slider') as HTMLInputElement;
@@ -97,5 +108,56 @@ describe('TimelineSection', () => {
     // Must match 12-hour format with AM/PM (e.g. 06:00 AM, 02:00 PM)
     const timeElements = screen.getAllByText(/\b\d{1,2}:\d{2}\s+(?:AM|PM)\b/i);
     expect(timeElements.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('formats various hour inputs correctly', async () => {
+    const { formatHour12 } = await import('../../../src/features/timeline/timelineHourFormat');
+    expect(formatHour12(0)).toBe('12:00 AM');
+    expect(formatHour12(12)).toBe('12:00 PM');
+    expect(formatHour12(9)).toBe('09:00 AM');
+    expect(formatHour12(15)).toBe('03:00 PM');
+    expect(formatHour12('2026-11-22T08:00:00Z')).toMatch(/\d{2}:\d{2}\s+(?:AM|PM)/);
+    expect(formatHour12('invalid-date')).toBe('invalid-date');
+  });
+
+  it('handles empty hourly arrays and edge window rects', async () => {
+    const { buildPathString, computeWindowRect } =
+      await import('../../../src/features/timeline/timelineChartMath');
+    expect(buildPathString([], 100)).toEqual({ line: '', area: '' });
+    expect(computeWindowRect(0, 0, 1)).toEqual({ x: 0, width: 800 });
+  });
+
+  it('updates scrubber index on slider change and renders invalid row dates safely', async () => {
+    render(<TimelineHarness />);
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    fireEvent.change(slider, { target: { value: '4' } });
+    expect(slider.value).toBe('4');
+
+    const { TimelineTableRow } = await import('../../../src/features/timeline/TimelineTableRow');
+    render(
+      <table>
+        <tbody>
+          <TimelineTableRow
+            point={{
+              hourIso: 'invalid-iso-date',
+              pm25: 150,
+              cpcbSubIndex: 200,
+              cpcbCategory: 'Poor',
+              whoMultiple: 10,
+            }}
+            isSelected={false}
+            onSelect={vi.fn()}
+          />
+        </tbody>
+      </table>,
+    );
+    expect(screen.getByText('invalid-iso-date')).toBeInTheDocument();
+  });
+
+  it('renders TimelineScrubber with empty hourly array safely', async () => {
+    const { TimelineScrubber } = await import('../../../src/features/timeline/TimelineScrubber');
+    render(<TimelineScrubber hourly={[]} selectedIndex={0} onSelectIndex={vi.fn()} />);
+    const slider = screen.getByRole('slider');
+    expect(slider).toBeInTheDocument();
   });
 });
