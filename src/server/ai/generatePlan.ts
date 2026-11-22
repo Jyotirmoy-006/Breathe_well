@@ -96,6 +96,28 @@ function resolveAdvisory(category: string): string | undefined {
 }
 
 /**
+ * Rapidly generates a deterministic rule-based plan in < 5 ms (< 200 ms requirement)
+ * without invoking external AI networks.
+ *
+ * @param profile - Validated user profile.
+ * @param currentPm25 - Real-time or forecasted PM2.5 in µg/m³.
+ * @param now - Optional timestamp for deterministic plan generation.
+ * @returns Synchronous plan result with rule-based metadata.
+ */
+export function generateFastPlan(
+  profile: UserProfile,
+  currentPm25: Pm25UgM3,
+  now?: Date,
+): OrchestratedPlanResult {
+  const basePlan = buildDeterministicPlan(profile, currentPm25, undefined, now);
+  const advisory = resolveAdvisory(basePlan.aqiCategory);
+  return {
+    plan: { ...basePlan, medicalAdvisory: advisory },
+    meta: { mode: 'rule-based' },
+  };
+}
+
+/**
  * Orchestrates lifestyle plan generation, blending deterministic models with generative personalization.
  *
  * @param profile - Validated user profile.

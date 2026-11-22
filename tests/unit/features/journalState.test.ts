@@ -117,4 +117,49 @@ describe('useJournalState', () => {
       expect(result.current.liveMetrics.currentPm25).toBe(140);
     });
   });
+
+  it('supports asynchronous non-blocking AI enrichment via enrichPlanWithAi', async () => {
+    const mockPlanResponse = {
+      plan: {
+        aiNarrative: 'Personalized AI plan for cold winter morning.',
+        routine: { timeBlocks: [], totalActions: 0 },
+        homeAir: { actions: [] },
+        swaps: { actions: [] },
+        community: { actions: [] },
+      },
+      meta: { mode: 'ai' },
+    };
+
+    globalThis.fetch = vi.fn().mockImplementation((url: string) => {
+      if (url.includes('air-quality')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              live: BASELINE_LIVE_METRICS,
+              hourly: generateBaselineHourly(),
+              weatherExplainer: null,
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(mockPlanResponse), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    });
+
+    const { result } = renderHook(() => useJournalState());
+    expect(result.current.planMode).toBe('rule-based');
+    expect(result.current.isEnriching).toBe(false);
+
+    await act(async () => {
+      await result.current.enrichPlanWithAi();
+    });
+
+    expect(result.current.planMode).toBe('ai');
+    expect(result.current.isEnriching).toBe(false);
+  });
 });

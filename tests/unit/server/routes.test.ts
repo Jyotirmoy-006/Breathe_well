@@ -251,6 +251,29 @@ describe('API Route: /api/plan', () => {
     expect(body.meta.mode).toBe('rule-based');
   });
 
+  it('returns fast deterministic rule-based plan in < 200 ms when mode is fast', async () => {
+    const validBody = {
+      profile: validProfile,
+      aqiSummary: { currentPm25: 150 },
+      mode: 'fast',
+    };
+
+    const start = Date.now();
+    const request = new NextRequest('http://localhost:3000/api/plan', {
+      method: 'POST',
+      body: JSON.stringify(validBody),
+    });
+
+    const response = await planPost(request);
+    const duration = Date.now() - start;
+    expect(response.status).toBe(200);
+    expect(duration).toBeLessThan(200);
+
+    const body = (await response.json()) as { plan: unknown; meta: { mode: string } };
+    expect(body.plan).toBeDefined();
+    expect(body.meta.mode).toBe('rule-based');
+  });
+
   it('returns 429 when plan rate limit (10 req/min) is exceeded', async () => {
     const validBody = {
       profile: validProfile,

@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 import { profileSchema } from '@/domain/profile/validation';
 import { createPm25UgM3 } from '@/domain/types';
-import { orchestratePlan } from '@/server/ai/generatePlan';
+import { generateFastPlan, orchestratePlan } from '@/server/ai/generatePlan';
 import { getClientIp, planRateLimiter } from '@/server/security/rateLimiter';
 import { parseBoundedJsonBody } from '@/server/security/requestBody';
 
@@ -22,6 +22,7 @@ const planRequestBodySchema = z.object({
     category: z.string().optional(),
   }),
   locale: z.enum(['en', 'hi', 'bn']).optional(),
+  mode: z.enum(['full', 'fast', 'enrich']).default('full').optional(),
 });
 
 function checkRateLimit(headers: Headers): { allowed: boolean; retryAfter: number } {
@@ -56,9 +57,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Invalid plan request schema.' }, { status: 400 });
   }
 
-  const { profile, aqiSummary } = parsed.data;
+  const { profile, aqiSummary, mode = 'full' } = parsed.data;
   const pm25 = createPm25UgM3(aqiSummary.currentPm25);
-  const result = await orchestratePlan(profile, pm25);
+  const result =
+    mode === 'fast' ? generateFastPlan(profile, pm25) : await orchestratePlan(profile, pm25);
 
   return NextResponse.json({
     plan: result.plan,

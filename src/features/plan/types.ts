@@ -14,6 +14,9 @@ export interface PlanSectionProps {
   readonly onLocaleChange: (loc: PlanLocale) => void;
   readonly selectedActionIds: ReadonlySet<string>;
   readonly onToggleAction: (actionId: string) => void;
+  readonly planMode?: 'rule-based' | 'ai' | undefined;
+  readonly isEnriching?: boolean | undefined;
+  readonly onRegenerateAi?: (() => void) | undefined;
   readonly isAiGenerated?: boolean | undefined;
   readonly className?: string | undefined;
 }

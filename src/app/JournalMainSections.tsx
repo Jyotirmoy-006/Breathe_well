@@ -39,6 +39,11 @@ export function JournalMainSections({ state }: JournalMainSectionsProps): React.
         onLocaleChange={state.setLocale}
         selectedActionIds={state.selectedActionIds}
         onToggleAction={state.toggleAction}
+        planMode={state.planMode}
+        isEnriching={state.isEnriching}
+        onRegenerateAi={() => {
+          void state.enrichPlanWithAi();
+        }}
       />
       <ImpactSection
         allActions={state.allActions}

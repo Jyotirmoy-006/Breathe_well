@@ -25,7 +25,7 @@ export function MainAtmosphereSections({ state }: MainAtmosphereSectionsProps): 
       <HeroSection
         liveMetrics={state.liveMetrics}
         weatherExplainer={state.weatherExplainer}
-        planMode="rule-based"
+        planMode={state.planMode}
         scrubberPm25={scrubberPm25}
       />
       <TimelineSection

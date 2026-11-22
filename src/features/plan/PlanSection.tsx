@@ -55,6 +55,9 @@ export function PlanSection(props: PlanSectionProps): React.JSX.Element {
         title={strings.title}
         activeLocale={activeLocale}
         onLocaleChange={onLocaleChange}
+        planMode={props.planMode}
+        isEnriching={props.isEnriching}
+        onRegenerateAi={props.onRegenerateAi}
       />
       {isSevere && <MedicalCautionBanner locale={activeLocale} />}
       <Tabs
