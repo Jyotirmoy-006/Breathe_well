@@ -20,9 +20,11 @@ export function ModalDrawerHeader({
   return (
     <div className="flex items-start justify-between gap-4 mb-4">
       <div>
-        <Dialog.Title className="text-lg font-bold font-serif">{title}</Dialog.Title>
+        <Dialog.Title className="text-lg font-bold font-serif text-card-foreground">
+          {title}
+        </Dialog.Title>
         {description && (
-          <Dialog.Description className="text-xs text-stone-600 dark:text-stone-400 mt-0.5">
+          <Dialog.Description className="text-xs text-muted-foreground mt-0.5">
             {description}
           </Dialog.Description>
         )}
@@ -32,7 +34,7 @@ export function ModalDrawerHeader({
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200 dark:text-stone-400 dark:hover:text-stone-100 dark:hover:bg-stone-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-card-foreground hover:bg-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           ✕
         </button>
