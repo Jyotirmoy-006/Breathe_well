@@ -18,8 +18,11 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export function useGlobalShortcutsListener(
   toggleTheme: () => void,
   onOpenShortcuts: () => void,
+  enabled = true,
 ): void {
   useEffect(() => {
+    if (!enabled) return;
+
     function handleKeyDown(event: KeyboardEvent): void {
       if (isEditableTarget(event.target)) return;
 
@@ -39,5 +42,5 @@ export function useGlobalShortcutsListener(
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [toggleTheme, onOpenShortcuts]);
+  }, [toggleTheme, onOpenShortcuts, enabled]);
 }

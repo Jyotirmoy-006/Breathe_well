@@ -9,9 +9,11 @@ import type React from 'react';
 import { useState } from 'react';
 
 import { ShortcutsDialogList } from './ShortcutsDialogList';
+import { ShortcutsToggleRow } from './ShortcutsToggleRow';
 import { useTheme } from './theme/ThemeContext';
 import { KeyboardShortcutHint, ModalDrawer } from './ui';
 import { useGlobalShortcutsListener } from './useGlobalShortcutsListener';
+import { useShortcutsPreference } from './useShortcutsPreference';
 
 /**
  * Global keyboard shortcuts listener and modal dialog.
@@ -19,10 +21,15 @@ import { useGlobalShortcutsListener } from './useGlobalShortcutsListener';
 export function KeyboardShortcuts(): React.JSX.Element {
   const { toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsPreference();
 
-  useGlobalShortcutsListener(toggleTheme, () => {
-    setIsOpen((prev) => !prev);
-  });
+  useGlobalShortcutsListener(
+    toggleTheme,
+    () => {
+      setIsOpen((prev) => !prev);
+    },
+    shortcutsEnabled,
+  );
 
   return (
     <>
@@ -48,6 +55,7 @@ export function KeyboardShortcuts(): React.JSX.Element {
         description="Navigate SaafSaans rapidly using accessible key commands."
         mode="modal"
       >
+        <ShortcutsToggleRow enabled={shortcutsEnabled} onToggle={setShortcutsEnabled} />
         <ShortcutsDialogList />
       </ModalDrawer>
     </>

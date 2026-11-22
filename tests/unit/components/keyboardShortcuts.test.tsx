@@ -76,4 +76,34 @@ describe('KeyboardShortcuts', () => {
     fireEvent.click(closeBtn);
     expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
   });
+
+  it('provides persistent WCAG 2.1.4 toggle to disable single-key shortcuts', () => {
+    render(<ShortcutTestHarness />);
+
+    // Open modal via button
+    fireEvent.click(screen.getByRole('button', { name: /open keyboard shortcuts/i }));
+
+    // Find switch
+    const toggle = screen.getByRole('switch', { name: /enable single-key shortcuts/i });
+    expect(toggle).toBeChecked();
+
+    // Toggle off
+    fireEvent.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(localStorage.getItem('saafsaans_shortcuts_enabled')).toBe('false');
+
+    // Close modal
+    fireEvent.click(screen.getByRole('button', { name: /close/i }));
+
+    // Verify single-key shortcuts ('t', '/', '?') are now ignored
+    fireEvent.keyDown(window, { key: 't' });
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+
+    fireEvent.keyDown(window, { key: '/' });
+    const searchInput = screen.getByTestId('search-input');
+    expect(document.activeElement).not.toBe(searchInput);
+
+    fireEvent.keyDown(window, { key: '?' });
+    expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
+  });
 });
