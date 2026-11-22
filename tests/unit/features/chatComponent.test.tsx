@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generatePlan } from '../../../src/domain/planner/engine';
 import { PROFILE_PRESETS } from '../../../src/domain/profile/presets';
 import { createPm25UgM3 } from '../../../src/domain/types';
+import { ChatResponseDisplay } from '../../../src/features/chat/ChatResponseDisplay';
 import { PlanFollowUpChat } from '../../../src/features/chat/PlanFollowUpChat';
 import {
   SuggestedQuestions,
@@ -161,5 +162,35 @@ describe('PlanFollowUpChat', () => {
     await waitFor(() => {
       expect(capturedBody).toContain('"locale":"hi"');
     });
+  });
+
+  it('manages screen reader live regions without verbose re-announcements during streaming', () => {
+    const { rerender } = render(<PlanFollowUpChat plan={testPlan} />);
+
+    // Initial state: no response
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+    // Streaming state
+    rerender(<ChatResponseDisplay response="Partial chunk..." isStreaming={true} error={null} />);
+
+    const streamingStatus = screen.getByRole('status');
+    expect(streamingStatus).toHaveAttribute('aria-live', 'polite');
+    expect(streamingStatus).toHaveTextContent(/Assistant is generating answer/i);
+    // Visual text during streaming must be hidden from screen readers to prevent repetitive token reads
+    const visibleParagraph = screen.getByText('Partial chunk...');
+    expect(visibleParagraph).toHaveAttribute('aria-hidden', 'true');
+
+    // Completed state
+    rerender(
+      <ChatResponseDisplay
+        response="Full grounded recommendation."
+        isStreaming={false}
+        error={null}
+      />,
+    );
+
+    const completedStatus = screen.getByRole('status');
+    expect(completedStatus).toHaveAttribute('aria-live', 'polite');
+    expect(completedStatus).toHaveTextContent('Full grounded recommendation.');
   });
 });

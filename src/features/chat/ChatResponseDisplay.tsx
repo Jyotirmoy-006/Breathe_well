@@ -28,16 +28,17 @@ export function ChatResponseDisplay({
       )}
 
       {(response || isStreaming) && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="p-4 rounded-md border border-primary/20 bg-white/80 dark:bg-stone-800/80 text-sm leading-relaxed text-stone-800 dark:text-stone-200"
-        >
+        <div className="p-4 rounded-md border border-primary/20 bg-card text-card-foreground text-sm leading-relaxed">
           <div className="flex items-center gap-2 mb-2 text-xs font-mono text-primary">
             <span className="font-semibold">Assistant Response:</span>
             {isStreaming && <span className="animate-pulse">● generating…</span>}
           </div>
-          <p className="whitespace-pre-line">{response}</p>
+          <p className="whitespace-pre-line" aria-hidden={isStreaming}>
+            {response}
+          </p>
+          <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+            {isStreaming ? 'Assistant is generating answer…' : response}
+          </div>
         </div>
       )}
     </>
