@@ -20,13 +20,15 @@ export function HeroSection({
   planMode = 'rule-based',
   planModeReason,
   scrubberPm25,
+  locationName,
+  isFallback,
   className = '',
 }: HeroSectionProps): React.JSX.Element {
   const activePm25 = scrubberPm25 ?? liveMetrics.currentPm25;
 
   return (
     <section aria-labelledby="section-air-now" className={`space-y-6 ${className}`}>
-      <HeroHeader scrubberPm25={scrubberPm25} />
+      <HeroHeader scrubberPm25={scrubberPm25} locationName={locationName} isFallback={isFallback} />
       <div className="relative">
         <SkylineHaze pm25={activePm25} />
         <ParticleSimulation pm25={activePm25} />

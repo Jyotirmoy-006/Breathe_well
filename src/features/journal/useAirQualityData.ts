@@ -34,15 +34,14 @@ export function useAirQualityData(location: LocationItem) {
   const [weatherExplainer, setWeatherExplainer] = useState<WeatherExplainer | null | undefined>(
     null,
   );
+  const [isFallback, setIsFallback] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetch(
-      `/api/air-quality?lat=${String(location.latitude)}&lon=${String(location.longitude)}`,
-      { signal: controller.signal },
-    )
+    const url = `/api/air-quality?lat=${String(location.latitude)}&lon=${String(location.longitude)}`;
+    void fetch(url, { signal: controller.signal })
       .then(async (res) => {
-        if (!res.ok) throw new Error('Failed to fetch air quality');
+        if (!res.ok) throw new Error('fetch failed');
         return res.json() as Promise<AirQualityApiResponse>;
       })
       .then((data) => {
@@ -52,9 +51,10 @@ export function useAirQualityData(location: LocationItem) {
           setWindows(computeBaselineWindows(data.hourly));
         }
         if (data.weatherExplainer !== undefined) setWeatherExplainer(data.weatherExplainer);
+        setIsFallback(false);
       })
       .catch(() => {
-        // Fallback safely preserved
+        setIsFallback(true);
       });
 
     return () => {
@@ -62,5 +62,5 @@ export function useAirQualityData(location: LocationItem) {
     };
   }, [location]);
 
-  return { liveMetrics, hourly, windows, weatherExplainer };
+  return { liveMetrics, hourly, windows, weatherExplainer, isFallback };
 }

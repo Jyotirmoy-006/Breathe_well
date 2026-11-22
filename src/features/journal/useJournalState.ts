@@ -39,7 +39,8 @@ export function useJournalState() {
   const [locale, setLocale] = useState<PlanLocale>('en');
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
 
-  const { liveMetrics, hourly, windows, weatherExplainer } = useAirQualityData(location);
+  const { liveMetrics, hourly, windows, weatherExplainer, isFallback } =
+    useAirQualityData(location);
   const { allActions, selectedActionIds, toggleAction, selectAllActions, deselectAllActions } =
     useActionSelection();
   const { plan, planMode, isEnriching, enrichPlanWithAi } = usePlanOrchestration(
@@ -55,6 +56,7 @@ export function useJournalState() {
     hourly,
     windows,
     weatherExplainer,
+    isFallback,
     scrubberIndex,
     setScrubberIndex,
     locale,

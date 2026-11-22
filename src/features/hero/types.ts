@@ -22,5 +22,7 @@ export interface HeroSectionProps {
   readonly planMode?: 'ai' | 'rule-based' | undefined;
   readonly planModeReason?: string | undefined;
   readonly scrubberPm25?: number | null | undefined;
+  readonly locationName?: string | undefined;
+  readonly isFallback?: boolean | undefined;
   readonly className?: string | undefined;
 }

@@ -7,15 +7,31 @@ import type React from 'react';
 
 export interface HeroHeaderProps {
   readonly scrubberPm25?: number | null | undefined;
+  readonly locationName?: string | undefined;
+  readonly isFallback?: boolean | undefined;
 }
 
-export function HeroHeader({ scrubberPm25 }: HeroHeaderProps): React.JSX.Element {
+export function HeroHeader({
+  scrubberPm25,
+  locationName,
+  isFallback,
+}: HeroHeaderProps): React.JSX.Element {
   return (
-    <div className="flex items-center gap-3 border-b border-stone-300 dark:border-stone-800 pb-3">
+    <div className="flex items-center gap-3 border-b border-stone-300 dark:border-stone-800 pb-3 flex-wrap">
       <span className="font-mono text-xs font-bold text-primary tracking-wider uppercase">01</span>
       <h2 id="section-air-now" className="text-xl sm:text-2xl font-bold font-serif">
         Air now
       </h2>
+      {locationName && (
+        <span className="text-xs font-mono text-stone-600 dark:text-stone-400">
+          {locationName} · modelled forecast
+        </span>
+      )}
+      {isFallback && (
+        <span className="text-xs font-mono bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-800">
+          sample data (offline fallback)
+        </span>
+      )}
       {scrubberPm25 !== null && scrubberPm25 !== undefined && (
         <span className="ml-auto text-xs font-mono bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-800">
           Timeline preview: {scrubberPm25} µg/m³

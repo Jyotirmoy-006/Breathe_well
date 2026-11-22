@@ -27,6 +27,8 @@ export function MainAtmosphereSections({ state }: MainAtmosphereSectionsProps): 
         weatherExplainer={state.weatherExplainer}
         planMode={state.planMode}
         scrubberPm25={scrubberPm25}
+        locationName={state.location.name}
+        isFallback={state.isFallback}
       />
       <TimelineSection
         hourly={state.hourly}

@@ -66,4 +66,29 @@ describe('HeroSection', () => {
     expect(screen.getByRole('heading', { name: /air now/i })).toBeInTheDocument();
     expect(screen.getByText(/Timeline preview: 150 µg\/m³/i)).toBeInTheDocument();
   });
+
+  it('renders "<place> · modelled forecast" when live data is loaded and never claims CPCB station', () => {
+    render(
+      <HeroSection
+        liveMetrics={BASELINE_LIVE_METRICS}
+        locationName="Anand Vihar, Delhi"
+        isFallback={false}
+      />,
+    );
+
+    expect(screen.getByText(/Anand Vihar, Delhi · modelled forecast/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Central Pollution Control Board station/i)).not.toBeInTheDocument();
+  });
+
+  it('displays "sample data" label when network fallback is active', () => {
+    render(
+      <HeroSection
+        liveMetrics={BASELINE_LIVE_METRICS}
+        locationName="Connaught Place, Delhi"
+        isFallback={true}
+      />,
+    );
+
+    expect(screen.getByText(/sample data/i)).toBeInTheDocument();
+  });
 });
