@@ -33,6 +33,24 @@ describe('JournalHeader', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/SaafSaans/i);
     expect(screen.getByRole('button', { name: /switch to night theme/i })).toBeInTheDocument();
   });
+
+  it('renders bilingual brand name साफ़ साँस alongside SaafSaans in header and metadata', async () => {
+    render(
+      <ThemeProvider>
+        <JournalHeader selectedLocation={dummyLocation} onSelectLocation={vi.fn()} />
+      </ThemeProvider>,
+    );
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading).toHaveTextContent('SaafSaans');
+    expect(heading).toHaveTextContent('साफ़ साँस');
+
+    const fs = await import('node:fs');
+    const layoutSource = fs.readFileSync('src/app/layout.tsx', 'utf-8');
+    expect(layoutSource).toContain("default: 'SaafSaans — साफ़ साँस'");
+    expect(layoutSource).toContain("template: '%s | SaafSaans — साफ़ साँस'");
+    expect(layoutSource).toMatch(/description:[\s\S]*SaafSaans[\s\S]*साफ़ साँस/);
+  });
 });
 
 describe('JournalFooter', () => {

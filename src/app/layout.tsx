@@ -47,11 +47,12 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://saaf-saans.vercel.app'),
   title: {
     default: 'SaafSaans — साफ़ साँस',
-    template: '%s | SaafSaans',
+    template: '%s | SaafSaans — साफ़ साँस',
   },
-  description: 'GenAI-powered winter smog assistant. Know your air, protect your lungs.',
+  description:
+    'SaafSaans (साफ़ साँस) — GenAI-powered winter smog assistant. Know your air, protect your lungs.',
   keywords: ['air quality', 'AQI', 'smog', 'PM2.5', 'Delhi', 'India', 'health'],
-  authors: [{ name: 'SaafSaans Team' }],
+  authors: [{ name: 'SaafSaans (साफ़ साँस) Team' }],
   robots: { index: true, follow: true },
   icons: {
     icon: '/favicon.ico',
