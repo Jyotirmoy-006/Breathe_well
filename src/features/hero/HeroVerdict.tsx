@@ -6,6 +6,7 @@
 import type React from 'react';
 
 import { Badge } from '@/components/ui/Badge';
+import { GearIcon, SparklesIcon } from '@/components/ui/icons';
 import { getAqiCategoryVerdict, getAqiHealthRecommendation } from '@/domain/aqi/category';
 import type { AqiCategory } from '@/domain/aqi/constants';
 import type { WeatherExplainer } from '@/domain/weather';
@@ -39,7 +40,13 @@ export function HeroVerdict({
       <div className="flex flex-wrap items-center gap-2">
         <Badge
           variant={planMode === 'ai' ? 'accent' : 'neutral'}
-          icon={planMode === 'ai' ? '✨' : '⚙️'}
+          icon={
+            planMode === 'ai' ? (
+              <SparklesIcon className="h-3 w-3 inline" />
+            ) : (
+              <GearIcon className="h-3 w-3 inline" />
+            )
+          }
         >
           {planMode === 'ai' ? 'AI-personalized plan' : 'Rule-based plan'}
         </Badge>

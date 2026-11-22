@@ -5,6 +5,7 @@
 
 import type React from 'react';
 
+import { BikeIcon, HeartPulseIcon, HomeIcon, UsersIcon } from '@/components/ui';
 import { PROFILE_PRESETS } from '@/domain/profile/presets';
 import type { ProfilePreset } from '@/domain/profile/types';
 
@@ -16,11 +17,11 @@ interface PresetsBarProps {
   readonly className?: string | undefined;
 }
 
-const PRESET_ICONS: Record<string, string> = {
-  'family-with-kids': '👨‍👩‍👧‍👦',
-  'elderly-at-home': '👴',
-  'daily-commuter': '🛵',
-  'hostel-student': '🎒',
+const PRESET_ICONS: Record<string, React.ReactNode> = {
+  'family-with-kids': <UsersIcon className="h-4 w-4" />,
+  'elderly-at-home': <HeartPulseIcon className="h-4 w-4" />,
+  'daily-commuter': <BikeIcon className="h-4 w-4" />,
+  'hostel-student': <HomeIcon className="h-4 w-4" />,
 };
 
 /**
@@ -42,7 +43,7 @@ export function ProfilePresetsBar({
             key={preset.id}
             preset={preset}
             isSelected={activePresetId === preset.id}
-            icon={PRESET_ICONS[preset.id] ?? '👤'}
+            icon={PRESET_ICONS[preset.id] ?? <UsersIcon className="h-4 w-4" />}
             onSelect={() => {
               onSelectPreset(preset);
             }}

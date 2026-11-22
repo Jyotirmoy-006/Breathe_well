@@ -6,6 +6,8 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type React from 'react';
 
+import { CloseIcon } from './icons';
+
 export interface ModalDrawerHeaderProps {
   readonly title: string;
   readonly description?: string | undefined;
@@ -36,7 +38,7 @@ export function ModalDrawerHeader({
           aria-label="Close dialog"
           className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-card-foreground hover:bg-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          ✕
+          <CloseIcon />
         </button>
       </Dialog.Close>
     </div>

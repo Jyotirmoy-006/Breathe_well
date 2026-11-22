@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import { Button } from '@/components/ui/Button';
+import { Button, PrinterIcon } from '@/components/ui';
 
 export interface PrintScreenBarProps {
   readonly onPrint: () => void;
@@ -23,8 +23,14 @@ export function PrintScreenBar({ onPrint }: PrintScreenBarProps): React.JSX.Elem
           noticeboard.
         </p>
       </div>
-      <Button variant="primary" size="md" onClick={onPrint} className="print-include">
-        🖨️ Print Family Plan
+      <Button
+        variant="primary"
+        size="md"
+        onClick={onPrint}
+        className="print-include flex items-center gap-1.5"
+      >
+        <PrinterIcon className="h-4 w-4" />
+        Print Family Plan
       </Button>
     </div>
   );

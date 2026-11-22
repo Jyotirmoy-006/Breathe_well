@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import { Button } from '@/components/ui/Button';
+import { Button, PencilIcon } from '@/components/ui';
 
 export interface ProfileHeaderProps {
   readonly showCustom: boolean;
@@ -28,7 +28,14 @@ export function ProfileHeader({
       </div>
 
       <Button variant="outline" size="sm" onClick={onToggleCustom} aria-expanded={showCustom}>
-        {showCustom ? 'Hide adjustments' : '✏️ Customize details'}
+        {showCustom ? (
+          'Hide adjustments'
+        ) : (
+          <span className="inline-flex items-center gap-1">
+            <PencilIcon className="h-3.5 w-3.5" />
+            Customize details
+          </span>
+        )}
       </Button>
     </div>
   );

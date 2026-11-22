@@ -10,7 +10,7 @@ import type { ProfilePreset } from '@/domain/profile/types';
 export interface PresetButtonProps {
   readonly preset: ProfilePreset;
   readonly isSelected: boolean;
-  readonly icon: string;
+  readonly icon: React.ReactNode;
   readonly onSelect: () => void;
 }
 

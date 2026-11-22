@@ -5,6 +5,8 @@
 
 import type React from 'react';
 
+import { HourglassIcon, SparklesIcon } from '@/components/ui';
+
 import { PlanLanguageSelector } from './PlanLanguageSelector';
 import type { PlanLocale } from './types';
 
@@ -42,7 +44,13 @@ function PlanAiEnrichButton({
       aria-label="Regenerate plan with AI"
       className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-primary/30 text-primary hover:bg-primary/10 transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <span aria-hidden="true">{isEnriching ? '⏳' : '✨'}</span>
+      <span aria-hidden="true">
+        {isEnriching ? (
+          <HourglassIcon className="h-3.5 w-3.5" />
+        ) : (
+          <SparklesIcon className="h-3.5 w-3.5" />
+        )}
+      </span>
       <span>{label}</span>
     </button>
   );

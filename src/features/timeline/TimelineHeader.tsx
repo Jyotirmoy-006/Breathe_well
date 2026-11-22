@@ -5,7 +5,7 @@
 
 import type React from 'react';
 
-import { Button } from '@/components/ui/Button';
+import { Button, ChartBarIcon, TableIcon } from '@/components/ui';
 
 export interface TimelineHeaderProps {
   readonly showTable: boolean;
@@ -28,7 +28,17 @@ export function TimelineHeader({
       </div>
 
       <Button variant="outline" size="sm" onClick={onToggleView} aria-expanded={showTable}>
-        {showTable ? '📊 View chart' : '📋 View as table'}
+        {showTable ? (
+          <span className="inline-flex items-center gap-1">
+            <ChartBarIcon className="h-3.5 w-3.5" />
+            View chart
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1">
+            <TableIcon className="h-3.5 w-3.5" />
+            View as table
+          </span>
+        )}
       </Button>
     </div>
   );

@@ -6,6 +6,14 @@
 import type React from 'react';
 
 import { Badge } from '@/components/ui/Badge';
+import {
+  BabyIcon,
+  BikeIcon,
+  HeartPulseIcon,
+  HomeIcon,
+  UsersIcon,
+  WindIcon,
+} from '@/components/ui/icons';
 import type { UserProfile } from '@/domain/profile/types';
 
 interface SummaryBadgeProps {
@@ -30,19 +38,34 @@ const HOME_LABELS: Record<string, string> = {
 interface SummaryItem {
   readonly id: string;
   readonly label: string;
-  readonly icon: string;
+  readonly icon: React.ReactNode;
   readonly variant: 'Good' | 'Moderate' | 'accent' | 'neutral';
 }
 
 function appendHealthFlags(items: SummaryItem[], profile: UserProfile): void {
   if (profile.children) {
-    items.push({ id: 'children', label: 'Children', icon: '👶', variant: 'accent' });
+    items.push({
+      id: 'children',
+      label: 'Children',
+      icon: <BabyIcon className="h-3.5 w-3.5" />,
+      variant: 'accent',
+    });
   }
   if (profile.elderly) {
-    items.push({ id: 'elderly', label: 'Elderly', icon: '👴', variant: 'accent' });
+    items.push({
+      id: 'elderly',
+      label: 'Elderly',
+      icon: <HeartPulseIcon className="h-3.5 w-3.5" />,
+      variant: 'accent',
+    });
   }
   if (profile.sensitiveGroup) {
-    items.push({ id: 'sensitive', label: 'Sensitive health', icon: '🫁', variant: 'Moderate' });
+    items.push({
+      id: 'sensitive',
+      label: 'Sensitive health',
+      icon: <HeartPulseIcon className="h-3.5 w-3.5" />,
+      variant: 'Moderate',
+    });
   }
 }
 
@@ -51,7 +74,7 @@ function computeSummaryItems(profile: UserProfile): readonly SummaryItem[] {
     {
       id: 'size',
       label: `${String(profile.householdSize)} member${profile.householdSize > 1 ? 's' : ''}`,
-      icon: '👥',
+      icon: <UsersIcon className="h-3.5 w-3.5" />,
       variant: 'neutral',
     },
   ];
@@ -60,19 +83,19 @@ function computeSummaryItems(profile: UserProfile): readonly SummaryItem[] {
     {
       id: 'commute',
       label: COMMUTE_LABELS[profile.commuteMode] ?? profile.commuteMode,
-      icon: '🚲',
+      icon: <BikeIcon className="h-3.5 w-3.5" />,
       variant: 'neutral',
     },
     {
       id: 'home',
       label: HOME_LABELS[profile.homeType] ?? profile.homeType,
-      icon: '🏠',
+      icon: <HomeIcon className="h-3.5 w-3.5" />,
       variant: 'neutral',
     },
     {
       id: 'purifier',
       label: profile.hasAirPurifier ? 'HEPA Purifier' : 'No Purifier',
-      icon: '💨',
+      icon: <WindIcon className="h-3.5 w-3.5" />,
       variant: profile.hasAirPurifier ? 'Good' : 'neutral',
     },
   );

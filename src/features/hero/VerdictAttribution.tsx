@@ -5,12 +5,12 @@
 
 import type React from 'react';
 
+import { InfoIcon } from '@/components/ui';
+
 export function VerdictAttribution(): React.JSX.Element {
   return (
     <div className="flex items-start gap-2 text-xs text-stone-600 dark:text-stone-400">
-      <span aria-hidden="true" className="text-sm">
-        ℹ️
-      </span>
+      <InfoIcon className="h-4 w-4 shrink-0 text-stone-500 mt-0.5" />
       <p>
         Modelled estimate by{' '}
         <a

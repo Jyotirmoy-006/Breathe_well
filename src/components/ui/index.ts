@@ -11,3 +11,4 @@ export * from './ModalDrawer';
 export * from './KeyboardShortcutHint';
 export * from './SelectField';
 export * from './ToggleField';
+export * from './icons';
