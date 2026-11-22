@@ -83,7 +83,8 @@ async function testLivePlan() {
 
     if (data.meta?.mode === 'ai') {
       logPass('Live Gemini personalization succeeded! Mode: "ai"');
-      console.log(`Narrative preview: "${data.plan.dayNarrative?.slice(0, 160)}..."`);
+      const narrative = data.plan.aiNarrative || data.plan.dayNarrative || '';
+      console.log(`Narrative preview: "${narrative.slice(0, 160)}..."`);
       if (data.plan.routine?.timeBlocks?.length > 0) {
         logPass(`Generated ${data.plan.totalActionCount} tailored actions across 4 tabs`);
       }
@@ -103,14 +104,8 @@ async function testLiveChatStream() {
     const chatPayload = {
       question:
         'What immediate precautions should my elderly parents take during today severe smog?',
-      planContext: {
-        aqiCategory: 'Severe',
-        currentPm25: 320,
-      },
-      aqiSummary: {
-        category: 'Severe',
-        currentPm25: 320,
-      },
+      currentPm25: 320,
+      locale: 'en',
     };
 
     console.log(`\n${YELLOW}Testing live grounded streaming chat from Gemini...${RESET}`);

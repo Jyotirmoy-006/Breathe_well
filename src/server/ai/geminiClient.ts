@@ -22,8 +22,8 @@ export type { GeminiErrorCode } from './geminiErrors';
 /** Total maximum deadline in milliseconds across all attempts including backoff: 10 seconds. */
 export const TOTAL_AI_DEADLINE_MS = 10_000;
 
-/** Timeout in milliseconds for an individual Gemini API call attempt: 4.5 seconds. */
-export const PER_ATTEMPT_TIMEOUT_MS = 4_500;
+/** Timeout in milliseconds for an individual Gemini API call attempt: 9.5 seconds. */
+export const PER_ATTEMPT_TIMEOUT_MS = 9_500;
 
 /** Exponential backoff delay for transient retries: 1 second. */
 export const RETRY_DELAY_MS = 1_000;
@@ -59,6 +59,7 @@ async function executeSdkCall(
       systemInstruction: PLAN_SYSTEM_INSTRUCTION,
       responseMimeType: 'application/json',
       responseJsonSchema: getStructuredAiResponseJsonSchema(),
+      thinkingConfig: { thinkingBudget: 0 },
       abortSignal: signal,
     },
   });
