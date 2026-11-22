@@ -17,3 +17,10 @@ export {
 export type { PlanAiPromptInput } from './prompt';
 
 export { buildPlanAiPrompt, PLAN_SYSTEM_INSTRUCTION } from './prompt';
+
+export {
+  extractChatNumbers,
+  verifyChatActionCitations,
+  verifyChatNumericalGrounding,
+} from './chatGrounding';
+export type { ActionCitationVerification, NumericalGroundingVerification } from './chatGrounding';
