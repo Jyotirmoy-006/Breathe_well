@@ -34,6 +34,7 @@ describe('useJournalState', () => {
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    globalThis.fetch = vi.fn().mockImplementation(() => new Promise(() => {}));
   });
 
   afterEach(() => {
