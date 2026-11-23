@@ -7,11 +7,17 @@ import type React from 'react';
 
 import type { TimelineWindows } from '@/domain/planner/types';
 
-import { buildPathString, computeWindowRect } from './timelineChartMath';
+import {
+  CHART_LEFT,
+  CHART_RIGHT,
+  CHART_WIDTH,
+  SVG_WIDTH,
+  buildPathString,
+  computeWindowRect,
+} from './timelineChartMath';
 import type { TimelineHour } from './types';
 
 const MIN_SCALE_CEILING = 100;
-const SVG_VIEWBOX_WIDTH = 800;
 
 export function useTimelineChartGeometry(
   hourly: readonly TimelineHour[],
@@ -31,15 +37,18 @@ export function useTimelineChartGeometry(
     windows.avoidWindow.endIndex,
     hourly.length,
   );
-  const scrubberX = (selectedIndex / Math.max(1, hourly.length - 1)) * SVG_VIEWBOX_WIDTH;
+  const divisor = Math.max(1, hourly.length - 1);
+  const scrubberX = CHART_LEFT + (selectedIndex / divisor) * CHART_WIDTH;
 
   const handleClick = (e: React.MouseEvent<SVGSVGElement>): void => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width > 0 ? rect.width : SVG_VIEWBOX_WIDTH;
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / width));
+    const width = rect.width > 0 ? rect.width : SVG_WIDTH;
+    const xInSvg = (e.clientX - rect.left) * (SVG_WIDTH / width);
+    const clampedX = Math.max(CHART_LEFT, Math.min(CHART_RIGHT, xInSvg));
+    const ratio = (clampedX - CHART_LEFT) / CHART_WIDTH;
     const idx = Math.round(ratio * (hourly.length - 1));
     onSelectIndex(idx);
   };
 
-  return { line, area, bestRect, avoidRect, scrubberX, handleClick };
+  return { line, area, bestRect, avoidRect, scrubberX, maxPm25, handleClick };
 }

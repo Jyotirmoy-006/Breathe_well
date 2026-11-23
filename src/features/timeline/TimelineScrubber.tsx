@@ -8,6 +8,7 @@
 import type React from 'react';
 
 import { ScrubberReadout } from './ScrubberReadout';
+import { formatHour12 } from './timelineHourFormat';
 import type { TimelineHour } from './types';
 
 interface TimelineScrubberProps {
@@ -18,12 +19,19 @@ interface TimelineScrubberProps {
 }
 
 function formatHourLabel(isoString: string): string {
-  try {
-    const d = new Date(isoString);
-    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
-  } catch {
-    return isoString;
+  const normalized =
+    isoString.includes('T') && isoString.length === 16 ? `${isoString}:00` : isoString;
+  const d = new Date(normalized);
+  if (!Number.isNaN(d.getTime())) {
+    const day = d.toLocaleDateString('en-US', { weekday: 'short' });
+    const time = d.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+    return `${day}, ${time}`;
   }
+  return formatHour12(isoString);
 }
 
 /**

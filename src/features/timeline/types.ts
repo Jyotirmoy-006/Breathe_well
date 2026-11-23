@@ -13,5 +13,6 @@ export interface TimelineSectionProps {
   readonly windows: TimelineWindows;
   readonly selectedIndex: number;
   readonly onSelectIndex: (index: number) => void;
+  readonly locationName?: string | undefined;
   readonly className?: string;
 }

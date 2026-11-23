@@ -23,8 +23,9 @@ export function HeroHeader({
         Air now
       </h2>
       {locationName && (
-        <span className="text-xs font-mono text-stone-600 dark:text-stone-400">
-          {locationName} · modelled forecast
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
+          <span aria-hidden="true">📍</span>
+          <span>{locationName} · modelled forecast</span>
         </span>
       )}
       {isFallback && (

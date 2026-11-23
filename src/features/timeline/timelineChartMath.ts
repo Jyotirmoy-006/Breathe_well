@@ -5,11 +5,19 @@
 
 import type { TimelineHour } from './types';
 
-const SVG_WIDTH = 800;
-const SVG_BASE_Y = 190;
-const SVG_HEIGHT_SCALE = 150;
-const SVG_BASELINE_OFFSET = 180;
-const MIN_WINDOW_WIDTH = 20;
+export const SVG_WIDTH = 800;
+export const CHART_LEFT = 50;
+export const CHART_RIGHT = 790;
+export const CHART_WIDTH = 740;
+export const CHART_BOTTOM = 175;
+export const CHART_HEIGHT = 145;
+export const MIN_WINDOW_WIDTH = 20;
+
+export function getYForValue(val: number, maxPm25: number): number {
+  const safeMax = Math.max(1, maxPm25);
+  const ratio = Math.max(0, Math.min(1, val / safeMax));
+  return CHART_BOTTOM - ratio * (CHART_HEIGHT - 10);
+}
 
 export function buildPathString(
   hourly: readonly TimelineHour[],
@@ -19,13 +27,13 @@ export function buildPathString(
   const count = hourly.length;
 
   const points = hourly.map((h, i) => {
-    const x = (i / (count - 1)) * SVG_WIDTH;
-    const y = SVG_BASELINE_OFFSET - (h.pm25 / maxPm25) * SVG_HEIGHT_SCALE;
+    const x = count === 1 ? CHART_LEFT : CHART_LEFT + (i / (count - 1)) * CHART_WIDTH;
+    const y = getYForValue(h.pm25, maxPm25);
     return `${String(x)},${String(y)}`;
   });
 
   const line = `M${points.join(' L')}`;
-  const area = `${line} L${String(SVG_WIDTH)},${String(SVG_BASE_Y)} L0,${String(SVG_BASE_Y)} Z`;
+  const area = `${line} L${String(CHART_RIGHT)},${String(CHART_BOTTOM)} L${String(CHART_LEFT)},${String(CHART_BOTTOM)} Z`;
   return { line, area };
 }
 
@@ -34,8 +42,9 @@ export function computeWindowRect(
   endIdx: number,
   total: number,
 ): { x: number; width: number } {
-  const divisor = Math.max(1, total - 1);
-  const x = (startIdx / divisor) * SVG_WIDTH;
-  const width = Math.max(MIN_WINDOW_WIDTH, ((endIdx - startIdx + 1) / divisor) * SVG_WIDTH);
+  if (total <= 1) return { x: CHART_LEFT, width: CHART_WIDTH };
+  const divisor = total - 1;
+  const x = CHART_LEFT + (startIdx / divisor) * CHART_WIDTH;
+  const width = Math.max(MIN_WINDOW_WIDTH, ((endIdx - startIdx + 1) / divisor) * CHART_WIDTH);
   return { x, width };
 }

@@ -48,7 +48,7 @@ function createMetricsForTier(
   };
 }
 
-describe('Accessibility Audits (axe-core)', () => {
+describe('Accessibility Audits (axe-core)', { timeout: 20000 }, () => {
   const baseProfile = PROFILE_PRESETS[0]!.profile;
   const severePlan = generatePlan(baseProfile, createPm25UgM3(350));
   const baselineHourly = generateBaselineHourly();

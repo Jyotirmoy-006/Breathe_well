@@ -110,21 +110,26 @@ describe('TimelineSection', () => {
     expect(timeElements.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('formats various hour inputs correctly', async () => {
-    const { formatHour12 } = await import('../../../src/features/timeline/timelineHourFormat');
+  it('formats various hour inputs and window ranges correctly', async () => {
+    const { formatHour12, formatWindowRange } =
+      await import('../../../src/features/timeline/timelineHourFormat');
     expect(formatHour12(0)).toBe('12:00 AM');
     expect(formatHour12(12)).toBe('12:00 PM');
     expect(formatHour12(9)).toBe('09:00 AM');
     expect(formatHour12(15)).toBe('03:00 PM');
     expect(formatHour12('2026-11-22T08:00:00Z')).toMatch(/\d{2}:\d{2}\s+(?:AM|PM)/);
     expect(formatHour12('invalid-date')).toBe('invalid-date');
+    expect(formatWindowRange('2026-11-24T13:00', '2026-11-24T15:00')).toMatch(
+      /0?1:00 PM – 0?3:00 PM/,
+    );
+    expect(formatWindowRange(13, 15)).toBe('01:00 PM – 03:00 PM');
   });
 
   it('handles empty hourly arrays and edge window rects', async () => {
     const { buildPathString, computeWindowRect } =
       await import('../../../src/features/timeline/timelineChartMath');
     expect(buildPathString([], 100)).toEqual({ line: '', area: '' });
-    expect(computeWindowRect(0, 0, 1)).toEqual({ x: 0, width: 800 });
+    expect(computeWindowRect(0, 0, 1)).toEqual({ x: 50, width: 740 });
   });
 
   it('updates scrubber index on slider change and renders invalid row dates safely', async () => {
@@ -159,5 +164,30 @@ describe('TimelineSection', () => {
     render(<TimelineScrubber hourly={[]} selectedIndex={0} onSelectIndex={vi.fn()} />);
     const slider = screen.getByRole('slider');
     expect(slider).toBeInTheDocument();
+  });
+
+  it('renders location name in timeline header and handles axis single point', async () => {
+    const hourly = generateBaselineHourly();
+    const windows = computeBaselineWindows(hourly);
+    render(
+      <TimelineSection
+        hourly={hourly}
+        windows={windows}
+        selectedIndex={0}
+        onSelectIndex={vi.fn()}
+        locationName="Connaught Place, Delhi"
+      />,
+    );
+    expect(screen.getByText(/Connaught Place, Delhi/i)).toBeInTheDocument();
+    expect(screen.getByText('PM2.5 (µg/m³)')).toBeInTheDocument();
+    expect(screen.getByText('Best window')).toBeInTheDocument();
+
+    const { TimelineSvgAxes } = await import('../../../src/features/timeline/TimelineSvgAxes');
+    render(
+      <svg>
+        <TimelineSvgAxes maxPm25={150} hourly={[]} />
+      </svg>,
+    );
+    expect(screen.getAllByText('Now').length).toBeGreaterThanOrEqual(1);
   });
 });

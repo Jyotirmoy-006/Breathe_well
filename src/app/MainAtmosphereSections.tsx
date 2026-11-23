@@ -35,6 +35,7 @@ export function MainAtmosphereSections({ state }: MainAtmosphereSectionsProps): 
         windows={state.windows}
         selectedIndex={state.scrubberIndex}
         onSelectIndex={state.setScrubberIndex}
+        locationName={state.location.name}
       />
       <ProfileSection profile={state.profile} onProfileChange={state.setProfile} />
     </>

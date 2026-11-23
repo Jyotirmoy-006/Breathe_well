@@ -32,6 +32,8 @@ describe('JournalHeader', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/SaafSaans/i);
     expect(screen.getByRole('button', { name: /switch to night theme/i })).toBeInTheDocument();
+    expect(screen.getByText(/📍 Active:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Delhi, India/i)).toBeInTheDocument();
   });
 
   it('toggles to night theme and renders Paper theme switcher label', () => {
