@@ -35,6 +35,7 @@ interface PrintPlanWrapperProps {
   aqi: number;
   cpcbCategory: AqiCategory;
   pm25: number;
+  recordedAtIso: string;
 }
 
 function PrintPlanWrapper({
@@ -42,6 +43,7 @@ function PrintPlanWrapper({
   aqi,
   cpcbCategory,
   pm25,
+  recordedAtIso,
 }: PrintPlanWrapperProps): React.JSX.Element {
   return (
     <PrintFamilyPlan
@@ -50,10 +52,11 @@ function PrintPlanWrapper({
         aqi,
         cpcbCategory,
         pm25,
-        generatedDate: new Date().toLocaleDateString([], {
+        generatedDate: new Date(recordedAtIso).toLocaleDateString('en-US', {
           month: 'short',
           day: 'numeric',
           year: 'numeric',
+          timeZone: 'UTC',
         }),
       }}
     />
@@ -72,6 +75,7 @@ export function JournalMainSections({ state }: JournalMainSectionsProps): React.
         onToggleAction={state.toggleAction}
         planMode={state.planMode}
         isEnriching={state.isEnriching}
+        enrichError={state.enrichError}
         onRegenerateAi={() => {
           void state.enrichPlanWithAi();
         }}
@@ -90,6 +94,7 @@ export function JournalMainSections({ state }: JournalMainSectionsProps): React.
         aqi={state.liveMetrics.aqi}
         cpcbCategory={state.liveMetrics.cpcbCategory}
         pm25={state.liveMetrics.currentPm25}
+        recordedAtIso={state.liveMetrics.recordedAtIso}
       />
     </main>
   );

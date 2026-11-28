@@ -14,6 +14,7 @@ import type { TabItem } from '@/components/ui/Tabs';
 
 import { ActivePlanTabPanel } from './ActivePlanTabPanel';
 import { MedicalCautionBanner } from './MedicalCautionBanner';
+import { PlanAiInsightsBanner } from './PlanAiInsightsBanner';
 import { PlanHeader } from './PlanHeader';
 import { PLAN_TRANSLATIONS } from './translations';
 import type { PlanSectionProps, PlanTabId } from './types';
@@ -60,6 +61,7 @@ export function PlanSection(props: PlanSectionProps): React.JSX.Element {
         onRegenerateAi={props.onRegenerateAi}
       />
       {isSevere && <MedicalCautionBanner locale={activeLocale} />}
+      <PlanAiInsightsBanner plan={plan} enrichError={props.enrichError} />
       <Tabs
         tabs={tabs}
         activeTab={activeTab}

@@ -93,7 +93,7 @@ describe('JournalFooter', () => {
 
     fireEvent.click(trigger);
     expect(screen.getByRole('dialog', { name: /Data & Model Attributions/i })).toBeInTheDocument();
-    expect(screen.getByText(/Google Gemini 2.5 Flash/i)).toBeInTheDocument();
+    expect(screen.getByText(/Google Gemini 3 Flash Preview/i)).toBeInTheDocument();
   });
 });
 

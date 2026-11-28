@@ -12,4 +12,5 @@ export * from './RoutineTab';
 export * from './HomeAirTab';
 export * from './SwapsTab';
 export * from './CommunityTab';
+export * from './PlanAiInsightsBanner';
 export * from './PlanSection';

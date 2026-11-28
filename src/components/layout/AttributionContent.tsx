@@ -11,7 +11,7 @@ export function AttributionContent(): React.JSX.Element {
       <div className="rounded-md border border-border p-3 bg-card">
         <h4 className="font-semibold text-primary">Google Gemini AI Models</h4>
         <p className="mt-1 text-muted-foreground">
-          Powered by Google Gemini 2.5 Flash (<code>gemini-2.5-flash</code>). Generates
+          Powered by Google Gemini 3 Flash Preview (<code>gemini-3-flash-preview</code>). Generates
           schema-structured low-emission routines, lifestyle swap rationales, and grounded smog
           mitigations. Enforces strict CPCB-grounded guardrails with zero clinical medical
           prescriptions or dosages.

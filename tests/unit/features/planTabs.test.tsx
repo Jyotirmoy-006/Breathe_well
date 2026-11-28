@@ -282,4 +282,36 @@ describe('PlanSection', () => {
       screen.getByRole('heading', { name: /your personalized air protection plan/i }),
     ).toBeInTheDocument();
   });
+
+  it('renders AI personalized narrative, unquantified suggestions, and error alerts inline', () => {
+    const aiPlan = {
+      ...testPlan,
+      aiNarrative: 'Keep bedrooms sealed from 7 PM and pre-run HEPA purifier before sleep.',
+      aiSuggestions: [
+        {
+          title: 'Wet cloth door sill seal',
+          explanation: 'Reduces corridor smoke infiltration during winter peaks.',
+          flaggedAsUnquantified: true as const,
+        },
+      ],
+    };
+
+    render(
+      <PlanSection
+        plan={aiPlan}
+        activeLocale="en"
+        onLocaleChange={vi.fn()}
+        selectedActionIds={new Set()}
+        onToggleAction={vi.fn()}
+        enrichError="Rate limit reached (10/min). Please wait a minute and try again."
+      />,
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /Keep bedrooms sealed from 7 PM and pre-run HEPA purifier/i,
+    );
+    expect(screen.getByText(/Wet cloth door sill seal/i)).toBeInTheDocument();
+    expect(screen.getByText(/unquantified AI suggestion/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rate limit reached \(10\/min\)/i)).toBeInTheDocument();
+  });
 });

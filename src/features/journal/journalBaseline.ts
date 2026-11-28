@@ -9,6 +9,8 @@ import { createPm25UgM3 } from '@/domain/types';
 import type { LiveAirMetrics } from '@/features/hero/types';
 import type { TimelineHour } from '@/features/timeline/types';
 
+const BASELINE_START_ISO = '2026-01-15T06:00:00.000Z';
+
 export const BASELINE_LIVE_METRICS: LiveAirMetrics = {
   currentPm25: 285,
   currentPm10: 410,
@@ -16,18 +18,17 @@ export const BASELINE_LIVE_METRICS: LiveAirMetrics = {
   aqi: 395,
   cpcbCategory: 'Very Poor',
   whoMultiple: 19.0,
-  recordedAtIso: new Date().toISOString(),
+  recordedAtIso: BASELINE_START_ISO,
 };
 
-/** Generates deterministic 48-hour diurnal cycle for immediate render */
+/** Generates deterministic 48-hour diurnal cycle for immediate SSR and client render. */
 export function generateBaselineHourly(): readonly TimelineHour[] {
   const points: TimelineHour[] = [];
-  const now = new Date();
-  now.setMinutes(0, 0, 0);
+  const startMs = Date.parse(BASELINE_START_ISO);
 
   for (let i = 0; i < 48; i++) {
-    const d = new Date(now.getTime() + i * 3600 * 1000);
-    const hour = d.getHours();
+    const d = new Date(startMs + i * 3600 * 1000);
+    const hour = d.getUTCHours();
     // Diurnal winter smog profile: elevated late night & morning (06-09), lower midday (13-16)
     const factor = hour >= 6 && hour <= 9 ? 1.25 : hour >= 13 && hour <= 16 ? 0.65 : 1.0;
     const pm25 = Math.round(240 * factor + (i % 5) * 8);

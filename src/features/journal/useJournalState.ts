@@ -43,7 +43,7 @@ export function useJournalState() {
     useAirQualityData(location);
   const { allActions, selectedActionIds, toggleAction, selectAllActions, deselectAllActions } =
     useActionSelection();
-  const { plan, planMode, isEnriching, enrichPlanWithAi } = usePlanOrchestration(
+  const { plan, planMode, isEnriching, enrichError, enrichPlanWithAi } = usePlanOrchestration(
     profile,
     liveMetrics.currentPm25,
     locale,
@@ -68,6 +68,7 @@ export function useJournalState() {
     plan,
     planMode,
     isEnriching,
+    enrichError,
     enrichPlanWithAi,
     toggleAction,
     selectAllActions,

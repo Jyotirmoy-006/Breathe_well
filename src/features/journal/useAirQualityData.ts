@@ -21,10 +21,48 @@ import {
 const INITIAL_HOURLY = generateBaselineHourly();
 const INITIAL_WINDOWS = computeBaselineWindows(INITIAL_HOURLY);
 
+interface RawLiveMetrics {
+  readonly currentPm25?: number | undefined;
+  readonly pm25?: number | undefined;
+  readonly currentPm10?: number | undefined;
+  readonly pm10?: number | undefined;
+  readonly currentNo2?: number | undefined;
+  readonly no2?: number | undefined;
+  readonly aqi?: number | undefined;
+  readonly cpcbSubIndex?: number | undefined;
+  readonly cpcbCategory?: LiveAirMetrics['cpcbCategory'] | undefined;
+  readonly whoMultiple?: number | undefined;
+  readonly recordedAtIso?: string | undefined;
+}
+
 interface AirQualityApiResponse {
-  readonly live: LiveAirMetrics;
+  readonly live: RawLiveMetrics;
   readonly hourly: readonly TimelineHour[];
   readonly weatherExplainer?: WeatherExplainer | null;
+}
+
+function pickMetricNumber(
+  primary: number | undefined,
+  secondary: number | undefined,
+  fallback: number,
+): number {
+  return primary ?? secondary ?? fallback;
+}
+
+/** Maps both `/api/air-quality` (`LiveAirQualitySummary`) and `LiveAirMetrics` payloads cleanly. */
+export function normalizeLiveMetrics(
+  raw: RawLiveMetrics,
+  fallback: LiveAirMetrics = BASELINE_LIVE_METRICS,
+): LiveAirMetrics {
+  return {
+    currentPm25: pickMetricNumber(raw.currentPm25, raw.pm25, fallback.currentPm25),
+    currentPm10: pickMetricNumber(raw.currentPm10, raw.pm10, fallback.currentPm10),
+    currentNo2: pickMetricNumber(raw.currentNo2, raw.no2, fallback.currentNo2),
+    aqi: pickMetricNumber(raw.aqi, raw.cpcbSubIndex, fallback.aqi),
+    cpcbCategory: raw.cpcbCategory ?? fallback.cpcbCategory,
+    whoMultiple: raw.whoMultiple ?? fallback.whoMultiple,
+    recordedAtIso: raw.recordedAtIso ?? fallback.recordedAtIso,
+  };
 }
 
 export function useAirQualityData(location: LocationItem) {
@@ -45,7 +83,7 @@ export function useAirQualityData(location: LocationItem) {
         return res.json() as Promise<AirQualityApiResponse>;
       })
       .then((data) => {
-        setLiveMetrics(data.live);
+        setLiveMetrics(normalizeLiveMetrics(data.live, BASELINE_LIVE_METRICS));
         if (data.hourly.length > 0) {
           setHourly(data.hourly);
           setWindows(computeBaselineWindows(data.hourly));

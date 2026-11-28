@@ -162,5 +162,107 @@ describe('useJournalState', () => {
 
     expect(result.current.planMode).toBe('ai');
     expect(result.current.isEnriching).toBe(false);
+    expect(result.current.enrichError).toBeNull();
+  });
+
+  it('exposes enrichError when /api/plan returns HTTP 429 or 400', async () => {
+    globalThis.fetch = vi.fn().mockImplementation((url: string) => {
+      if (url.includes('air-quality')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              live: { pm25: 190, pm10: 280, no2: 45, cpcbSubIndex: 353, cpcbCategory: 'Very Poor' },
+              hourly: generateBaselineHourly(),
+              weatherExplainer: null,
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify({ error: 'Rate limit exceeded.' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    });
+
+    const { result } = renderHook(() => useJournalState());
+    await waitFor(() => {
+      expect(result.current.liveMetrics.currentPm25).toBe(190);
+    });
+
+    await act(async () => {
+      await result.current.enrichPlanWithAi();
+    });
+
+    expect(result.current.planMode).toBe('rule-based');
+    expect(result.current.enrichError).toMatch(/Rate limit reached/i);
+  });
+
+  it('handles 400 validation, 500, network failure, and rule-based fallback reasons cleanly', async () => {
+    const airQualityResp = () =>
+      new Response(JSON.stringify({ live: { pm25: 190 }, hourly: generateBaselineHourly() }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+    let callIndex = 0;
+    const responses = [
+      () => new Response(JSON.stringify({ error: 'Invalid schema' }), { status: 400 }),
+      () => new Response('bad-json', { status: 400 }),
+      () => new Response('Server error', { status: 500 }),
+      () => Promise.reject(new Error('offline')),
+      () =>
+        new Response(
+          JSON.stringify({ plan: {}, meta: { mode: 'rule-based', reason: 'MISSING_API_KEY' } }),
+          {
+            status: 200,
+          },
+        ),
+      () =>
+        new Response(
+          JSON.stringify({
+            plan: {},
+            meta: { mode: 'rule-based', reason: 'HOSTILE_INPUT_DETECTED' },
+          }),
+          { status: 200 },
+        ),
+      () =>
+        new Response(
+          JSON.stringify({ plan: {}, meta: { mode: 'rule-based', reason: 'TIMEOUT' } }),
+          {
+            status: 200,
+          },
+        ),
+    ];
+
+    globalThis.fetch = vi.fn().mockImplementation((url: string) => {
+      if (url.includes('air-quality')) return Promise.resolve(airQualityResp());
+      const factory = responses[callIndex++]!;
+      return Promise.resolve(factory());
+    });
+
+    const { result } = renderHook(() => useJournalState());
+    await waitFor(() => {
+      expect(result.current.liveMetrics.currentPm25).toBe(190);
+    });
+
+    const expectedPatterns = [
+      /Invalid schema/i,
+      /Unable to personalize plan/i,
+      /temporarily unavailable/i,
+      /Network error/i,
+      /AI key unavailable/i,
+      /Input rejected by guardrail/i,
+      /could not complete right now/i,
+    ];
+
+    for (const pattern of expectedPatterns) {
+      await act(async () => {
+        await result.current.enrichPlanWithAi();
+      });
+      expect(result.current.enrichError).toMatch(pattern);
+    }
   });
 });

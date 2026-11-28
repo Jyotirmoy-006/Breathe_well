@@ -11,6 +11,7 @@ import { GET as healthGet } from '@/app/api/health/route';
 import { GET as geocodeGet } from '@/app/api/geocode/route';
 import { GET as airQualityGet } from '@/app/api/air-quality/route';
 import { POST as planPost } from '@/app/api/plan/route';
+import * as generatePlanModule from '@/server/ai/generatePlan';
 import {
   airQualityRateLimiter,
   geocodeRateLimiter,
@@ -249,6 +250,25 @@ describe('API Route: /api/plan', () => {
     const body = (await response.json()) as { plan: unknown; meta: { mode: string } };
     expect(body.plan).toBeDefined();
     expect(body.meta.mode).toBe('rule-based');
+  });
+
+  it('forwards selected locale to orchestratePlan when calling /api/plan', async () => {
+    const spy = vi.spyOn(generatePlanModule, 'orchestratePlan');
+    const request = new NextRequest('http://localhost:3000/api/plan', {
+      method: 'POST',
+      headers: { 'x-real-ip': '10.60.0.12' },
+      body: JSON.stringify({
+        profile: validProfile,
+        aqiSummary: { currentPm25: 150 },
+        locale: 'hi',
+        mode: 'enrich',
+      }),
+    });
+
+    const response = await planPost(request);
+    expect(response.status).toBe(200);
+    expect(spy).toHaveBeenCalledWith(validProfile, expect.anything(), undefined, 'hi');
+    spy.mockRestore();
   });
 
   it('returns fast deterministic rule-based plan in < 200 ms when mode is fast', async () => {

@@ -16,6 +16,7 @@ export interface PlanSectionProps {
   readonly onToggleAction: (actionId: string) => void;
   readonly planMode?: 'rule-based' | 'ai' | undefined;
   readonly isEnriching?: boolean | undefined;
+  readonly enrichError?: string | null | undefined;
   readonly onRegenerateAi?: (() => void) | undefined;
   readonly isAiGenerated?: boolean | undefined;
   readonly className?: string | undefined;

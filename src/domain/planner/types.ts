@@ -26,6 +26,13 @@ export interface PlanCategoryGroup {
   readonly actions: readonly PlanActionItem[];
 }
 
+/** Optional AI-generated suggestion not backed by deterministic AQI math. */
+export interface AiPlanSuggestion {
+  readonly title: string;
+  readonly explanation: string;
+  readonly flaggedAsUnquantified: true;
+}
+
 /** Complete structured action plan ready for UI display across four tabs. */
 export interface ActionPlan {
   readonly aqiCategory: AqiCategory;
@@ -40,6 +47,10 @@ export interface ActionPlan {
   readonly impact: CombinedImpact;
   readonly totalActionCount: number;
   readonly generatedAtIso: string;
+  readonly medicalAdvisory?: string | undefined;
+  readonly aiNarrative?: string | undefined;
+  readonly communityTalkingPoints?: readonly string[] | undefined;
+  readonly aiSuggestions?: readonly AiPlanSuggestion[] | undefined;
 }
 
 /** Output of timeline window analysis for a contiguous period. */
