@@ -38,6 +38,20 @@ interface PrintPlanWrapperProps {
   recordedAtIso: string;
 }
 
+function formatRecordedDate(recordedAtIso: string): string {
+  const hasExplicitOffset = /(?:Z|[+-]\d{2}:\d{2})$/i.test(recordedAtIso);
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}/.test(recordedAtIso) && !hasExplicitOffset
+      ? `${recordedAtIso}Z`
+      : recordedAtIso;
+  return new Date(normalized).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 function PrintPlanWrapper({
   locationName,
   aqi,
@@ -52,12 +66,7 @@ function PrintPlanWrapper({
         aqi,
         cpcbCategory,
         pm25,
-        generatedDate: new Date(recordedAtIso).toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-          timeZone: 'UTC',
-        }),
+        generatedDate: formatRecordedDate(recordedAtIso),
       }}
     />
   );

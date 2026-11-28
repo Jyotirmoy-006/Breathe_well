@@ -61,7 +61,7 @@ export function PlanSection(props: PlanSectionProps): React.JSX.Element {
         onRegenerateAi={props.onRegenerateAi}
       />
       {isSevere && <MedicalCautionBanner locale={activeLocale} />}
-      <PlanAiInsightsBanner plan={plan} enrichError={props.enrichError} />
+      <PlanAiInsightsBanner plan={plan} enrichError={props.enrichError} locale={activeLocale} />
       <Tabs
         tabs={tabs}
         activeTab={activeTab}

@@ -7,6 +7,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { computeCpcbCategory } from '@/domain/aqi/category';
+import { createPm25UgM3 } from '@/domain/types';
 import type { WeatherExplainer } from '@/domain/weather';
 import type { LiveAirMetrics } from '@/features/hero/types';
 import type { LocationItem } from '@/features/location/types';
@@ -49,18 +51,21 @@ function pickMetricNumber(
   return primary ?? secondary ?? fallback;
 }
 
+const WHO_PM25_ANNUAL_GUIDELINE = 15;
+
 /** Maps both `/api/air-quality` (`LiveAirQualitySummary`) and `LiveAirMetrics` payloads cleanly. */
 export function normalizeLiveMetrics(
   raw: RawLiveMetrics,
   fallback: LiveAirMetrics = BASELINE_LIVE_METRICS,
 ): LiveAirMetrics {
+  const currentPm25 = pickMetricNumber(raw.currentPm25, raw.pm25, fallback.currentPm25);
   return {
-    currentPm25: pickMetricNumber(raw.currentPm25, raw.pm25, fallback.currentPm25),
+    currentPm25,
     currentPm10: pickMetricNumber(raw.currentPm10, raw.pm10, fallback.currentPm10),
     currentNo2: pickMetricNumber(raw.currentNo2, raw.no2, fallback.currentNo2),
     aqi: pickMetricNumber(raw.aqi, raw.cpcbSubIndex, fallback.aqi),
-    cpcbCategory: raw.cpcbCategory ?? fallback.cpcbCategory,
-    whoMultiple: raw.whoMultiple ?? fallback.whoMultiple,
+    cpcbCategory: raw.cpcbCategory ?? computeCpcbCategory(createPm25UgM3(currentPm25)),
+    whoMultiple: raw.whoMultiple ?? Math.round((currentPm25 / WHO_PM25_ANNUAL_GUIDELINE) * 10) / 10,
     recordedAtIso: raw.recordedAtIso ?? fallback.recordedAtIso,
   };
 }
