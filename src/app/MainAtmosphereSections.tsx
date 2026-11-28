@@ -5,12 +5,21 @@
 
 'use client';
 
+import dynamic from 'next/dynamic';
 import type React from 'react';
 
 import { HeroSection } from '@/features/hero';
 import type { useJournalState } from '@/features/journal/useJournalState';
-import { ProfileSection } from '@/features/profile';
-import { TimelineSection } from '@/features/timeline';
+
+const TimelineSection = dynamic(
+  () => import('@/features/timeline').then((mod) => mod.TimelineSection),
+  { loading: () => null },
+);
+
+const ProfileSection = dynamic(
+  () => import('@/features/profile').then((mod) => mod.ProfileSection),
+  { loading: () => null },
+);
 
 export interface MainAtmosphereSectionsProps {
   readonly state: ReturnType<typeof useJournalState>;

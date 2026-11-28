@@ -18,7 +18,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const THEME_STORAGE_KEY = 'saafsaans-theme';
+const THEME_STORAGE_KEY = 'respireiq-theme';
 
 function applyThemeToDocument(theme: Theme): void {
   const root = document.documentElement;

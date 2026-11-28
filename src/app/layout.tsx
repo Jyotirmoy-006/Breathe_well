@@ -1,6 +1,6 @@
 /**
  * @file layout.tsx
- * @description Root layout for SaafSaans. Loads fonts and sets up accessibility structure.
+ * @description Root layout for RespireIQ. Loads fonts and sets up accessibility structure.
  */
 
 import type { Metadata, Viewport } from 'next';
@@ -42,17 +42,17 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
 });
 
-/** Root metadata for SaafSaans. */
+/** Root metadata for RespireIQ. */
 export const metadata: Metadata = {
-  metadataBase: new URL('https://saaf-saans.vercel.app'),
+  metadataBase: new URL('https://respire-iq.vercel.app'),
   title: {
-    default: 'SaafSaans — साफ़ साँस',
-    template: '%s | SaafSaans — साफ़ साँस',
+    default: 'RespireIQ',
+    template: '%s | RespireIQ',
   },
   description:
-    'SaafSaans (साफ़ साँस) — GenAI-powered winter smog assistant. Know your air, protect your lungs.',
+    'RespireIQ — GenAI-powered winter smog assistant. Know your air, protect your lungs.',
   keywords: ['air quality', 'AQI', 'smog', 'PM2.5', 'Delhi', 'India', 'health'],
-  authors: [{ name: 'SaafSaans (साफ़ साँस) Team' }],
+  authors: [{ name: 'RespireIQ Team' }],
   robots: { index: true, follow: true },
   icons: {
     icon: '/favicon.ico',

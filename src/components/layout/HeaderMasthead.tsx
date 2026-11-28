@@ -9,10 +9,7 @@ export function HeaderMasthead(): React.JSX.Element {
   return (
     <div>
       <h1 className="text-xl sm:text-2xl font-black font-serif tracking-tight text-stone-900 dark:text-stone-100">
-        SaafSaans{' '}
-        <span className="font-normal text-stone-600 dark:text-stone-400 font-sans text-base sm:text-lg">
-          (साफ़ साँस)
-        </span>
+        RespireIQ
       </h1>
       <p className="text-[11px] font-mono uppercase tracking-wider text-primary">
         Atmosphere Journal & Smog Defense Protocol

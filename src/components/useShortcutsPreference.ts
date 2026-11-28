@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 
-const SHORTCUTS_ENABLED_KEY = 'saafsaans_shortcuts_enabled';
+const SHORTCUTS_ENABLED_KEY = 'respireiq_shortcuts_enabled';
 
 export function useShortcutsPreference(): readonly [boolean, (val: boolean) => void] {
   const [enabled, setEnabled] = useState(() => {

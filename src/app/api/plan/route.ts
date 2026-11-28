@@ -57,12 +57,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Invalid plan request schema.' }, { status: 400 });
   }
 
-  const { profile, aqiSummary, mode = 'full', locale } = parsed.data;
+  const { profile, aqiSummary, mode = 'full' } = parsed.data;
   const pm25 = createPm25UgM3(aqiSummary.currentPm25);
   const result =
-    mode === 'fast'
-      ? generateFastPlan(profile, pm25)
-      : await orchestratePlan(profile, pm25, undefined, locale);
+    mode === 'fast' ? generateFastPlan(profile, pm25) : await orchestratePlan(profile, pm25);
 
   return NextResponse.json({
     plan: result.plan,

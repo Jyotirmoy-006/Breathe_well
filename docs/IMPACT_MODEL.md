@@ -1,10 +1,10 @@
-# SaafSaans Impact Estimation Model & Intervention Catalog
+# RespireIQ Impact Estimation Model & Intervention Catalog
 
 ## 1. Overview & Modeling Philosophy
 
-SaafSaans (साफ़ साँस) models personal particulate exposure ($PM_{2.5}$) and greenhouse gas emissions averted ($CO_2e$) across four distinct intervention categories: **Daily Routine**, **Home Air**, **Sustainable Swaps**, and **Community Actions**.
+RespireIQ models personal particulate exposure ($PM_{2.5}$) and greenhouse gas emissions averted ($CO_2e$) across four distinct intervention categories: **Daily Routine**, **Home Air**, **Sustainable Swaps**, and **Community Actions**.
 
-A foundational principle of SaafSaans is **Data and Model Honesty**:
+A foundational principle of RespireIQ is **Data and Model Honesty**:
 
 1. **Zero Hallucinated Numbers:** LLMs are never permitted to invent exposure percentages or carbon savings. All quantitative values originate from vetted empirical literature or explicit mathematical equations.
 2. **Multiplicative Non-Double-Counting:** When multiple air protection actions are adopted simultaneously (e.g., sealing windows, running a HEPA filter, and wearing an N95 mask), their benefits are **not** added together linearly (which would absurdly exceed 100%). Instead, they are combined multiplicatively.

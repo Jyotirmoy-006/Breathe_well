@@ -45,9 +45,9 @@ describe('chatStream', () => {
   });
 
   it('createTextStream produces readable bytes matching input text', async () => {
-    const stream = createTextStream('Hello SaafSaans');
+    const stream = createTextStream('Hello RespireIQ');
     const text = await readStream(stream);
-    expect(text).toBe('Hello SaafSaans');
+    expect(text).toBe('Hello RespireIQ');
   });
 
   it('streamChatResponse blocks medical advice queries deterministically', async () => {

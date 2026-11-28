@@ -30,7 +30,7 @@ describe('JournalHeader', () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/SaafSaans/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/RespireIQ/i);
     expect(screen.getByRole('button', { name: /switch to night theme/i })).toBeInTheDocument();
     expect(screen.getByText(/📍 Active:/i)).toBeInTheDocument();
     expect(screen.getByText(/Delhi, India/i)).toBeInTheDocument();
@@ -49,7 +49,7 @@ describe('JournalHeader', () => {
     expect(screen.getByRole('button', { name: /switch to paper theme/i })).toBeInTheDocument();
   });
 
-  it('renders bilingual brand name साफ़ साँस alongside SaafSaans in header and metadata', async () => {
+  it('renders brand name RespireIQ in header and metadata', async () => {
     render(
       <ThemeProvider>
         <JournalHeader selectedLocation={dummyLocation} onSelectLocation={vi.fn()} />
@@ -57,14 +57,13 @@ describe('JournalHeader', () => {
     );
 
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toHaveTextContent('SaafSaans');
-    expect(heading).toHaveTextContent('साफ़ साँस');
+    expect(heading).toHaveTextContent('RespireIQ');
 
     const fs = await import('node:fs');
     const layoutSource = fs.readFileSync('src/app/layout.tsx', 'utf-8');
-    expect(layoutSource).toContain("default: 'SaafSaans — साफ़ साँस'");
-    expect(layoutSource).toContain("template: '%s | SaafSaans — साफ़ साँस'");
-    expect(layoutSource).toMatch(/description:[\s\S]*SaafSaans[\s\S]*साफ़ साँस/);
+    expect(layoutSource).toContain("default: 'RespireIQ'");
+    expect(layoutSource).toContain("template: '%s | RespireIQ'");
+    expect(layoutSource).toMatch(/description:[\s\S]*RespireIQ/);
   });
 });
 

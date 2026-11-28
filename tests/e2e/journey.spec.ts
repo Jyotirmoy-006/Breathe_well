@@ -23,7 +23,7 @@ test.describe('End-to-End User Journeys', () => {
 
     // 1. Verify primary title & sections
     const h1 = page.locator('h1');
-    await expect(h1).toContainText('SaafSaans');
+    await expect(h1).toContainText('RespireIQ');
 
     // 2. Profile preset selection
     const studentPresetBtn = page.getByRole('button', { name: /hostel student/i });

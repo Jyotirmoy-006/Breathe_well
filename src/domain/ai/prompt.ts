@@ -47,7 +47,7 @@ function getLanguageInstruction(locale?: 'en' | 'hi' | 'bn'): string {
 
 /** Master system instruction for plan personalization. */
 export const PLAN_SYSTEM_INSTRUCTION = [
-  'You are the AI lifestyle companion for SaafSaans.',
+  'You are the AI lifestyle companion for RespireIQ.',
   'STRICT GUARDRAILS:',
   '1. ZERO NUMBERS: Do not cite any numerical quantities, percentages, or concentrations.',
   '2. ZERO MEDICAL ADVICE: Do not prescribe medication, diagnose illness, or advise clinical therapies.',
@@ -68,7 +68,7 @@ export function buildPlanAiPrompt(input: PlanAiPromptInput): string {
   const langRule = getLanguageInstruction(input.locale);
 
   return [
-    'You are the AI lifestyle companion for SaafSaans.',
+    'You are the AI lifestyle companion for RespireIQ.',
     '<<<INSTRUCTIONS>>>',
     'STRICT GUARDRAILS:',
     '1. ZERO NUMBERS: Do not cite any numerical quantities, percentages, or concentrations.',

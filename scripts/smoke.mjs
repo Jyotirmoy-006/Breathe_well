@@ -14,7 +14,7 @@ const CYAN = '\x1b[36m';
 const RESET = '\x1b[0m';
 const BOLD = '\x1b[1m';
 
-console.log(`${BOLD}${CYAN}=== SaafSaans Production Smoke Test ===${RESET}`);
+console.log(`${BOLD}${CYAN}=== RespireIQ Production Smoke Test ===${RESET}`);
 console.log(`Target Base URL: ${BASE_URL}\n`);
 
 let failedCount = 0;
@@ -39,11 +39,11 @@ async function testRootPage() {
       return;
     }
     const html = await res.text();
-    if (!html.includes('SaafSaans') && !html.includes('साफ़ साँस')) {
-      logFail('GET / response HTML does not contain SaafSaans title');
+    if (!html.includes('RespireIQ')) {
+      logFail('GET / response HTML does not contain RespireIQ title');
       return;
     }
-    logPass('GET / returned HTTP 200 with SaafSaans title');
+    logPass('GET / returned HTTP 200 with RespireIQ title');
 
     // Verify Security Headers on Root
     const csp = res.headers.get('content-security-policy');

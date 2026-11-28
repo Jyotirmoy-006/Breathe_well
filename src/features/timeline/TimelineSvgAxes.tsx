@@ -65,6 +65,14 @@ function TimelineYAxisGrid({
 }): React.JSX.Element {
   return (
     <>
+      <text
+        x={CHART_LEFT - 6}
+        y={22}
+        textAnchor="end"
+        className="fill-stone-500 dark:fill-stone-400 font-mono text-[9px] font-semibold"
+      >
+        µg/m³
+      </text>
       {yLevels.map((lvl) => (
         <g key={`y-${String(lvl.val)}`}>
           <line

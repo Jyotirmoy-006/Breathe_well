@@ -1,12 +1,12 @@
-# SaafSaans Security & Threat Model
+# RespireIQ Security & Threat Model
 
-This document outlines the security architecture, threat model, and defense-in-depth mitigations for SaafSaans (साफ़ साँस).
+This document outlines the security architecture, threat model, and defense-in-depth mitigations for RespireIQ.
 
 ---
 
 ## 1. Threat Modeling Overview
 
-SaafSaans processes environmental air quality data, user living conditions, and generative AI recommendations. The threat model focuses on mitigating:
+RespireIQ processes environmental air quality data, user living conditions, and generative AI recommendations. The threat model focuses on mitigating:
 
 1. **Server-Side Request Forgery (SSRF)**: Malicious manipulation of outbound HTTP queries.
 2. **Denial of Service & Wallet Draining (DoS)**: High-frequency requests exhausting external API quotas or compute.
@@ -70,6 +70,6 @@ SaafSaans processes environmental air quality data, user living conditions, and 
 
 ### 2.7 Privacy Principles & Zero Persistence
 
-- SaafSaans does not log, store, or track user GPS coordinates, home dwelling specifics, or health conditions.
+- RespireIQ does not log, store, or track user GPS coordinates, home dwelling specifics, or health conditions.
 - Coordinate queries are processed ephemerally to fetch atmospheric readings.
 - Structured logger (`src/server/logger.ts`) sanitizes contextual log objects to prevent logging Personally Identifiable Information (PII).

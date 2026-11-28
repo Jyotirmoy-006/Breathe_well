@@ -48,10 +48,10 @@ describe('KeyboardShortcuts', () => {
 
   it('opens keyboard shortcuts modal when ? key is pressed and closes on Escape', () => {
     render(<ShortcutTestHarness />);
-    expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/navigate respireiq rapidly/i)).not.toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: '?' });
-    expect(screen.getByText(/navigate saafsaans rapidly/i)).toBeInTheDocument();
+    expect(screen.getByText(/navigate respireiq rapidly/i)).toBeInTheDocument();
     expect(screen.getByText('Toggle theme')).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -70,11 +70,11 @@ describe('KeyboardShortcuts', () => {
     render(<ShortcutTestHarness />);
     const openBtn = screen.getByRole('button', { name: /open keyboard shortcuts/i });
     fireEvent.click(openBtn);
-    expect(screen.getByText(/navigate saafsaans rapidly/i)).toBeInTheDocument();
+    expect(screen.getByText(/navigate respireiq rapidly/i)).toBeInTheDocument();
 
     const closeBtn = screen.getByRole('button', { name: /close/i });
     fireEvent.click(closeBtn);
-    expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/navigate respireiq rapidly/i)).not.toBeInTheDocument();
   });
 
   it('provides persistent WCAG 2.1.4 toggle to disable single-key shortcuts', () => {
@@ -90,7 +90,7 @@ describe('KeyboardShortcuts', () => {
     // Toggle off
     fireEvent.click(toggle);
     expect(toggle).not.toBeChecked();
-    expect(localStorage.getItem('saafsaans_shortcuts_enabled')).toBe('false');
+    expect(localStorage.getItem('respireiq_shortcuts_enabled')).toBe('false');
 
     // Close modal
     fireEvent.click(screen.getByRole('button', { name: /close/i }));
@@ -104,15 +104,15 @@ describe('KeyboardShortcuts', () => {
     expect(document.activeElement).not.toBe(searchInput);
 
     fireEvent.keyDown(window, { key: '?' });
-    expect(screen.queryByText(/navigate saafsaans rapidly/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/navigate respireiq rapidly/i)).not.toBeInTheDocument();
   });
 
   it('initializes useShortcutsPreference with false when localStorage has false', async () => {
     const { useShortcutsPreference } = await import('@/components/useShortcutsPreference');
     const { renderHook } = await import('@testing-library/react');
-    localStorage.setItem('saafsaans_shortcuts_enabled', 'false');
+    localStorage.setItem('respireiq_shortcuts_enabled', 'false');
     const { result } = renderHook(() => useShortcutsPreference());
     expect(result.current[0]).toBe(false);
-    localStorage.removeItem('saafsaans_shortcuts_enabled');
+    localStorage.removeItem('respireiq_shortcuts_enabled');
   });
 });

@@ -21,7 +21,7 @@ function parseEnv(): Env {
   const result = envSchema.safeParse(process.env);
   if (!result.success) {
     throw new Error(
-      `[SaafSaans] Invalid environment configuration:\n${result.error.message}\n\nSee .env.example for required variables.`,
+      `[RespireIQ] Invalid environment configuration:\n${result.error.message}\n\nSee .env.example for required variables.`,
     );
   }
   return result.data;

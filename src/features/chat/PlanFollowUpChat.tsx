@@ -59,7 +59,7 @@ export function PlanFollowUpChat(props: PlanFollowUpChatProps): React.JSX.Elemen
       />
       <ChatResponseDisplay response={response} isStreaming={isStreaming} error={error} />
       <p className="text-[11px] text-stone-600 dark:text-stone-400 italic">
-        Deterministic guardrail active: SaafSaans cannot prescribe drugs or provide clinical
+        Deterministic guardrail active: RespireIQ cannot prescribe drugs or provide clinical
         diagnoses.
       </p>
     </div>

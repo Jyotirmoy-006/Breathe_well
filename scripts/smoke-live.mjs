@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * @file smoke-live.mjs
- * @description Opt-in live AI verification script for SaafSaans.
+ * @description Opt-in live AI verification script for RespireIQ.
  * Tests live Gemini model integration, structured plan personalization, and grounded chat streaming.
  * Opt-in only — does NOT run in CI.
  */
@@ -15,7 +15,7 @@ const YELLOW = '\x1b[33m';
 const RESET = '\x1b[0m';
 const BOLD = '\x1b[1m';
 
-console.log(`${BOLD}${CYAN}=== SaafSaans Live AI Verification (Opt-In) ===${RESET}`);
+console.log(`${BOLD}${CYAN}=== RespireIQ Live AI Verification (Opt-In) ===${RESET}`);
 console.log(`Target: ${BASE_URL}\n`);
 
 let failedCount = 0;

@@ -1,8 +1,8 @@
-# SaafSaans Technical Architecture & System Design
+# RespireIQ Technical Architecture & System Design
 
 ## 1. System Overview & Philosophy
 
-**SaafSaans (साफ़ साँस)** is an open-source, production-grade winter smog assistant designed for high-density metropolitan areas (such as the Indo-Gangetic Plain, Delhi-NCR, Lucknow, and Kolkata).
+**RespireIQ** is an open-source, production-grade winter smog assistant designed for high-density metropolitan areas (such as the Indo-Gangetic Plain, Delhi-NCR, Lucknow, and Kolkata).
 
 The architecture is built on a strict **Deterministic Foundation with Generative AI Personalization Layer**:
 

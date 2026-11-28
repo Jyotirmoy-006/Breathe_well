@@ -79,7 +79,7 @@ describe('chatPrompt', () => {
       actionIds: ['home-diy-box-fan-hepa', 'home-cross-ventilation-midday'],
     });
 
-    expect(prompt).toContain('SaafSaans (साफ़ साँस) Follow-up Assistant');
+    expect(prompt).toContain('RespireIQ Follow-up Assistant');
     expect(prompt).toContain('STRICT GROUNDING & SAFETY RULES:');
     expect(prompt).toContain('When should I open windows?');
     expect(prompt).toContain('CURRENT_AIR_QUALITY: PM2.5 350 µg/m³ (Severe)');
@@ -93,6 +93,7 @@ describe('chatPrompt', () => {
       locale: 'en',
     });
     expect(englishPrompt).toContain('5. LANGUAGE: Respond in English.');
+    expect(englishPrompt).toContain('General question?');
 
     const hindiPrompt = buildGroundedChatPrompt({
       question: 'मुझे क्या करना चाहिए?',

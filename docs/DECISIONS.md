@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-This document records the architectural and design decisions made throughout the development of **SaafSaans (साफ़ साँस)** across Phases 1 through 8.
+This document records the architectural and design decisions made throughout the development of **RespireIQ** across Phases 1 through 8.
 
 ---
 
@@ -8,7 +8,7 @@ This document records the architectural and design decisions made throughout the
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -34,7 +34,7 @@ Phase 1 established the foundation for a resilient, performant web application a
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -53,7 +53,7 @@ Air quality metrics, piecewise linear sub-indices, and exposure reduction calcul
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -72,7 +72,7 @@ The application consumes external meteorological data and interfaces with Google
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -91,7 +91,7 @@ Standard weather dashboards are visually cluttered, relying on heavy third-party
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -109,7 +109,7 @@ Public health tools must be fully usable by individuals with visual impairments,
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -127,7 +127,7 @@ Users frequently have follow-up questions about their generated plan (e.g., chil
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -146,7 +146,7 @@ Final deployment requires low latency for users in India, robust caching headers
 
 - **Date:** 2026-11-18
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 
@@ -165,7 +165,7 @@ Prior to publication, production builds must be verified with active API keys, r
 
 - **Date:** 2026-11-21
 - **Status:** Accepted
-- **Deciders:** SaafSaans Team
+- **Deciders:** RespireIQ Team
 
 ### Context
 

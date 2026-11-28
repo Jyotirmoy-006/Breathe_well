@@ -1,6 +1,6 @@
 /**
  * @file axe.test.tsx
- * @description Automated accessibility audits using axe-core across major SaafSaans components.
+ * @description Automated accessibility audits using axe-core across major RespireIQ components.
  * Audits HeroSection (Good, Moderate, Severe), TimelineSection, ProfileSection,
  * PlanSection (all 4 tabs), ImpactSection, and Light/Night themes for zero a11y violations.
  */

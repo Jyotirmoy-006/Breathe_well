@@ -1,6 +1,6 @@
 /**
  * @file index.ts
- * @description Central export index for SaafSaans reusable UI primitives.
+ * @description Central export index for RespireIQ reusable UI primitives.
  */
 
 export * from './Badge';

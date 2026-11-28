@@ -1,6 +1,6 @@
 /**
  * @file KeyboardShortcuts.tsx
- * @description Global keyboard shortcuts overlay and listener for SaafSaans.
+ * @description Global keyboard shortcuts overlay and listener for RespireIQ.
  */
 
 'use client';
@@ -66,7 +66,7 @@ export function KeyboardShortcuts(): React.JSX.Element {
           setIsOpen(false);
         }}
         title="Keyboard Shortcuts"
-        description="Navigate SaafSaans rapidly using accessible key commands."
+        description="Navigate RespireIQ rapidly using accessible key commands."
         mode="modal"
       >
         <ShortcutsToggleRow enabled={shortcutsEnabled} onToggle={setShortcutsEnabled} />

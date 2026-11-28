@@ -1,6 +1,6 @@
 /**
  * @file index.ts
- * @description Master barrel export for the SaafSaans pure domain layer.
+ * @description Master barrel export for the RespireIQ pure domain layer.
  */
 
 export * from './types';

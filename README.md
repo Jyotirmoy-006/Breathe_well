@@ -1,8 +1,8 @@
-# SaafSaans (साफ़ साँस) — Winter Smog Lifestyle Assistant
+# RespireIQ — Winter Smog Lifestyle Assistant
 
 > **Empowering Indo-Gangetic households with hyper-local atmospheric forecasts, deterministic exposure mitigation, sustainable low-carbon swaps, and empathetic GenAI guidance during peak winter air emergencies.**
 
-[![CI Workflow](https://img.shields.io/badge/CI-Passing-10B981?style=flat-square)](https://github.com/saaf-saans/saaf-saans)
+[![CI Workflow](https://img.shields.io/badge/CI-Passing-10B981?style=flat-square)](https://github.com/respire-iq/respire-iq)
 [![Test Coverage](https://img.shields.io/badge/Coverage-95%25%2B-10B981?style=flat-square)](docs/ARCHITECTURE.md)
 [![Accessibility](https://img.shields.io/badge/WCAG_2.1-AA_Compliant-1A5341?style=flat-square)](tests/unit/a11y/axe.test.tsx)
 [![Framework](https://img.shields.io/badge/Next.js-16_App_Router-black?style=flat-square)](https://nextjs.org)
@@ -13,7 +13,7 @@
 
 ## 1. The Pitch
 
-During winter in Northern India and the Indo-Gangetic Plain, thermal inversions trap toxic particulates ($PM_{2.5} > 300\ \mu\text{g/m}^3$, reaching 20× to 30× WHO limits), turning everyday activities into health hazards. Standard weather apps simply display grim AQI digits without telling families what to do, while ungrounded chatbots hallucinate dangerous home remedies or impossible exposure numbers. **SaafSaans (साफ़ साँस)** bridges this divide through an editorial "Atmosphere Journal" experience: combining open meteorological satellite dispersion data with a pure, deterministic exposure reduction engine and Google Gemini 2.5 Flash. SaafSaans provides actionable, time-blocked daily routines, domestic filtration hacks, sustainable lifestyle swaps, and grounded follow-up Q&A tailored to each household's demographics and budget—all without a single hallucinated calculation or medical risk.
+During winter in Northern India and the Indo-Gangetic Plain, thermal inversions trap toxic particulates ($PM_{2.5} > 300\ \mu\text{g/m}^3$, reaching 20× to 30× WHO limits), turning everyday activities into health hazards. Standard weather apps simply display grim AQI digits without telling families what to do, while ungrounded chatbots hallucinate dangerous home remedies or impossible exposure numbers. **RespireIQ** bridges this divide through an editorial "Atmosphere Journal" experience: combining open meteorological satellite dispersion data with a pure, deterministic exposure reduction engine and Google Gemini 2.5 Flash. RespireIQ provides actionable, time-blocked daily routines, domestic filtration hacks, sustainable lifestyle swaps, and grounded follow-up Q&A tailored to each household's demographics and budget—all without a single hallucinated calculation or medical risk.
 
 ---
 
@@ -73,7 +73,7 @@ flowchart TD
 
 ## 4. Where GenAI is Used (and Why)
 
-SaafSaans enforces a deliberate architectural boundary between **deterministic computation** and **generative synthesis**:
+RespireIQ enforces a deliberate architectural boundary between **deterministic computation** and **generative synthesis**:
 
 ```
 ┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
@@ -102,7 +102,7 @@ SaafSaans enforces a deliberate architectural boundary between **deterministic c
 
 ## 5. Data & Model Honesty
 
-1. **Modelled Estimates vs. Ground Monitors:** Open-Meteo forecasts utilize global and regional atmospheric dispersion models (ECMWF, CAMS) assimilated with satellite observations. While ground monitors (CPCB/SAFAR CAAQMS stations) measure point source air quality at street level, satellite-derived models provide continuous spatial coverage across unmonitored residential colonies. SaafSaans explicitly displays this distinction in Section 01 and provides direct links to the official [CPCB National Air Quality Index portal](https://app.cpcbccr.com/AQI_India/).
+1. **Modelled Estimates vs. Ground Monitors:** Open-Meteo forecasts utilize global and regional atmospheric dispersion models (ECMWF, CAMS) assimilated with satellite observations. While ground monitors (CPCB/SAFAR CAAQMS stations) measure point source air quality at street level, satellite-derived models provide continuous spatial coverage across unmonitored residential colonies. RespireIQ explicitly displays this distinction in Section 01 and provides direct links to the official [CPCB National Air Quality Index portal](https://app.cpcbccr.com/AQI_India/).
 2. **Transparent Scientific Evidence:** Every single action card in Section 04 and Section 05 includes a "Why this matters" expandable drawer citing the exact empirical literature or national guidelines (e.g., WHO Guidelines 2021, US EPA, CPCB, or marked explicitly as an `assumption`).
 
 ---
@@ -111,7 +111,7 @@ SaafSaans enforces a deliberate architectural boundary between **deterministic c
 
 ### Multiplicative Exposure Model ($PM_{2.5}$)
 
-To avoid the mathematical fallacy of adding independent filtration efficiencies together ($50\% + 40\% + 30\% \ne 120\%$), SaafSaans computes residual exposure multiplicatively across selected actions $a_i \in A$:
+To avoid the mathematical fallacy of adding independent filtration efficiencies together ($50\% + 40\% + 30\% \ne 120\%$), RespireIQ computes residual exposure multiplicatively across selected actions $a_i \in A$:
 
 $$R_{\text{raw}} = \left( 1 - \prod_{a_i \in A} (1 - r_i) \right) \times 100$$
 
@@ -142,8 +142,8 @@ Full coefficients, confidence scores, and literature sources are cataloged in [d
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/saaf-saans/saaf-saans.git
-cd saaf-saans
+git clone https://github.com/respire-iq/respire-iq.git
+cd respire-iq
 
 # 2. Install dependencies (strictly locked versions)
 npm install

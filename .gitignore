@@ -28,4 +28,5 @@ Thumbs.db
 .audit/
 reports/
 .stryker-tmp/
+video/
 

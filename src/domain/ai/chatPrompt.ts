@@ -79,7 +79,7 @@ export function buildGroundedChatPrompt(input: GroundedChatPromptInput): string 
   const aqiCategory = computeCpcbCategory(createPm25UgM3(pm25Value));
 
   return [
-    'You are the SaafSaans (साफ़ साँस) Follow-up Assistant.',
+    'You are the RespireIQ Follow-up Assistant.',
     '<<<INSTRUCTIONS>>>',
     'STRICT GROUNDING & SAFETY RULES:',
     '1. STRICT GROUNDING: Answer ONLY using facts from the provided Plan Actions, Household Profile, and official CPCB winter smog guidelines.',

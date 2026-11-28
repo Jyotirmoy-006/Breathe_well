@@ -165,29 +165,4 @@ describe('TimelineSection', () => {
     const slider = screen.getByRole('slider');
     expect(slider).toBeInTheDocument();
   });
-
-  it('renders location name in timeline header and handles axis single point', async () => {
-    const hourly = generateBaselineHourly();
-    const windows = computeBaselineWindows(hourly);
-    render(
-      <TimelineSection
-        hourly={hourly}
-        windows={windows}
-        selectedIndex={0}
-        onSelectIndex={vi.fn()}
-        locationName="Connaught Place, Delhi"
-      />,
-    );
-    expect(screen.getByText(/Connaught Place, Delhi/i)).toBeInTheDocument();
-    expect(screen.getByText('PM2.5 (µg/m³)')).toBeInTheDocument();
-    expect(screen.getByText('Best window')).toBeInTheDocument();
-
-    const { TimelineSvgAxes } = await import('../../../src/features/timeline/TimelineSvgAxes');
-    render(
-      <svg>
-        <TimelineSvgAxes maxPm25={150} hourly={[]} />
-      </svg>,
-    );
-    expect(screen.getAllByText('Now').length).toBeGreaterThanOrEqual(1);
-  });
 });

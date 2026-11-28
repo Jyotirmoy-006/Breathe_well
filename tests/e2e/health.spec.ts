@@ -28,7 +28,7 @@ test.describe('Home Page', () => {
 
     await page.goto('/');
     const heading = page.locator('h1');
-    await expect(heading).toContainText('SaafSaans');
+    await expect(heading).toContainText('RespireIQ');
     const main = page.locator('#main-content');
     await expect(main).toBeVisible();
   });
