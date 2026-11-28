@@ -20,7 +20,7 @@ function checkContentLengthHeader(request: Request, maxBytes: number): NextRespo
   if (!lengthHeader) {
     return null;
   }
-  const parsed = parseInt(lengthHeader, 10);
+  const parsed = Number.parseInt(lengthHeader, 10);
   if (!Number.isNaN(parsed) && parsed > maxBytes) {
     return NextResponse.json(
       { error: 'Payload Too Large: request body exceeds 16 KB limit.' },

@@ -26,10 +26,11 @@ export function ParticleSimulation({
   useParticleAnimation(canvasRef, pm25);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
       aria-hidden="true"
       className={`absolute inset-0 pointer-events-none w-full h-full ${className}`}
-    />
+    >
+      <canvas ref={canvasRef} className="w-full h-full block" />
+    </div>
   );
 }

@@ -10,7 +10,7 @@ function checkContentLengthHeader(response: Response, maxBytes: number): void {
   if (!lengthHeader) {
     return;
   }
-  const parsed = parseInt(lengthHeader, 10);
+  const parsed = Number.parseInt(lengthHeader, 10);
   if (!Number.isNaN(parsed) && parsed > maxBytes) {
     throw new FetchAllowlistError(
       `Response content-length ${String(parsed)} exceeds ${String(maxBytes)} byte cap.`,
