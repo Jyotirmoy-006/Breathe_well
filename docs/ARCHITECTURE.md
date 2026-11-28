@@ -7,7 +7,7 @@
 The architecture is built on a strict **Deterministic Foundation with Generative AI Personalization Layer**:
 
 - **Deterministic Domain Engine:** All calculations—AQI sub-indices, CPCB breakpoints, WHO multiples, 48-hour timeline windowing, demographic eligibility filtering, and non-double-counting exposure impact math—are computed with pure, side-effect-free, 100% test-covered TypeScript.
-- **Generative AI Personalization (Gemini 2.5 Flash):** An LLM is invoked strictly to formulate empathetic lifestyle narratives, translate localized rationale into Hindi/Bengali, and answer user follow-up questions. The LLM is **never** permitted to calculate numbers, alter health tiers, or dispense medical advice.
+- **Generative AI Personalization (Gemini 3 Flash Preview):** An LLM is invoked strictly to formulate empathetic lifestyle narratives, translate localized rationale into Hindi/Bengali, and answer user follow-up questions. The LLM is **never** permitted to calculate numbers, alter health tiers, or dispense medical advice.
 - **Atmosphere Journal UI:** A lightweight, high-contrast, editorial design system built with Tailwind CSS v4, zero external chart libraries (custom inline SVG area charts), accessible Radix UI primitives, and full keyboard/screen-reader compliance.
 
 ```mermaid
@@ -28,7 +28,7 @@ flowchart TD
         OM_WX["Open-Meteo Weather API"]
     end
 
-    subgraph GenAILayer ["Generative AI Layer (Google Gemini 2.5)"]
+    subgraph GenAILayer ["Generative AI Layer (Google Gemini 3 Flash Preview)"]
         Guard["Medical & Prompt Injection Guardrails"]
         PlanGen["Structured Plan Personalizer (JSON Schema)"]
         ChatStream["Grounded Follow-up Streaming Assistant"]
@@ -75,8 +75,8 @@ flowchart TD
 ### 2.3 Generative AI & Safety Architecture
 
 - **Location:** `src/server/ai/`, `src/domain/ai/`
-- **Model:** Google Gemini 2.5 Flash via `@google/genai` SDK.
-- **Timeout & Retry:** Strict 8-second execution timeout; single exponential backoff retry on transient 429/503 errors.
+- **Model:** Google Gemini 3 Flash Preview (`gemini-3-flash-preview`) via `@google/genai` SDK.
+- **Timeout & Retry:** Strict 10-second total deadline (`9.5s` per-attempt timeout); single exponential backoff retry on transient 429/503 errors.
 - **Structured Schema Enforcement:** The model is instructed with JSON schema validation via Zod (`StructuredAiResponse`). Any response failing schema validation safely degrades to deterministic rule-based advice.
 - **Delimiter Isolation:** Prompts use explicit `<<<INSTRUCTIONS>>>`, `<<<DATA>>>`, and `<<<USER_QUESTION>>>` delimiters to isolate untrusted input and prevent prompt injection attacks.
 - **Deterministic Medical Guardrail:** A hardcoded regex engine intercepts and immediately refuses questions soliciting drug prescriptions, clinical dosages, or medical diagnoses without sending tokens to the LLM.
@@ -105,7 +105,7 @@ sequenceDiagram
     participant Cache as Memory Rate Limiter
     participant Met as Open-Meteo APIs
     participant Engine as Deterministic Planner
-    participant Gemini as Gemini 2.5 Flash
+    participant Gemini as Gemini 3 Flash Preview
 
     User->>API: GET /api/air-quality?lat=28.61&lon=77.21
     API->>Cache: Check Rate Limit (IP)
