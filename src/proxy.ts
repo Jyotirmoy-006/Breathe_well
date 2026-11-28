@@ -1,6 +1,6 @@
 /**
- * @file middleware.ts
- * @description Next.js middleware generating per-request nonces and applying strict CSP and security headers.
+ * @file proxy.ts
+ * @description Next.js proxy generating per-request nonces and applying strict CSP and security headers.
  */
 
 import { NextResponse } from 'next/server';
@@ -11,7 +11,7 @@ import { applySecurityHeaders, generateContentSecurityPolicy } from '@/server/se
 /**
  * Handles incoming requests, generating a cryptographic nonce for Content-Security-Policy.
  */
-export function middleware(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const cspHeader = generateContentSecurityPolicy(nonce);
 

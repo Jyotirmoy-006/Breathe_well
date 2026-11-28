@@ -193,4 +193,21 @@ describe('PlanFollowUpChat', () => {
     expect(completedStatus).toHaveAttribute('aria-live', 'polite');
     expect(completedStatus).toHaveTextContent('Full grounded recommendation.');
   });
+
+  it('handles non-Error rejection and ignores short queries', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValueOnce('raw-string-error');
+
+    render(<PlanFollowUpChat plan={testPlan} />);
+
+    const form = screen.getByPlaceholderText(/ask a question about your routine/i).closest('form')!;
+    fireEvent.submit(form);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+
+    const firstChip = screen.getByText(SUGGESTED_QUESTIONS[0]!);
+    fireEvent.click(firstChip);
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/An unexpected error occurred\./i);
+    });
+  });
 });

@@ -1,13 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@5/overview/configuration-schema.json",
   "entry": ["src/app/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}", "scripts/**/*.{js,mjs}"],
-  "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+  "project": ["src/**/*.{ts,tsx,css}", "tests/**/*.{ts,tsx}"],
   "ignore": ["src/domain/**", "src/server/**"],
-  "ignoreDependencies": [
-    "@testing-library/user-event",
-    "@typescript/typescript6",
-    "autoprefixer",
-    "tailwindcss"
-  ],
+  "ignoreDependencies": ["@testing-library/user-event", "@typescript/typescript6", "autoprefixer"],
   "ignoreExportsUsedInFile": true
 }
