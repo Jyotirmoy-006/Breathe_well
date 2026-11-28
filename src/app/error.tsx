@@ -6,7 +6,11 @@
  * Renders a branded fallback UI when an unexpected error is thrown.
  */
 
-import { useEffect } from 'react';
+/**
+ * @file error.tsx
+ * @description Global error boundary for the Next.js App Router.
+ * Renders a branded fallback UI when an unexpected error is thrown.
+ */
 
 interface ErrorPageProps {
   /** The error that was thrown. */
@@ -20,11 +24,6 @@ interface ErrorPageProps {
  * Displayed when an unhandled error occurs in a route segment.
  */
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
-  useEffect(() => {
-    // Error reporting would go here in future phases
-    // Using no-op to satisfy exhaustive-deps without console
-  }, [error]);
-
   return (
     <main
       id="main-content"

@@ -56,6 +56,14 @@ function updateAndDrawParticles(
   }
 }
 
+function syncCanvasSize(canvas: HTMLCanvasElement): { width: number; height: number } {
+  const width = canvas.offsetWidth;
+  const height = canvas.offsetHeight;
+  canvas.width = width;
+  canvas.height = height;
+  return { width, height };
+}
+
 export function useParticleAnimation(
   canvasRef: React.RefObject<HTMLCanvasElement | null>,
   pm25: number,
@@ -73,8 +81,7 @@ export function useParticleAnimation(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const width = (canvas.width = canvas.offsetWidth);
-    const height = (canvas.height = canvas.offsetHeight);
+    const { width, height } = syncCanvasSize(canvas);
     const count = Math.min(MAX_PARTICLES, Math.max(MIN_PARTICLES, Math.floor(pm25 / PM25_DIVISOR)));
     const particles = initParticles(count, width, height);
     let animId = 0;

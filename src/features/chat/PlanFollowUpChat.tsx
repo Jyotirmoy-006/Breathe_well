@@ -36,8 +36,7 @@ export function PlanFollowUpChat(props: PlanFollowUpChatProps): React.JSX.Elemen
   });
 
   return (
-    <div
-      role="region"
+    <section
       aria-label="Action Plan Assistant Q&A"
       className={`border border-stone-300 dark:border-stone-800 rounded-lg p-5 bg-stone-50/70 dark:bg-stone-900/60 shadow-sm space-y-4 ${className}`}
     >
@@ -62,6 +61,6 @@ export function PlanFollowUpChat(props: PlanFollowUpChatProps): React.JSX.Elemen
         Deterministic guardrail active: RespireIQ cannot prescribe drugs or provide clinical
         diagnoses.
       </p>
-    </div>
+    </section>
   );
 }

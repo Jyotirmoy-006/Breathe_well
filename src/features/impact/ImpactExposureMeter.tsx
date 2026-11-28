@@ -30,8 +30,7 @@ export function ImpactExposureMeter({
   );
 
   return (
-    <div
-      role="region"
+    <section
       aria-label="Simulated Personal Impact Assessment"
       className={`rounded-2xl border border-stone-300 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 p-5 space-y-4 shadow-xs ${className}`}
     >
@@ -39,6 +38,6 @@ export function ImpactExposureMeter({
       <MeterProgressBar progressRatio={progressRatio} />
       <CarbonMetricsGrid impact={impact} />
       <ExposureMeterFooter confidence={impact.confidence} onOpenExplanation={onOpenExplanation} />
-    </div>
+    </section>
   );
 }

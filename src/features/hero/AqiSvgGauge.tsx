@@ -23,7 +23,7 @@ export function AqiSvgGauge({ aqi, category }: AqiSvgGaugeProps): React.JSX.Elem
 
   return (
     <div className="relative w-48 h-48 sm:w-56 sm:h-56">
-      <svg viewBox="0 0 200 200" className="w-full h-full -rotate-90">
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="w-full h-full -rotate-90">
         <circle
           cx="100"
           cy="100"
