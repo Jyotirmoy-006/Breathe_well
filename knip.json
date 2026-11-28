@@ -4,12 +4,9 @@
   "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
   "ignore": ["src/domain/**", "src/server/**"],
   "ignoreDependencies": [
-    "@axe-core/playwright",
     "@testing-library/user-event",
     "@typescript/typescript6",
     "autoprefixer",
-    "dependency-cruiser",
-    "postcss",
     "tailwindcss"
   ],
   "ignoreExportsUsedInFile": true

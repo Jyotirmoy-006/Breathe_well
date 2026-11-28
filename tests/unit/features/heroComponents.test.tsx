@@ -39,6 +39,14 @@ describe('HeroVerdict', () => {
 
     expect(screen.getByText(/Air quality is good with minimal health impact/i)).toBeInTheDocument();
   });
+
+  it('renders planModeReason when provided', () => {
+    render(
+      <HeroVerdict category="Poor" planMode="rule-based" planModeReason="AI_NOT_CONFIGURED" />,
+    );
+
+    expect(screen.getByText(/\(AI_NOT_CONFIGURED\)/i)).toBeInTheDocument();
+  });
 });
 
 describe('SkylineHaze', () => {

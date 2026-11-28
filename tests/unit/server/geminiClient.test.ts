@@ -175,6 +175,32 @@ describe('geminiClient', () => {
     }
   });
 
+  it('aborts SDK call when timeout timer fires', async () => {
+    vi.useFakeTimers();
+    mockGenerateContent.mockImplementationOnce(
+      ({ config }: { config: { abortSignal: AbortSignal } }) =>
+        new Promise((_resolve, reject) => {
+          config.abortSignal.addEventListener('abort', () => {
+            reject(
+              config.abortSignal.reason instanceof Error
+                ? config.abortSignal.reason
+                : new Error('GEMINI_TIMEOUT'),
+            );
+          });
+        }),
+    );
+
+    const promise = requestGeminiPersonalization('slow prompt');
+    await vi.advanceTimersByTimeAsync(10_000);
+    const result = await promise;
+    vi.useRealTimers();
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toBe('GEMINI_TIMEOUT');
+    }
+  });
+
   it('returns API_ERROR for non-transient unexpected errors', async () => {
     mockGenerateContent.mockRejectedValueOnce(new Error('Authentication failed'));
 

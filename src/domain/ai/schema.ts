@@ -96,11 +96,14 @@ function handleObjectShape(shape: Record<string, z.ZodType>): {
 export function deriveJsonSchema(schema: z.ZodType): Record<string, unknown> {
   const prim = handlePrimitive(schema);
   if (prim) return prim;
-  if (schema instanceof z.ZodOptional || schema instanceof z.ZodDefault) {
-    return deriveJsonSchema(schema.unwrap() as unknown as z.ZodType);
+  if (schema instanceof z.ZodOptional) {
+    return deriveJsonSchema((schema as z.ZodOptional<z.ZodType>).unwrap());
+  }
+  if (schema instanceof z.ZodDefault) {
+    return deriveJsonSchema((schema as z.ZodDefault<z.ZodType>).unwrap());
   }
   if (schema instanceof z.ZodArray) {
-    return { type: 'array', items: deriveJsonSchema(schema.element as unknown as z.ZodType) };
+    return { type: 'array', items: deriveJsonSchema((schema as z.ZodArray<z.ZodType>).element) };
   }
   if (schema instanceof z.ZodObject) {
     const { properties, required } = handleObjectShape(schema.shape);

@@ -40,6 +40,7 @@ RespireIQ processes environmental air quality data, user living conditions, and 
   - AI Plan generation route: `10 requests / minute`
 - Exceeding the threshold returns HTTP 429 Too Many Requests with a `Retry-After` header.
 - Sliding window records automatically prune stale entries to prevent memory exhaustion attacks.
+- **Serverless limitation:** Rate limit counters are stored in process memory per serverless function instance. On platforms with multiple concurrent instances (e.g., Vercel Serverless), the effective per-IP rate limit scales with the number of active instances. For strict distributed rate limiting across instances, a shared Redis or KV store should replace the in-memory implementation.
 
 ### 2.4 Outbound Fetch Allowlisting & SSRF Protection
 

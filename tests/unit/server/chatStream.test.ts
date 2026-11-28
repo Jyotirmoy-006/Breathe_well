@@ -106,4 +106,26 @@ describe('chatStream', () => {
 
     env.GEMINI_API_KEY = originalKey;
   });
+
+  it('emits fallback mid-flight when Gemini stream iterator throws', async () => {
+    const originalKey = env.GEMINI_API_KEY;
+    env.GEMINI_API_KEY = 'test-key-mock';
+
+    async function* failingStream(): AsyncGenerator<{ text: string }> {
+      yield { text: 'Partial ' };
+      throw new Error('Mid-stream disconnect');
+    }
+
+    mockGenerateContentStream.mockResolvedValueOnce(failingStream());
+
+    const stream = await streamChatResponse({
+      question: 'How do I clean my filter?',
+      currentPm25: 350,
+    });
+    const text = await readStream(stream);
+    expect(text).toContain('Partial');
+    expect(text).toContain('Corsi-Rosenthal box');
+
+    env.GEMINI_API_KEY = originalKey;
+  });
 });

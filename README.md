@@ -2,7 +2,7 @@
 
 > **Empowering Indo-Gangetic households with hyper-local atmospheric forecasts, deterministic exposure mitigation, sustainable low-carbon swaps, and empathetic GenAI guidance during peak winter air emergencies.**
 
-[![CI Workflow](https://img.shields.io/badge/CI-Passing-10B981?style=flat-square)](https://github.com/respire-iq/respire-iq)
+[![CI Workflow](https://img.shields.io/badge/CI-Passing-10B981?style=flat-square)](https://github.com/Jyotirmoy-006/Breathe_well)
 [![Test Coverage](https://img.shields.io/badge/Coverage-95%25%2B-10B981?style=flat-square)](docs/ARCHITECTURE.md)
 [![Accessibility](https://img.shields.io/badge/WCAG_2.1-AA_Compliant-1A5341?style=flat-square)](tests/unit/a11y/axe.test.tsx)
 [![Framework](https://img.shields.io/badge/Next.js-16_App_Router-black?style=flat-square)](https://nextjs.org)
@@ -13,23 +13,23 @@
 
 ## 1. The Pitch
 
-During winter in Northern India and the Indo-Gangetic Plain, thermal inversions trap toxic particulates ($PM_{2.5} > 300\ \mu\text{g/m}^3$, reaching 20× to 30× WHO limits), turning everyday activities into health hazards. Standard weather apps simply display grim AQI digits without telling families what to do, while ungrounded chatbots hallucinate dangerous home remedies or impossible exposure numbers. **RespireIQ** bridges this divide through an editorial "Atmosphere Journal" experience: combining open meteorological satellite dispersion data with a pure, deterministic exposure reduction engine and Google Gemini 2.5 Flash. RespireIQ provides actionable, time-blocked daily routines, domestic filtration hacks, sustainable lifestyle swaps, and grounded follow-up Q&A tailored to each household's demographics and budget—all without a single hallucinated calculation or medical risk.
+During winter in Northern India and the Indo-Gangetic Plain, thermal inversions trap toxic particulates ($PM_{2.5} > 300\ \mu\text{g/m}^3$, reaching 20× to 30× WHO limits), turning everyday activities into health hazards. Standard weather apps simply display grim AQI digits without telling families what to do, while ungrounded chatbots hallucinate dangerous home remedies or impossible exposure numbers. **RespireIQ** bridges this divide through an editorial "Atmosphere Journal" experience: combining open meteorological satellite dispersion data with a pure, deterministic exposure reduction engine and Google Gemini 3 Flash Preview (`gemini-3-flash-preview`). RespireIQ provides actionable, time-blocked daily routines, domestic filtration hacks, sustainable lifestyle swaps, and grounded follow-up Q&A tailored to each household's demographics and budget—all without a single hallucinated calculation or medical risk.
 
 ---
 
 ## 2. Requirements & Source Alignment Table
 
-| Requirement / Problem Area          | Solution Feature                                                                                             | Primary Implementation Files                                                                                                                                                                                                                                                      |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Real-time Air Quality & Verdict** | Section 01 Air now: animated skyline haze, CPCB gauge, plain-language health verdict                         | [src/features/hero/HeroSection.tsx](file:///c:/projects/6/src/features/hero/HeroSection.tsx), [SkylineHaze.tsx](file:///c:/projects/6/src/features/hero/SkylineHaze.tsx), [AqiDial.tsx](file:///c:/projects/6/src/features/hero/AqiDial.tsx)                                      |
-| **48-Hour Forecast & Windowing**    | Section 02 Next 48 hours: custom SVG timeline chart, draggable scrubber, optimal/avoid badges                | [src/features/timeline/TimelineSection.tsx](file:///c:/projects/6/src/features/timeline/TimelineSection.tsx), [TimelineAreaChart.tsx](file:///c:/projects/6/src/features/timeline/TimelineAreaChart.tsx), [bestWindow.ts](file:///c:/projects/6/src/domain/planner/bestWindow.ts) |
-| **Demographic Household Profiling** | Section 03 Your household: 1-click presets ("Family with kids", "Hostel student") & custom adjustments       | [src/features/profile/ProfileSection.tsx](file:///c:/projects/6/src/features/profile/ProfileSection.tsx), [ProfilePresetsBar.tsx](file:///c:/projects/6/src/features/profile/ProfilePresetsBar.tsx), [presets.ts](file:///c:/projects/6/src/domain/profile/presets.ts)            |
-| **4-Tab Actionable Plan**           | Section 04 Your plan: Routine, Home air, Swaps, Community playbooks with multi-language support (EN, HI, BN) | [src/features/plan/PlanSection.tsx](file:///c:/projects/6/src/features/plan/PlanSection.tsx), [ActionItemCard.tsx](file:///c:/projects/6/src/features/plan/ActionItemCard.tsx), [translations.ts](file:///c:/projects/6/src/features/plan/translations.ts)                        |
-| **Grounded Follow-up Q&A**          | Plan-grounded streaming chat drawer with chip suggestions, deterministic medical guardrail                   | [src/app/api/chat/route.ts](file:///c:/projects/6/src/app/api/chat/route.ts), [PlanFollowUpChat.tsx](file:///c:/projects/6/src/features/chat/PlanFollowUpChat.tsx), [chatGuardrail.ts](file:///c:/projects/6/src/domain/ai/chatGuardrail.ts)                                      |
-| **Interactive Impact Modeling**     | Section 05 Your impact: interactive action checklist, live animated exposure & carbon meter                  | [src/features/impact/ImpactSection.tsx](file:///c:/projects/6/src/features/impact/ImpactSection.tsx), [model.ts](file:///c:/projects/6/src/domain/impact/model.ts), [modelDrawer.tsx](file:///c:/projects/6/src/features/impact/ModelDrawer.tsx)                                  |
-| **Printable Emergency Plan**        | One-page printable refrigerator cheat-sheet with emergency contact fill-ins                                  | [src/features/print/PrintFamilyPlan.tsx](file:///c:/projects/6/src/features/print/PrintFamilyPlan.tsx)                                                                                                                                                                            |
-| **Security & SSRF Defense**         | Outbound host allowlist, in-memory sliding window rate limiters, input sanitization                          | [src/server/security/fetchAllowlist.ts](file:///c:/projects/6/src/server/security/fetchAllowlist.ts), [rateLimiter.ts](file:///c:/projects/6/src/server/security/rateLimiter.ts), [sanitize.ts](file:///c:/projects/6/src/server/security/sanitize.ts)                            |
-| **Accessibility Compliance**        | Automated axe-core unit testing, keyboard shortcuts ('T', '/', '?'), prefers-reduced-motion                  | [tests/unit/a11y/axe.test.tsx](file:///c:/projects/6/tests/unit/a11y/axe.test.tsx), [KeyboardShortcuts.tsx](file:///c:/projects/6/src/components/KeyboardShortcuts.tsx), [journey.spec.ts](file:///c:/projects/6/tests/e2e/journey.spec.ts)                                       |
+| Requirement / Problem Area          | Solution Feature                                                                                             | Primary Implementation Files                                                                                                                                                                                                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Real-time Air Quality & Verdict** | Section 01 Air now: animated skyline haze, CPCB gauge, plain-language health verdict                         | [src/features/hero/HeroSection.tsx](file:///c:/projects/6/src/features/hero/HeroSection.tsx), [SkylineHaze.tsx](file:///c:/projects/6/src/features/hero/SkylineHaze.tsx), [AqiDial.tsx](file:///c:/projects/6/src/features/hero/AqiDial.tsx)                                    |
+| **48-Hour Forecast & Windowing**    | Section 02 Next 48 hours: custom SVG timeline chart, draggable scrubber, optimal/avoid badges                | [src/features/timeline/TimelineSection.tsx](file:///c:/projects/6/src/features/timeline/TimelineSection.tsx), [TimelineSvgChart.tsx](file:///c:/projects/6/src/features/timeline/TimelineSvgChart.tsx), [bestWindow.ts](file:///c:/projects/6/src/domain/planner/bestWindow.ts) |
+| **Demographic Household Profiling** | Section 03 Your household: 1-click presets ("Family with kids", "Hostel student") & custom adjustments       | [src/features/profile/ProfileSection.tsx](file:///c:/projects/6/src/features/profile/ProfileSection.tsx), [ProfilePresetsBar.tsx](file:///c:/projects/6/src/features/profile/ProfilePresetsBar.tsx), [presets.ts](file:///c:/projects/6/src/domain/profile/presets.ts)          |
+| **4-Tab Actionable Plan**           | Section 04 Your plan: Routine, Home air, Swaps, Community playbooks with multi-language support (EN, HI, BN) | [src/features/plan/PlanSection.tsx](file:///c:/projects/6/src/features/plan/PlanSection.tsx), [ActionItemCard.tsx](file:///c:/projects/6/src/features/plan/ActionItemCard.tsx), [translations.ts](file:///c:/projects/6/src/features/plan/translations.ts)                      |
+| **Grounded Follow-up Q&A**          | Plan-grounded streaming chat drawer with chip suggestions, deterministic medical guardrail                   | [src/app/api/chat/route.ts](file:///c:/projects/6/src/app/api/chat/route.ts), [PlanFollowUpChat.tsx](file:///c:/projects/6/src/features/chat/PlanFollowUpChat.tsx), [chatGuardrail.ts](file:///c:/projects/6/src/domain/ai/chatGuardrail.ts)                                    |
+| **Interactive Impact Modeling**     | Section 05 Your impact: interactive action checklist, live animated exposure & carbon meter                  | [src/features/impact/ImpactSection.tsx](file:///c:/projects/6/src/features/impact/ImpactSection.tsx), [model.ts](file:///c:/projects/6/src/domain/impact/model.ts), [ModelExplanationDrawer.tsx](file:///c:/projects/6/src/features/impact/ModelExplanationDrawer.tsx)          |
+| **Printable Emergency Plan**        | One-page printable refrigerator cheat-sheet with emergency contact fill-ins                                  | [src/features/print/PrintFamilyPlan.tsx](file:///c:/projects/6/src/features/print/PrintFamilyPlan.tsx)                                                                                                                                                                          |
+| **Security & SSRF Defense**         | Outbound host allowlist, in-memory sliding window rate limiters, input sanitization                          | [src/server/security/fetchAllowlist.ts](file:///c:/projects/6/src/server/security/fetchAllowlist.ts), [rateLimiter.ts](file:///c:/projects/6/src/server/security/rateLimiter.ts), [sanitize.ts](file:///c:/projects/6/src/server/security/sanitize.ts)                          |
+| **Accessibility Compliance**        | Automated axe-core unit testing, keyboard shortcuts ('T', '/', '?'), prefers-reduced-motion                  | [tests/unit/a11y/axe.test.tsx](file:///c:/projects/6/tests/unit/a11y/axe.test.tsx), [KeyboardShortcuts.tsx](file:///c:/projects/6/src/components/KeyboardShortcuts.tsx), [journey.spec.ts](file:///c:/projects/6/tests/e2e/journey.spec.ts)                                     |
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
         OM_WX["Open-Meteo Boundary-Layer Weather"]
     end
 
-    subgraph GenAILayer ["GenAI Personalization (Google Gemini 2.5)"]
+    subgraph GenAILayer ["GenAI Personalization (Google Gemini 3 Flash Preview)"]
         Guard["Deterministic Medical Advice Guardrail"]
         PromptEngine["Delimiter-Isolated Prompt Builder"]
         Streaming["ReadableStream Chat Assistant"]
@@ -77,7 +77,7 @@ RespireIQ enforces a deliberate architectural boundary between **deterministic c
 
 ```
 ┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
-│     DETERMINISTIC ENGINE (Pure TS)     │   │      GENERATIVE AI (Gemini 2.5)        │
+│     DETERMINISTIC ENGINE (Pure TS)     │   │  GENERATIVE AI (Gemini 3 Flash Preview)│
 │                                        │   │                                        │
 │ • CPCB Subindex Breakpoints            │   │ • Empathetic Daily Narrative Synthesis │
 │ • 48-Hour Optimal Windows              │   │ • Household-Specific Action Rationales │
@@ -142,8 +142,8 @@ Full coefficients, confidence scores, and literature sources are cataloged in [d
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/respire-iq/respire-iq.git
-cd respire-iq
+git clone https://github.com/Jyotirmoy-006/Breathe_well.git
+cd Breathe_well
 
 # 2. Install dependencies (strictly locked versions)
 npm install

@@ -90,6 +90,13 @@ describe('PlanSection', () => {
     fireEvent.click(communityTab);
     expect(communityTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/institutional initiatives/i)).toBeInTheDocument();
+
+    fireEvent.keyDown(communityTab, { key: 'Home' });
+    const routineTab = screen.getByRole('tab', { name: /routine/i });
+    expect(routineTab).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(routineTab, { key: 'End' });
+    expect(communityTab).toHaveAttribute('aria-selected', 'true');
   });
 
   it('displays (assumption) tag in UI for actions with unverified or assumption coefficients', () => {
